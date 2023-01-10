@@ -1,0 +1,31 @@
+{
+  "forms": {
+    "NewName": {
+      "displayName": "New Legal Name",
+      "title": "New Legal Name",
+      "titleImage": "icon_new_name.png"
+    },
+    "NameValidation": {
+      "displayName": "Name Change Validation",
+      "title": "Name Change Validation",
+      "titleImage": "icon_new_name.png"
+    }
+  },
+ 
+  "layout": {
+    "showNavigation": true,
+    "formClassName": " col-lg-9 py-5",
+    "formType": "stepForm",
+    "formLayoutType": "NameChange",
+    "cancelRedirect": "/employer/companyProfile",
+    "successRedirect": "/employer/companyProfile",
+    "updatedLoggedUserEntity" : "/userLegalEntitiy",
+    "leftCardDataPath" : "loggedUserEntity?.legalEntityIdentity",
+    "rightCardDataPath":"NewName",
+    "formSubmit": {
+      "url":"/changeName",
+      "failurePath" : "data?.result?.[0].$error",
+      "successPath"  : "data?.['_Result']"
+    }
+  }
+}

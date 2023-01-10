@@ -1,0 +1,36 @@
+{
+  "languageIcon"  :
+  {
+    "alt": "An image",
+    "className": "d-flex flex-column justify-content-center align-items-center ",
+    "classNameWrapper": "logo landingPageFlagIconFunctionality",
+    "filename": "icon_language.png",
+    "label": "undefined" ,
+    "imgsrc" : "icon_language.png",
+    "imgSrc" : "icon_language.png"
+  },
+  "wydeLogo"  :
+  {
+    "alt": "Wyde Logo",
+    "className": "wydeLogo",
+    "classNameWrapper": "ml-2 ml-lg-5",
+    "filename": "Wyde_Logo_desktop.png",
+    "label": "undefined"
+  },
+  "calendar" :
+  {
+    "alt": "An image",
+    "className": "card-header-image align-self-end element-image ml-3 mr-2",
+    "classNameWrapper": "",
+    "filename": "calendar.png",
+    "label": ""
+  },
+  "amountDue" :
+  {
+    "alt": "An image",
+    "className": "card-header-image align-self-end element-image ml-3 mr-2",
+    "classNameWrapper": "",
+    "filename": "amount-due.png",
+    "label": ""
+  }
+}

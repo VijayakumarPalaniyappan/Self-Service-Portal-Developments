@@ -1,0 +1,30 @@
+.loginView .loginViewButton {
+  background-color: #006ec4 !important;
+  color: #fff;
+}
+
+.loginView input {
+  display: block;
+  color: #333 !important;
+  border: 1px solid #ccc;
+  border-radius: 0.25rem;
+}
+
+.loginView .link {
+  color: #0077c0;
+}
+
+/* .loginView .loginHeader {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: #1e2e5c;
+} */
+
+.loginView .loginSubheader {
+  color: #333;
+  font-size: 1rem;
+}
+
+.loginView .loginError {
+  color: red;
+}

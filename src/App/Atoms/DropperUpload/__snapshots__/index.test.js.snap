@@ -1,0 +1,15 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tests for rendering DropperUpload Component should DropperUpload pass shallow snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering DropperUpload Component should DropperUpload pass snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering DropperUpload Component should call onDelete 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering DropperUpload Component should call onDelete 2`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering DropperUpload Component should call onDelete. 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering DropperUpload Component should call onDelete.1 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering DropperUpload Component should call onDelete.3 1`] = `ReactWrapper {}`;

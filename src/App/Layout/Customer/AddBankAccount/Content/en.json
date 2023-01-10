@@ -1,0 +1,47 @@
+{
+  "forms": {
+    "AddBankAccount": {
+      "displayName": "Add Bank Account",
+      "skipAndGo": false,
+      "submitText": "Submit"
+    }
+  },
+  "statusIcons": {
+    "complete": "check",
+    "visited": "minus",
+    "current": "chevron-left",
+    "locked": "lock"
+  },
+  "layout": {
+    "showNavigation": false,
+    "formClassName": " col-lg-9 py-5",
+    "formType": "stepForm",
+    "formLayoutType": "AddBankAccount",
+    "actionCall": {
+
+      "getBankDetailsUsingRoutingNumber": {
+        "apiconfig": {
+          "url": "/getBankDetailsUsingRoutingNumber"
+        }
+      }
+    },
+    "cancelRedirect": "/customer/home",
+    "successRedirect": "/customer/home",
+    "haveCallBeforeRedirect" : "true",
+    "updatedLoggedUserEntity" : "/personWithHistory",
+    "authReqObj": true,
+       "formSubmit": {
+      "url": "/addBankAccount",
+      "failurePath" : "data?.result?.[0].$error"
+    },
+    "displayErrorModel" : true,
+     "sectionHeader": {
+      "breadcrumbs": [
+    { "to": "", "text": "Billing and Payments" },
+    { "to": "", "text": "Manage Payment Settings" }
+  ],
+      "title": "Add Bank Account",
+      "current": "Add Bank Account"
+    }
+  }
+}

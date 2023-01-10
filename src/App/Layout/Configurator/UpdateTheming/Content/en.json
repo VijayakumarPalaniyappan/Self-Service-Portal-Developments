@@ -1,0 +1,75 @@
+{
+  "forms": {
+    "Name": {
+      "displayName": "Theme Name",
+      "title": "Theme Name",
+      "titleImage": "img_general_information.png",
+      "showDisplayMode": false
+    },
+
+    "Components": {
+      "displayName": "Components",
+      "title": "Components",
+      "titleImage": "img_general_information.png",
+
+      "showDisplayMode": false
+    },
+    "Molecules": {
+      "displayName": "Molecules",
+      "title": "Molecules",
+      "titleImage": "img_contact_info.png",
+      "skipAddInitial": true,
+      "viewConentOnly": "true"
+    },
+    "Cells": {
+      "displayName": "Cells",
+      "title": "Cells",
+      "titleImage": "img_contact_person.png",
+      "skipAddInitial": true,
+      "viewConentOnly": "true"
+    },
+    "Atoms": {
+      "displayName": "Atoms",
+      "title": "Atoms",
+      "titleImage": "img_bank_info.png",
+      "skipAddInitial": true,
+      "viewConentOnly": "true"
+    }
+  },
+
+  "layout": {
+    "showNavigation": false,
+    "formClassName": " col-lg-12 py-2.5",
+    "formType": "stepForm",
+    "formLayoutType": "UpdateTheming",
+    "stepButtonLabels": {
+      "goBack": "Back",
+      "next": "Continue",
+      "submit": "Continue",
+      "cancel": "Cancel"
+    },
+    "stepButtonClasses": {
+      "goBack": "col-xl-2 ",
+      "cancel":"offset-xl-2 col-xl-2",
+      "next": "col-xl-2"
+    },
+    "confirmation": {
+      "submissionTextBefore": "View",
+      "submissionTextAfter": " details",
+      "confirmationMessage": "The theme data is updated.",
+      "formReference": ["Name"],
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/configurator/home"
+    },
+    "cancelRedirect": "/configurator/home",
+    "formSubmit": {
+      "url": "/editThemeToDb",
+      "failurePath": "data",
+      "successPath": "success"
+    },
+    "displayErrorModel" : true
+  }
+}

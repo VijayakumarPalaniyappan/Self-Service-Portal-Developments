@@ -1,0 +1,23 @@
+{
+  "element":{
+    "config":{
+    "additionalClassName": "col-sm-12",
+    "className": "row mb-0",
+    "showBorder": true,
+    "subClassName": "row"
+    }
+  },
+  "cardMembers": [
+    {"cardElements" : [
+      {"contentClassName": "date-card-element-content"},
+      {"label": "Payment Number"},
+      {"labelClassName": "date-card-element-label"},
+      {"name": "paymentNumber"},
+      {"placement": "select-label-content-home"},
+      {"responseFrom": "Payments"},
+      {"type": "label"},
+      {"value": ""}
+    ]}
+  ]
+}
+

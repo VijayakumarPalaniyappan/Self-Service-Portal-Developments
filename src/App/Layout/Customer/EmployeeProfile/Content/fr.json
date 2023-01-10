@@ -1,0 +1,61 @@
+{
+  "forms": {
+    "EmployeeProfile": {
+      "displayName": "Employee Profile",
+      "title": "Employee Profile",
+      "titleImage": "icon_personal_information.png",
+      "skipAndGo": false
+    },
+    "DependantInformation": {
+      "displayName": "Dependant Information",
+      "title": "Dependant Information",
+      "titleImage": "img_contact_info.png",
+      "skipAndGo": false
+    },
+    "ProductSelection": {
+      "displayName": "Product Selection",
+      "title": "Product Selection",
+      "titleImage": "img_employment_info.png",
+      "skipAndGo": false
+    },
+    "EnrollmentSummary": {
+      "displayName": "Enrollment Summary",
+      "title": "Enrollment Summary",
+      "titleImage": "img_bank_info.png",
+      "skipAndGo": true,
+      "skipAddInitial": true
+    }
+  },
+
+  "statusIcons": {
+    "complete": "check",
+    "visited": "minus",
+    "current": "chevron-left",
+    "locked": "lock"
+  },
+
+  "layout": {
+    "showNavigation": true,
+    "formClassName": " col-lg-9 py-5",
+    "formType": "stepForm",
+    "formLayoutType": "EmployeeProfileFlow",
+    "confirmation": {
+      "submissionTextBefore": "View ",
+      "submissionTextAfter": " details",
+      "confirmationMessage": "The employee record has been created.",
+      "formReference": ["PersonalInfo"],
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/employer/companyProfile"
+    },
+    "cancelRedirect": "/employer/searchForAnEmployee",
+    "formSubmit": {
+      "url": "/createEmployee",
+      "failurePath": "data?.result?.[0].$error",
+      "successPath": "data?.['_Result']"
+    },
+    "displayErrorModel": true
+  }
+}

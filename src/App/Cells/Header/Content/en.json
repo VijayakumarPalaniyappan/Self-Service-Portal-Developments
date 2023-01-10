@@ -1,0 +1,447 @@
+{
+  "headerLeftFlexRow": {
+    "className": "navbar-nav flex-row col-3 col-sm-6 col-md-2"
+  },
+
+  "headerRightFlexRow": {
+    "className": "flex-row d-flex"
+  },
+  "menuConfig": {
+    "name": "menuLogo",
+    "type": "image",
+    "classNameWrapper": "",
+    "className": "menuLogo",
+    "renderType": "all",
+    "to": "/",
+    "title": "Go to Home page.",
+    "filename": "Hamburger_Menu.svg",
+    "alt": "Client Logo",
+    "hiddenn": true,
+    "isHeaderLogo": true
+  },
+  "logoConfig": {
+    "name": "clientLogo",
+    "type": "image",
+    "className": "clientLogo",
+    "renderType": "all",
+    "to": "/",
+    "title": "Go to Home page.",
+    "filename": "logo_acme.svg",
+    "alt": "Client Logo"
+  },
+  "headerdeviderConfig": {
+    "name": "headerDevider",
+    "hideClassName": "hideElement ",
+
+    "type": "readOnly",
+    "contentClassName": "headerDevider col-md-12 mx-2 d-none d-md-flex ",
+    "renderType": "all",
+
+    "landingContent": "|",
+    "Employee": "|",
+    "Employer": "|",
+    "Broker": "|",
+    "Customer": "|",
+    "Configurator": "|",
+    "Enrollment": "|"
+  },
+  "titleConfig": {
+    "name": "headerTitle",
+    "hideClassName": "hideElement ",
+    "type": "readOnly",
+    "contentClassName": "headerTitle",
+    "renderType": "all",
+    "hideLabel": true,
+    "landingContent": "Mercer Lifestyle Portal",
+    "Employee": "Mercer Lifestyle Portal",
+    "Employer": "Mercer Lifestyle Portal",
+    "Broker": "Mercer Lifestyle Portal",
+    "Customer": "Mercer Lifestyle Portal",
+    "Configurator": "Mercer Lifestyle Portal",
+    "Enrollment": "Mercer Lifestyle Portal"
+  },
+
+  "headerElements": [
+    {
+      "name": "languageIcon",
+      "type": "iconDropdown",
+      "liClassName": "alertIcon col-sm-6 py-4 col-1",
+      "renderType": "notDetermined",
+      "data-toggle": "dropdown",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "classNameWrapper": "logo landingPageFlagIconFunctionality",
+      "filename": "",
+      "className": "landingPageFlagIcon",
+      "optionType": "language",
+      "dropDownType": "image",
+      "dropdownClassName": "dropdown-menu dropdown-menu-right",
+      "aria-labelledby": "navbarDropdown"
+    },
+
+    {
+      "name": "languageIcon",
+      "type": "iconDropdown",
+      "liClassName": "alertIcon col-sm-6 py-4 col-1 ",
+      "renderType": "notDetermined",
+
+      "data-toggle": "dropdown",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "classNameWrapper": "logo applicationPageFlagIconFunctionality",
+      "filename": "",
+      "className": "applicationFlagIcon",
+      "optionType": "language",
+      "dropDownType": "image",
+      "dropdownClassName": "dropdown-menu dropdown-menu-right",
+      "aria-labelledby": "navbarDropdown"
+    },
+
+    {
+      "name": "language",
+      "type": "select",
+      "liClassName": "col-sm-6 col-md-1 d-none d-lg-block px-2 langaugeComponent",
+      "renderType": "notDetermined",
+      "selectType": "language",
+      "id": "language",
+      "label": "",
+      "className": "language",
+      "defaultValue": "en"
+    },
+
+    {
+      "name": "language",
+      "type": "select",
+      "liClassName": "col-sm-6 col-md-2 col-lg-1 d-none d-md-block px-2 langaugeComponent",
+      "renderType": "notDetermined",
+      "selectType": "language",
+      "id": "language",
+      "label": "",
+      "className": "language",
+      "defaultValue": "en"
+    },
+
+    {
+      "name": "theme",
+      "type": "select",
+      "liClassName": "col-sm-6 col-md-1 d-none d-lg-block px-2 themeComponent",
+      "renderType": "notDetermined",
+      "selectType": "theme",
+      "id": "theme",
+      "label": "",
+      "className": "theme",
+      "defaultValue": "dark"
+    },
+
+    {
+      "name": "theme",
+      "type": "select",
+      "liClassName": "col-sm-6 col-md-2 col-lg-1 d-none d-md-block px-2 themeComponent",
+      "renderType": "notDetermined",
+      "selectType": "theme",
+      "id": "theme",
+      "label": "",
+      "className": "theme",
+      "defaultValue": "dark"
+    },
+
+    {
+      "name": "aboutUs",
+      "type": "link",
+      "liClassName": "landingPageLinks col-sm-6 col-md-1 ml-4 text-center d-none d-lg-flex",
+      "renderType": "notDetermined",
+
+      "className": "grayLink",
+      "value": "ABOUT US",
+      "to": "#"
+    },
+
+    {
+      "name": "contactUs",
+      "type": "link",
+      "liClassName": "landingPageLinks col-sm-6 col-md-1 mr-2 text-center d-none d-lg-flex",
+      "renderType": "notDetermined",
+
+      "className": "grayLink",
+      "value": "CONTACT US",
+      "to": "#"
+    },
+    {
+      "name": "loggedUser",
+      "type": "readOnly",
+      "liClassName": "landingPageLinks col-sm-6 col-md-1 mr-2 text-center d-none d-lg-flex d-md-flex",
+      "renderType": "application",
+      "reduxObject": "loggedUserEntity",
+      "reduxObjectPath-1": "person.actor",
+      "reduxObjectFields": ["shortName", "name"],
+      "className": "loggedUser",
+      "contentClassName": "loggedUser",
+      "value": "",
+      "to": "#"
+    },
+
+    {
+      "name": "menuDropDown",
+      "type": "iconDropdown",
+      "liClassName": "py-4 col-1 d-md-block ml-3 text-center d-flex d-lg-none d-md-flex",
+      "renderType": "landingPage1",
+      "iconPrefix": "fas",
+      "iconName": "bars",
+      "dropDownType": "fontAwesome",
+      "dropdownClassName": "dropdown-menu dropdown-menu-right",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "aria-labelledby": "navbarDropdown",
+      "options": [
+        {
+          "className": "dropdown-item",
+          "to": "#",
+          "text": "ABOUT US"
+        },
+        {
+          "className": "dropdown-item",
+          "to": "#",
+          "text": "CONTACT US"
+        }
+      ]
+    },
+
+    {
+      "name": "menuDropDownLang",
+      "type": "iconDropdown",
+      "liClassName": "py-4 col-1 d-md-block ml-3 text-center d-flex d-lg-none",
+      "renderType": "notDetermined",
+      "iconPrefix": "fas",
+      "iconName": "globe",
+      "dropDownType": "fontAwesome",
+      "selectType": "languageMobile",
+      "dropdownClassName": "dropdown-menu dropdown-menu-right",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "aria-labelledby": "navbarDropdown"
+    },
+
+    {
+      "name": "menuDropDownLang",
+      "type": "iconDropdown",
+      "liClassName": "py-4 col-1  ml-3 text-center d-flex d-none d-sm-block d-md-none d-lg-none",
+      "renderType": "notDetermined",
+      "iconPrefix": "fas",
+      "iconName": "globe",
+      "dropDownType": "fontAwesome",
+      "selectType": "languageMobile",
+      "dropdownClassName": "dropdown-menu dropdown-menu-right",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "aria-labelledby": "navbarDropdown"
+    },
+
+    {
+      "name": "emailIcon",
+      "type": "image",
+      "liClassName": "emailIcon col-sm-6 py-4 col-1 text-center d-lg-block d-none d-lg-flex ",
+      "renderType": "notDetermined",
+
+      "to": "#",
+      "title": "Go to Home page.",
+      "className": "wydeLogo",
+      "filename": "header_email_icon.png",
+      "alt": "email icon"
+    },
+    {
+      "name": "profileDropdown",
+      "type": "iconDropdown",
+      "selectType": "profileDropdown",
+      "liClassName": "userIcon col-1 d-lg-block text-center d-none d-lg-block d-md-flex ",
+      "renderType": "application",
+      "iconPrefix": "fas",
+      "iconName": "ellipsis-v",
+      "dropDownType": "fontAwesome",
+      "className": "dotsMenu ",
+      "to": "",
+      "id": "navbarDropdown",
+      "role": "button",
+      "data-toggle": "dropdown",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "aria-controls": "navbarDropdown",
+      "filename": "Icon_Menu_Dots.svg",
+      "alt": "Allstate Benefits",
+
+      "dropdownClassName": "dropdown-menu dropdown-menu-right mt-2",
+      "aria-labelledby": "navbarDropdown",
+      "options": [
+        {
+          "fileName": "calendar.png",
+          "filename": "Icon_Settings.svg",
+          "upArrow": "sm-arrow-up.svg",
+          "downArrow": "arrow-down.svg",
+          "className": "dropdown-item",
+          "to": "#",
+          "text": "Security Settings",
+          "subOptions": [
+            {
+              "className": "dropdown-item",
+              "to": "#",
+              "text": "Change Password",
+              "isSubOptions": true,
+              "paddingLeft": "2rem"
+            },
+            {
+              "className": "dropdown-item",
+              "to": "#",
+              "text": "Change MFA Contact",
+              "isSubOptions": true,
+              "paddingLeft": "2rem"
+            }
+          ]
+        },
+        {
+          "className": "dropdown-item",
+          "to": "",
+          "text": "Contact Us",
+          "isCollapse": true,
+          "collapseId": "collapseId",
+          "defaultActiveKey": 0,
+          "filename": "Icon_Contact.svg",
+          "upArrow": "sm-arrow-up.svg",
+          "downArrow": "arrow-down.svg",
+          "content": [
+            {
+              "title": "Toll Free:",
+              "content": "1 800-420-6154",
+              "content-old": "(786) 420-6154 (Mon-Fri: 9 AM to 5 PM.ET) (Sat-Sun: 9 AM to 5 PM.ET)"
+            },
+            {
+              "title": "",
+              "content": "(Mon-Fri: 9 AM to 5 PM.ET)"
+            },
+            {
+              "title": "",
+              "content": "(Sat-Sun: 9 AM to 5 PM.ET)"
+            },
+            {
+              "title": "Email:",
+              "content": "contact@mercer.com",
+              "hasTopPadding": true
+            }
+          ]
+        },
+        {
+          "className": "dropdown-item",
+          "to": "#",
+          "text": "Log Out",
+          "filename": "Icon_Logout.svg"
+        }
+      ]
+    },
+    {
+      "name": "profileDropdownOriginal",
+      "type": "iconDropdown",
+      "selectType": "profileDropdownOriginal",
+      "liClassName": "userIcon py-4 col-1 d-lg-block text-center d-none d-lg-flex ",
+      "renderType": "landingPage1",
+      "iconPrefix": "fa",
+      "iconName": "user-circle",
+      "dropDownType": "fontAwesome",
+
+      "className": "dropdown-toggle header_user_icon",
+      "to": "/",
+      "id": "navbarDropdown",
+      "role": "button",
+      "data-toggle": "dropdown",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "filename": "header_user_lee.png",
+      "alt": "Allstate Benefits",
+
+      "dropdownClassName": "dropdown-menu dropdown-menu-right mt-n3",
+      "aria-labelledby": "navbarDropdown",
+      "options": [
+        {
+          "className": "dropdown-item",
+          "to": "#",
+          "text": "Profile"
+        },
+        {
+          "className": "dropdown-item",
+          "to": "#",
+          "text": "Preferences"
+        },
+        {
+          "className": "dropdown-item",
+          "to": "#",
+          "text": "Help"
+        },
+        {
+          "className": "dropdown-item",
+          "to": "#",
+          "text": "Sign Out"
+        }
+      ]
+    }
+  ],
+  "actionCall": {
+    "getlogOut": {
+      "apiconfig": {
+        "url": "/logOffEx"
+      }
+    }
+  },
+
+  "modals": [
+    {
+      "modalId": "userLogout",
+      "modalTitle": "Log Out",
+      "modalDialog": "modalDialog logoutModalDialog",
+      "modalBody": "modalBodyMessage",
+      "elements": [
+        [
+          {
+            "name": "messageme",
+            "type": "readOnly",
+            "header": false,
+            "outerDiv": true,
+            "label": "",
+            "value": "Enrollment details will be saved upon logout. Are you sure you want to log out ?",
+            "hideLabel": true,
+            "placement": "col-lg-12",
+            "containerClassName": "col-12"
+          },
+          {
+            "type": "button",
+            "name": "editDetailsButton",
+            "label": "Cancel",
+            "className": "",
+            "config": {},
+            "data-dismiss": "modal",
+            "placement": "   text-right col-md-6  mt-3"
+          },
+
+          {
+            "type": "button",
+            "name": "logoutNoButton",
+            "label": "Yes",
+            "className": "",
+            "config": {
+              "type": "redirect",
+              "redirectURL": "/enrollment"
+            },
+            "data-dismiss": "modal",
+            "placement": "col-md-6 mt-3"
+          }
+        ]
+      ],
+      "footerElements": [],
+      "confirmationMessage": "",
+      "confirmationImage": {
+        "imgLink": "icon_success.png",
+        "imgAlt": "Divisions"
+      },
+      "errorMessage": ""
+    }
+  ],
+  "navigationBar": {
+    "hideNavigation": false
+  }
+}

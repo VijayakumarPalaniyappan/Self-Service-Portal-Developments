@@ -1,0 +1,13 @@
+{
+  "range"  :
+  {
+    "fromId": "abc",
+    "toId" : "xyz",
+    "fromName" : "abcname",
+    "toName" : "xyzname",
+    "fromValue" : "2022-04-19",
+    "toValue" : "2022-04-19",
+    "className" : "class"
+  }
+}
+

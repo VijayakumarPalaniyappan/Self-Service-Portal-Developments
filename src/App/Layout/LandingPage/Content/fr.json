@@ -1,0 +1,61 @@
+{
+  "title": {
+    "mainTitle": "Bienvenue !",
+    "subTitle": "Veuillez sélectionner votre rôle et vous connecter"
+  },
+  "panels": [
+    {
+      "img": "icon_broker_desktop.png",
+      "title": "Client",
+      "body": "Consultez vos données et profitez de vos services en ligne",
+      "login": {
+        "link": "Connexion",
+        "to": "/client"
+      },
+      "register": {
+        "link": "S'inscrire",
+        "to": "/"
+      },
+      "config": {
+        "className": ""
+      }
+    },
+    {
+      "img": "icon_employer_desktop.png",
+      "title": "Employeur",
+      "body": "Inscrire les employés, afficher la facturation, accéder aux régimes d'avantages sociaux et aux rapports.",
+      "login": {
+        "link": "Connexion",
+        "to": "/employer"
+      },
+      "register": {
+        "link": "S'inscrire",
+        "to": "/"
+      }
+    },
+    {
+      "img": "icon_employee_desktop.png",
+      "title": "Employé",
+      "body": "Afficher le récapitulatif des avantages, gérer les réclamations et maintenir votre profil personnel.",
+      "login": {
+        "link": "Connexion",
+        "to": "/customer"
+      },
+      "register": {
+        "link": "S'inscrire",
+        "to": "/"
+      }
+    },
+    {
+      "img": "icon_employee_desktop.png",
+      "title": "Courtier",
+      "body": "Consultez le livre des affaires, les relevés de commission et l'état de la demande.",
+      "login": { "link": "Login", "to": "/broker" },
+      "register": { "link": "Register", "to": "/" },
+      "config":{
+        "className" : ""
+      } 
+
+    }
+  ]
+}

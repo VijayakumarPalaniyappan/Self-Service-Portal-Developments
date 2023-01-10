@@ -1,0 +1,37 @@
+{
+ "text" :  {   
+    "name"  : "PersonalInfo.firstName", 
+    "id"    : "PersonalInfo.firstName", 
+    "label" : "First Name",
+    "type"  : "text",
+    "value" : "joe"
+  },
+ "date" :   {   
+    "name"  : "PersonalInfo.birthDate", 
+    "id"    : "PersonalInfo.birthDate", 
+    "label" : "Birth Date",
+    "type"  : "date",
+    "value" : "2022-04-19"
+  },
+  "number" :   {   
+     "name"  : "EmploymentInfo.workingHours", 
+     "id"    : "EmploymentInfo.workingHours", 
+     "label" : "Working Hours",
+     "type"  : "number",
+     "value" : 12345
+   },
+   "email" :   {   
+      "name"  : "email", 
+      "id"    : "email", 
+      "label" : "Email",
+      "type"  : "email",
+      "value" : "abc@mycompany.com"
+    },
+    "password" :   {   
+       "name"  : "password", 
+       "id"    : "password", 
+       "label" : "Pssword",
+       "type"  : "password",
+       "value" : "Abc123"
+     }
+}

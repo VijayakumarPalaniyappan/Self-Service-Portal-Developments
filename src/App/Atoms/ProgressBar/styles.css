@@ -1,0 +1,65 @@
+.progress-bar {
+  position: relative;
+  height: 30px;
+  width: 90%;
+  border-radius: 0 50px 50px 0;
+  background: #e1e1e1;
+}
+
+.progress_bar_rectangle {
+  position: relative;
+  height: 2.5rem;
+  width: 100%;
+  border-radius: 0 5px 5px 0;
+  background: #e1e1e1;
+}
+
+.filler {
+  background: #3986b3;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.2s ease-in;
+  font-family: Roboto;
+  font-size: 12px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 2rem;
+  letter-spacing: normal;
+  color: #ffffff;
+}
+
+.small-progress-bar {
+  position: relative;
+  text-align: center;
+  height: 15px;
+  width: 90%;
+  border-radius: 0 0.313rem 3.125px 0;
+  background: #e1e1e1;
+}
+
+.small-filler {
+  background: #3986b3;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.2s ease-in;
+  font-family: Roboto;
+  font-size: 12px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1rem;
+  letter-spacing: normal;
+  color: #ffffff;
+}
+
+
+.progress-bar-container {
+  padding: 0 0;
+}
+
+.progress_bar_filler_content{
+
+  white-space : "pre";
+  color : '#000000';
+}

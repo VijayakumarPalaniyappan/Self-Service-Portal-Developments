@@ -1,0 +1,9 @@
+{
+  "box"  :
+  {
+    "id": "testId",
+    "name" : "testName",
+    "value" : "testValue"
+  }
+}
+

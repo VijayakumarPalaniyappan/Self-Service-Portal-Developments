@@ -1,0 +1,40 @@
+{
+  "panel"  :
+  {
+    "header": {
+      "divClassName" : "d-flex flex-row justify-content-between",
+      "spanClassName" :"d-flex flex-row align-items-center justify-content-between",
+      "h3ClassName" : "m-0",
+      "h3Title" : "WynsureWeb124",
+      "StatusBadgeText" : "Active" ,
+      "StatusBadgeClassName" : "ml-2" ,
+      "ButtonClass" :  "rounded outline",
+      "ButtonOnClick" : "",
+      "ButtonOnTitle" : "Add an Employee"
+    },
+    "children" : {
+      "InfoListBalanceInfo" : [
+        {
+          "label": "Address",
+          "value": "Street1,"
+        },
+        {
+          "label" : "",
+          "value": "NewYork,"
+        },
+        {
+          "label": "",
+          "value": "NewYork, USA - 10001"
+        }
+      ]
+      },
+      "InfoListInvoice_Info" : [
+        {
+          "label": "Client ID",
+          "value": "0000000120"
+        }
+      ],
+    "className" : "ml-2"
+  }
+}
+

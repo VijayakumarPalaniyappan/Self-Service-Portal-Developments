@@ -1,0 +1,66 @@
+
+    {"element": {
+        "type": "fileUploader",
+        "name": "doc-file-uploader",
+        "label": "",
+        "placement": "col-lg-12 col-sm-12",
+        "validations": {},
+        "config": {
+            "headerText": "Upload Census File",
+            "uploadHandleProcess": "convertToBase64",
+            "browserButton": {
+                "dropperText": "Drag and drop file here to upload",
+                "label": "Browse and Upload",
+                "acceptFileLists": [
+                    ".pdf"
+                ],
+                "maxSizeWidth": 300,
+                "maxSizeHeigth": 1024
+            },
+            "submitButton": {
+                "label": "Process",
+                "sheetName": "employeesDetails",
+                "extensionType": "xlsx"
+            },
+            "processButton": {
+                "label": "Process"
+            },
+            "deleteButton": {
+                "label": "Browse and Upload"
+            }
+        }
+    },
+    "history": {
+        "length": 4,
+        "action": "PUSH",
+        "location": {
+            "pathname": "/employer/censusLoading",
+            "search": "",
+            "hash": "",
+            "key": "xwzfa4"
+        }
+    },
+    "location": {
+        "pathname": "/employer/censusLoading",
+        "search": "",
+        "hash": "",
+        "key": "xwzfa4"
+    },
+    "match": {
+        "path": "/employer/censusLoading",
+        "url": "/employer/censusLoading",
+        "isExact": true,
+        "params": {}
+    },
+    "children": " ",
+    "name": "files",
+    
+    "file" : {"name": "test", "path": "test"},
+    "files":   {
+        "file":{"name":"one"}, 
+        "errors":[{"code":"err1", "message":"123"}],
+        "id":3,
+        "processedFileContent": "content"
+      },
+    "length": 50
+}

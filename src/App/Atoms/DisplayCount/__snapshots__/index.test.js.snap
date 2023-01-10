@@ -1,0 +1,13 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tests for rendering DisplayCount Component should DisplayCount pass snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering DisplayCount Component- date is invalid should DisplayCount pass snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering DisplayCount Component-config.displayType !== 'list' should DisplayCount pass snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering DisplayCount Component-config.displayType === 'list' should DisplayCount pass snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering DisplayCount Component-element.config.valueType === 'date' should DisplayCount pass snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering DisplayCount Component-tempString should DisplayCount pass snapshot test 1`] = `ReactWrapper {}`;

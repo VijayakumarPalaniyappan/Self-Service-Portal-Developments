@@ -1,0 +1,123 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`1.Tests for rendering AddMultiple Component- renderTable(VIEW_ALL) should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`1.Tests for rendering AddMultiple Component- renderTable(VIEW_ALL) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`1.last Tests for rendering AddMultiple Component- renderTable(VIEW_ALL) should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`1.last Tests for rendering AddMultiple Component- renderTable(VIEW_ALL) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`2.2 Tests - renderTable(VIEW_ALL)!content.layout.hideActions-Object.keys(formikTouched) should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`2.2 Tests - renderTable(VIEW_ALL)!content.layout.hideActions-Object.keys(formikTouched) should pass mount snapshot test 2`] = `ReactWrapper {}`;
+
+exports[`2.2 Tests - renderTable(VIEW_ALL)!content.layout.hideActions-Object.keys(formikTouched) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`2.2 Tests - renderTable(VIEW_ALL)!content.layout.hideActions-Object.keys(formikTouched) should pass render snapshot test 2`] = `ShallowWrapper {}`;
+
+exports[`2.2Tests - renderTable(VIEW_ALL)!content.layout.hideActions should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`2.3 Tests - renderTable(VIEW_ALL)!content.layout.hideActions-skipAddInitial:false should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`2.3 Tests - renderTable(VIEW_ALL)!content.layout.hideActions-skipAddInitial:false should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`2.3.1 Tests - renderTable(VIEW_ALL)!content.layout.hideActions-skipAddInitial:false should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`2.3.1 Tests - renderTable(VIEW_ALL)!content.layout.hideActions-skipAddInitial:false should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`2.4 Tests - renderTable(VIEW_ALL)!content.layout.hideActions-skipAddInitial:true should call editRecord() 1`] = `ReactWrapper {}`;
+
+exports[`2.4 Tests - renderTable(VIEW_ALL)!content.layout.hideActions-skipAddInitial:true should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`2.4 Tests - renderTable(VIEW_ALL)!content.layout.hideActions-skipAddInitial:true should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`2.5 Tests - renderTable(VIEW_ALL)!content.layout.hideActions-skipAddInitial:true should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`2.5 Tests - renderTable(VIEW_ALL)!content.layout.hideActions-skipAddInitial:true should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`2.Tests - renderTable(VIEW_ALL)!content.layout.hideActions should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`2.Tests - renderTable(VIEW_ALL)!content.layout.hideActions should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`2.Tests - renderTable(VIEW_ALL)!content.layout.hideActions-Object.keys(formikTouched) should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`2.Tests - renderTable(VIEW_ALL)!content.layout.hideActions-Object.keys(formikTouched) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`2.Tests for rendering AddMultiple Component- renderTable(VIEW_ALL)!content.layout.hideActions should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`2.Tests for rendering AddMultiple Component- renderTable(VIEW_ALL)!content.layout.hideActions should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`2last.Tests - renderTable(VIEW_ALL)!content.layout.hideActions should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`2last.Tests - renderTable(VIEW_ALL)!content.layout.hideActions should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`3.Tests for rendering AddMultiple Component- renderForm(ADD_INITIAL) should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`3.Tests for rendering AddMultiple Component- renderForm(ADD_INITIAL) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`4.Tests for rendering AddMultiple Component- renderForm(ADD_ADDITIONAL) should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`4.Tests for rendering AddMultiple Component- renderForm(ADD_ADDITIONAL) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`4.Tests for rendering AddMultiple Component- renderForm(ADD_INITIAL) should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`4.Tests for rendering AddMultiple Component- renderForm(ADD_INITIAL) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`5.1Tests for rendering AddMultiple Component- renderForm(ADD_ADDITIONAL) should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`5.1Tests for rendering AddMultiple Component- renderForm(ADD_ADDITIONAL) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`5.2Tests for rendering AddMultiple Component- renderForm(ADD_ADDITIONAL) should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`5.2Tests for rendering AddMultiple Component- renderForm(ADD_ADDITIONAL) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`5.Tests for rendering AddMultiple Component- renderForm(ADD_ADDITIONAL) should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`5.Tests for rendering AddMultiple Component- renderForm(ADD_ADDITIONAL) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component -  formik.values[name].length = 0) should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component -  formik.values[name].length = 0) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component - ADD_ADDITIONAL) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component - ADD_INITIAL should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component - ADD_INITIAL should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component - ADD_INITIAL(renderForm) should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component - ADD_INITIAL(renderForm) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component - ADD_INITIAL(renderForm). !ele.display should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component - ADD_INITIAL(renderForm). !ele.display should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component - ADD_INITIAL(renderForm)props.formik.touched[name] should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component- renderForm should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component- renderTable(VIEW_ALL) should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component- renderTable(VIEW_ALL) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component- renderTable(VIEW_ALL), no hideActions should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering AddMultiple Component- renderTable(VIEW_ALL), no hideActions should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests forComponeformik.values[name].length > 0 & formik.touched[name] ) should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`editRecord should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`editRecord should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`formik.dirty && !formik.errors[name] should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`formik.dirty && !formik.errors[name] should pass render snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`last saveEditedRecord() should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`last saveEditedRecord() should pass render snapshot test 1`] = `ShallowWrapper {}`;

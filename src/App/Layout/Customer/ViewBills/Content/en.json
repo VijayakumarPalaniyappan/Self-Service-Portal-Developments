@@ -1,0 +1,22 @@
+{
+  "view": {
+    "displayName": "View Bills",
+    "title": "View Bills"
+  },
+  "layout": {
+    "statusButton": {
+      "fontSize": "12px",
+      "color": "#d51b61",
+      "borderRadius": "4px",
+      "border": "solid 1px #d51b61"
+    },
+    "viewType": "ViewBills",
+    "actionCall": {
+      "viewBills": {
+        "apiconfig": {
+          "url": "/viewCustomerBills"
+        }
+      }    
+    }
+  }
+}

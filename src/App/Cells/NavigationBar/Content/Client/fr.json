@@ -1,0 +1,154 @@
+{
+  "navBarLinks": [
+    {
+      "navLink": "ACCUEIL",
+      "dropdownMenu": [],
+      "to": "/client/home"
+    },
+    {
+      "navLink": "CONTRAT",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Détails du contrat",
+          "to": "/client/contractDetails",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Administration des certificats",
+          "to": "/client/home",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Demander une modification de contrat",
+              "placement": "d-none d-md-flex",
+              "to": "/client/home"
+            },
+            {
+              "subLinkContent": "Demander la résiliation du contrat",
+              "placement": "d-none d-md-flex",
+              "to": "/client/home"
+            },
+  {
+              "subLinkContent": "Avenant au contrat",
+              "placement": "d-none d-md-flex",
+              "to": "/client/contractEndorsement"
+            }
+
+
+          ]
+        },
+        {
+          "id": "3",
+          "dropdownLink": "Télécharger les documents d'approbation",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        }
+      ]
+    },
+    {
+      "navLink": "FACTURATION ET PAIEMENTS",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Historique de facturation et de paiement",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Comptes",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        }, 
+        {
+          "id": "3",
+          "dropdownLink": "Effectuer un paiement",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "4",
+          "dropdownLink": "Gérer les paiements automatiques",
+          "to": "/client/home",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Configurer les paiements automatiques",
+              "placement": "d-none d-md-flex",
+              "to": "/client/home"
+            },
+            {
+              "subLinkContent": "Afficher les paramètres de paiement",
+              "placement": "d-none d-md-flex",
+              "to": "/client/home"
+            },
+            {
+              "subLinkContent": "Modifier les paramètres de paiement",
+              "placement": "d-none d-md-flex",
+              "to": "/client/home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "navLink": "SINISTRE",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Déclaration de sinistre",
+          "to": "/client/claimDeclaration",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Déposer une plainte",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "3",
+          "dropdownLink": "Historique des Sinistres",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "4",
+          "dropdownLink": "Notification de décès",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "5",
+          "dropdownLink": "Télécharger les documents de Sinistres",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        }
+      ]
+    },
+    {
+      "navLink": "DEVIS",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Demander un devis",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Rechercher un devis",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        }
+      ]
+    }
+  ],
+  "navItemState": [
+    { "name": "CONTRAT", "isExpanded": false },
+    { "name": "FACTURATION ET PAIEMENTS", "isExpanded": false },
+    { "name": "SINISTRE", "isExpanded": false },
+    { "name": "DEVIS", "isExpanded": false }
+  ],
+  "headerNavItem": [{ "name": "ACCUEIL" }]
+}

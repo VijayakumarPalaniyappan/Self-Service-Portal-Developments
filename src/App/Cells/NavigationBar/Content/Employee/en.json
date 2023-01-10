@@ -1,0 +1,199 @@
+{
+  "navBarLinks": [
+    {
+      "navLink": "HOME",
+      "dropdownMenu": [],
+      "to": "/employee/home"
+    },
+    {
+      "navLink": "PROFILE",
+      "dropdownMenu": [
+
+        {
+          "id": "1",
+          "dropdownLink": "Employee Information",
+          "to": "/employee/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Demographic Changes",
+          "to": "/employee/home",
+          "dropdownSubLinks": [
+           
+            {
+              "subLinkContent": "Name Change",
+              "placement": "d-none d-md-flex",
+              "to": "/employee/nameChange"
+            },
+            {
+              "subLinkContent": "Address Change",
+              "placement": "d-none d-md-flex",
+              "to": "/employee/addressChange"
+            },
+            {
+              "subLinkContent": "Contact Information Change",
+              "placement": "d-none d-md-flex",
+              "to": "/employee/home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "navLink": "ENROLLMENT",
+      "dropdownMenu": [
+  
+        {
+          "id": "1",
+          "dropdownLink": "Online Enrollment",
+          "to": "/employee/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Certificate Summary",
+          "to": "/employee/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "3",
+          "dropdownLink": "Endorsement Requests",
+          "to": "/employee/home",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Beneficiary Change",
+              "placement": "d-none d-md-flex",
+              "to": "/employee/home"
+            },
+            {
+              "subLinkContent": "Dependent Change",
+              "placement": "d-none d-md-flex",
+              "to": "/employee/home"
+            },
+            {
+              "subLinkContent": "Coverage Change",
+              "placement": "d-none d-md-flex",
+              "to": "/employee/home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "navLink": "CLAIMS",
+      "dropdownMenu": [
+    
+        {
+          "id": "1",
+          "dropdownLink": "File a Claim",
+          "to": "/employee/claimDeclaration",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Claim History",
+          "to": "/employee/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "3",
+          "dropdownLink": "Death Notification",
+          "to": "/employee/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "4",
+          "dropdownLink": "Upload Claim Documents",
+          "to": "/employee/home",
+          "dropdownSubLinks": []
+        }
+      ]
+    },
+    {
+      "navLink": "BILLING & PAYMENTS",
+      "dropdownMenu": [
+
+        {
+          "id": "1",
+          "dropdownLink": "Billing and Payments History",
+          "to": "/employee/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Accounts",
+          "to": "/employee/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "3",
+          "dropdownLink": "Make a Payment",
+          "to": "/employee/makePayment",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "4",
+          "dropdownLink": "Manage Automatic  Payments",
+          "to": "/employee/home",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Set Up Automatic Payments",
+              "placement": "d-none d-md-flex",
+              "to": "/employee/home"
+            },
+            {
+              "subLinkContent": "View Payment Settings",
+              "placement": "d-none d-md-flex",
+              "to": "/employee/home"
+            },
+            {
+              "subLinkContent": "Change Payment Settings",
+              "placement": "d-none d-md-flex",
+              "to": "/employee/home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "navLink": "COMMUNICATIONS",
+      "dropdownMenu": [
+    
+        {
+          "id": "1",
+          "dropdownLink": "Incoming & Outgoing Communications",
+          "to": "/",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Upload Documents",
+          "to": "/",
+          "dropdownSubLinks": []
+        }
+      ]
+    },
+    {
+      "navLink": "FORMS LIBRARY",
+      "dropdownMenu": [
+    
+        {
+          "id": "1",
+          "to": "/",
+          "dropdownLink": "Find a Form",
+          "dropdownSubLinks": []
+        }
+      ]
+    }
+  ],
+  "navItemState": [
+    { "name": "PROFILE", "isExpanded": false },
+    { "name": "ENROLLMENT", "isExpanded": false },
+    { "name": "CLAIMS", "isExpanded": false },
+    { "name": "BILLING AND PAYMENTS", "isExpanded": false },
+    { "name": "COMMUNICATIONS", "isExpanded": false },
+    { "name": "FORMS LIBRARY", "isExpanded": false }
+  ],
+  "headerNavItem": [{ "name": "HOME" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id" : "dollar",
+  "name" : "dollar",
+ "locale": "en-US",
+ "currency": "USD",
+ "decimal": 2,
+ "hidden": false,
+ "className": "",
+ "classNameWrapper": "",
+ "type": "text",
+ "required": false,
+ "defaultValue": "test",
+ "label" : "test"
+}

@@ -1,0 +1,15 @@
+{
+  "range": {
+    "minRange": 1,
+    "maxRange": 5
+  },
+  "minLimitReached": true,
+  "maxLimitReached": true,
+  "resultCount": 2,
+  "paginationConfig": {
+    "defaultValue": "test",
+    "options": "test",
+    "leftTextAddOn": "test"
+  },
+  "setRange": {}
+}

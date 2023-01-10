@@ -1,0 +1,37 @@
+{
+  "view": {
+    "displayName": "Policy",
+    "title": "Request Policy Change"
+  },
+  "layout": {
+    "viewType": "ClientContractDetails",
+    "statusButton": {
+      "fontSize": "12px",
+      "color": "#00a190",
+      "borderRadius": "4px",
+      "border": "solid 1px #00a190"
+    },
+    "sectionHeader":{
+      "breadcrumbs":[{ "to": "", "text": "Policy" }],
+      "title":"Policy Details",
+      "current":"Policy Details"
+    },
+    "actionCall":[
+      {
+        "treeName": "treeData1",
+        "apiconfig": {
+          "url": "/lifeContractDetails"
+        }
+      }
+    ],
+    "selectListConfig":{
+      "reduxDataStore":"contracts",
+      "reduxDataSector":{
+        "id": "buid",
+        "value":"internalPolicyId",
+        "status":"status",
+        "label": "Policy "
+      }
+    }
+  }
+}

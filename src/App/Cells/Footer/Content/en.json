@@ -1,0 +1,20 @@
+{
+  "companyLogo" : "MMC_new_Logo_Small.svg",
+  "companyLogoRow" : "row d-flex justify-content-between sec-row ",
+  "companyLogoCol" : "col-4 align-self-center ",
+
+  "copyRightsTextColClassName": "col-8 pl-0  align-self-center justify-content-end copyright ",
+  "copyRightsTextClassName": "text-right   py-0 my-0 ",
+  "copyRightsText":"2022 Mercer Health & Benefits, LLC. All Rights Reserved.",
+
+  "quickLinksRow": "row  d-flex no-gutters list-inline justify-content-end pt-2 divLinks  ",
+  "quickLinksCol": "col-auto px-1 list-items d-inline-block ",
+  "quickLinksColLast": "col-auto px-1 list-items-last d-inline-block ",
+
+  "quickLinks": [
+    { "link": "Terms of Use ", "to": "/termsOfUse" },
+    { "link": "Privacy Statement ", "to": "/privacyStatement" },
+    { "link": "Supported Browsers ", "to": "/supportedBrowsers" },
+    { "link": "Cookie Notice", "to": "/cookieNotice"  }
+  ]
+}

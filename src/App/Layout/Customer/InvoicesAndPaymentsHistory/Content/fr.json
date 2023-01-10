@@ -1,0 +1,19 @@
+{
+  "forms": {
+    "SearchForAnInvoice": {
+      "displayName": "Search for an Invoice"
+    }
+  },
+  "layout": {
+    "showNavigation": false,
+    "formClassName": "col-lg-12",
+    "formType": "searchForm",
+    "formLayoutType": "SearchInvoice",
+    "name": "Search for an Invoice",
+    "formSubmit": {
+      "url": "/search/invoice",
+      "failurePath" : "data?.result?.[0].$error",
+      "successPath"  : "data?.['_Result']"
+    }
+  }
+}

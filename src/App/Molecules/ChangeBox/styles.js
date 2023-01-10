@@ -1,0 +1,102 @@
+import { createGlobalStyle } from 'styled-components';
+import styled from 'styled-components';
+//Providing the theme as props which contain the data for theming to apply themes on
+// current name left card and current address left card
+export const Styles = createGlobalStyle`.current-address-left-card {
+  border-radius: 4px;
+  border: solid 1px #e1e1e1;
+  background-color:  ${({ theme }) =>
+    theme.components &&
+    theme.components.molecules &&
+    theme.components.molecules.changeBox &&
+    theme.components.molecules.changeBox.changeBoxBgColor};
+}
+
+.current-address-right-card {
+  border-radius: 4px;
+  border: solid 1px #e1e1e1;
+}
+
+.current-name-left-card {
+  border-radius: 4px;
+  border: solid 1px #e1e1e1;
+  background-color:  ${({ theme }) =>
+    theme.components &&
+    theme.components.molecules &&
+    theme.components.molecules.changeBox &&
+    theme.components.molecules.changeBox.changeBoxBgColor};
+}
+
+.current-name-right-card {
+  border-radius: 4px;
+  border: solid 1px #e1e1e1;
+}
+
+.changebox-general-items span {
+  font-family: Roboto;
+  font-size: 14px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.43;
+  letter-spacing: normal;
+  text-align: left;
+  color: #333333;
+}
+
+.changebox-general-items-right span {
+  font-family: Roboto;
+  font-size: 16px;
+  font-weight: 500;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 0.9;
+  letter-spacing: normal;
+  text-align: left;
+  color: #00a190;
+}
+
+.left-card-style {
+  margin-left: -15px;
+}
+
+.panel-side-header{
+  font-family: Roboto;
+  font-size: 18px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.73;
+  letter-spacing: normal;
+  text-align: left;
+  color: #1e2e5d;
+}
+
+.label-header{
+  font-family: Roboto;
+  font-size: 14px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.03;
+  letter-spacing: normal;
+  text-align: left;
+  color: #666666;
+}
+
+.header-text {
+  font-family: Roboto;
+  font-size: 32px;
+  font-weight: 300;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 0.98;
+  letter-spacing: normal;
+  text-align: left;
+  color: #000000;
+}
+
+.hide-scrollbar{
+  overflow-x: hidden;
+}
+`;

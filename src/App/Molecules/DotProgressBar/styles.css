@@ -1,0 +1,55 @@
+
+
+.events {
+  padding : 0px;
+  margin : 0 px;
+}
+.events li { 
+  display: flex; 
+ 
+}
+
+.events time { 
+  position: relative;
+ }
+
+.events time::after { 
+   content: "";
+   position: absolute;
+   z-index: 2;
+   right: 0;
+   top: 0;
+   transform: translateX(50%);
+   border-radius: 50%;
+   background: #fff;
+   border: var(--my-color-var);
+   width: .8em;
+   height: .8em;
+}
+
+
+.events span {
+  padding: 0 1.5em 1.5em 1.5em;
+  position: relative;
+  margin-left: -1px;
+  font-size: 14px;
+
+}
+
+.events span::before {
+   content: "";
+   position: absolute;
+   z-index: 1;
+   left: 0;
+   height: 100%;
+}
+
+.events strong {
+   display: block;
+   font-weight: bolder;
+}
+
+
+.events, 
+.events *::before, 
+.events *::after { box-sizing: border-box; font-family: arial; }

@@ -1,0 +1,21 @@
+{
+  "navBarLinks": [
+    {
+      "navLink": "HOME",
+      "dropdownMenu": [],
+      "to": "/configurator/home"
+    },
+    {
+      "navLink": "ADD THEMING",
+      "dropdownMenu": [],
+      "to": "/configurator/theming"
+    },
+    {
+      "navLink": "UPDATE THEMING",
+      "dropdownMenu": [],
+      "to": "/configurator/updateTheming"
+    }
+  ],
+  "navItemState": [],
+  "headerNavItem": [{ "name": "HOME" }]
+}

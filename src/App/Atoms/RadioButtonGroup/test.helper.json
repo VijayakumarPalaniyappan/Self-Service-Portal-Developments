@@ -1,0 +1,22 @@
+{
+  "gender" : {   
+              "name" : "gender", 
+              "id"   : "gender",
+              "inputs" :[
+                  {"label" : "Male",   "value" : "gMale"},
+                  {"label" : "Female", "value" : "gFemale"}
+              ],
+              "value"   : false,
+              "checked" : false
+            },
+ "member" : {  
+              "name" : "member", 
+              "id"   : "member",
+              "inputs" :[
+                  {"label" : "All Members",      "value" : "cAllMembers"},
+                  {"label" : "Enrolled Members", "value" : "cOnlyEnrolled"}
+              ],
+              "value"   : false,
+              "checked" : false
+            }
+}

@@ -1,0 +1,46 @@
+.card-header-image {
+  width: auto;
+  height: auto;
+}
+
+.panel-side-image {
+  /* width: auto;
+  height: auto; */
+  width: 100%;
+  height: 100%;
+  /* width: 360px;
+  height: 260px; */
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  border-bottom: 1px dotted black;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 120px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+
+  /* Position the tooltip */
+  position: absolute;
+  z-index: 1;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+}
+
+.tippy-text {
+  /* opacity: 1; */
+  font-size: 10pt;
+  font-weight: regular;
+  font-family: Noto Sans;
+  color: '#202020';
+  background-color: '#EDF9FC';
+}

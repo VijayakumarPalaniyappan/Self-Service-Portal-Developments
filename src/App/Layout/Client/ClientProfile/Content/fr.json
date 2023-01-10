@@ -1,0 +1,67 @@
+{
+  "forms": {
+    "GeneralInfo": {
+      "displayName": "Informations générales",
+      "title": "Informations générales",
+      "titleImage": "img_general_information.png",
+      "displayMode": "view",
+      "showDisplayMode": false
+    },
+    "ContactInfo": {
+      "displayName": "Coordonnées",
+      "title": "Coordonnées",
+      "titleImage": "img_contact_info.png",
+      "skipAddInitial": true,
+      "viewConentOnly": "true"
+    },
+    "ContactPerson": {
+      "displayName": "Personne de contact",
+      "title": "Personne de contact",
+      "titleImage": "img_contact_person.png",
+      "skipAddInitial": true,
+      "viewConentOnly": "true"
+    },
+    "BankAccount": {
+      "displayName": "Compte bancaire",
+      "title": "Compte bancaire",
+      "titleImage": "img_bank_info.png",
+      "skipAddInitial": true,
+      "viewConentOnly": "true"
+    },
+    "Divisions": {
+      "displayName": "Les divisions",
+      "title": "Les divisions",
+      "titleImage": "img_divisions_info.png",
+      "skipAddInitial": true,
+      "viewConentOnly": "true"
+    }
+  },
+ 
+  "layout": {
+    "hideAddNewBotton": true,
+    "showNavigation": false,
+    "hideActions": true,
+    "hideSubmitButton": true,
+    "formClassName": " col-lg-12 py-2.5",
+    "formType": "multiSectionForm",
+    "formLayoutType": "CompanyProfile",
+    "confirmation": {
+      "submissionTextBefore": "View",
+      "submissionTextAfter": " details",
+      "confirmationMessage": "The employee record has been created.",
+      "formReference": ["PersonalInfo"],
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/home"
+    },
+    "actionCall": {
+      "getCompanyProfileDetails": {
+        "apiconfig": {
+          "url": "/getCompanyProfileDetails"
+        }
+      }
+    }
+  }
+}

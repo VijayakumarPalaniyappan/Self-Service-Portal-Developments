@@ -1,0 +1,124 @@
+{
+  "forms": {
+    "EmployeeSelection": {
+      "displayName": "Employee Selection",
+      "title": "Employee Selection",
+      "titleImage": "icon_personal_information.png",
+      "skipAndGo": false
+    },
+    "EmployeeAdd": {
+      "innerForm": "multiSectionForm",
+      "path": "EnrollAnEmployee",
+      "displayName": "Create New Employee",
+      "title": "Create New Employee",
+      "titleImage": "icon_personal_information.png",
+      "skipAndGo": true
+    },
+    "EmployeeSearch": {
+      "innerForm": "searchForm",
+      "path": "EnrollAnEmployeeSearch",
+      "displayName": "Employee Search",
+      "title": "Employee Search",
+      "titleImage": "icon_personal_information.png"
+    },
+    "DivisionSelection": {
+      "displayName": "Division Selection",
+      "title": "Division Selection",
+      "titleImage": "icon_personal_information.png",
+      "skipAndGo": false,
+      "onNextApiCall": [
+        {
+          "apiconfig": {
+            "url": "/getEnrollment",
+            "APIfn": "getAPIResponse",
+            "objectName": "productList"
+          }
+         
+        }
+      ]
+    },
+    "ProductSelection": {
+      "skipAndGo": false,
+      "displayName": "Select Product",
+      "title": "Select Product",
+      "titleImage": "icon_personal_information.png",
+      "onNextApiCallSeq": [
+        {
+          "apiconfig": {
+            "url": "/getProducts"
+          },
+          "APIfn": "getAPIResponse",
+          "objectName": "result"
+        }
+      ]
+    },
+    "InsuredInformation": {
+      "skipAddInitial": true,
+      "skipAndGo": false,
+      "displayName": "Insured Information",
+      "title": "Insured Information",
+      "titleImage": "icon_personal_information.png"
+    },
+    "AddInsuredInformation": {
+      "skipStep": true,
+      "path": "EnrollAnEmployee",
+      "displayName": "Create New Employee",
+      "title": "Create New Employee",
+      "titleImage": "icon_personal_information.png",
+      "skipAndGo": true
+    },
+    "AddAdditionalInformation": {
+      "skipAddInitial": true,
+      "skipAndGo": false,
+      "displayName": "Insured Information",
+      "title": "Insured Information",
+      "titleImage": "icon_personal_information.png"
+    },
+    "Coverages": {
+      "displayName": "Coverage Selection",
+      "title": "Coverage Selection",
+      "titleImage": "icon_personal_information.png",
+      "skipAndGo": true,
+      "actionCall": {
+        "apiconfig": {
+          "url": "/getInsuredPolicyVehicleCoverages"
+        }
+      }
+    },
+    "BillingSettings" :{
+      "displayName": "Billing Settings",
+      "title": "Billilng Settings",
+      "titleImage": "icon_personal_information.png",
+      "skipAndGo": true,
+      "onNextApiCall": [
+        {
+          "apiconfig": {
+            "url": "/getAPIResponse"
+          },
+          "APIfn": "getEnrollment",
+          "objectName": "productList"
+        }
+      ]
+
+    }
+  },
+ 
+  "layout": {
+    "showNavigation": true,
+    "formClassName": " col-lg-9 py-5",
+    "formType": "stepForm",
+    "formLayoutType": "EnrollEmployee",
+    "confirmation": {
+      "submissionTextBefore": "View ",
+      "submissionTextAfter": " details",
+      "confirmationMessage": "",
+      "formReference": ["EmployeeSelection"],
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/companyProfile"
+    },
+    "cancelRedirect": "/searchForAnEmployee"
+  }
+}

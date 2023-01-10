@@ -1,0 +1,18 @@
+{
+    "modalConfig": {
+        "modalId": "censusLoadingInLayout",
+        "modalTitle": "Census Loading",
+        "modalDialog": "modalDialog",
+        "modalBody": "modalBody",
+        "footerElements": [[
+          {
+            "name": "closeButton",
+            "type": "button",
+            "placement": "col-md-1",
+            "className": "closeButton mr-4",
+            "label": "Close",
+            "data-dismiss": "modal"
+          }
+        ]]
+      }
+}

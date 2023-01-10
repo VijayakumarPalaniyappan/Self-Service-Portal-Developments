@@ -1,0 +1,152 @@
+{
+  "forms": {
+    "PersonalInformation": {
+      "displayName": "Employee Profile",
+
+      "skipAndGo": false,
+      "onNextApiCall": [
+        {
+          "apiconfig": {
+            "url": "/updateEmployeeInformation",
+            "APIfn": "getAPIResponse",
+            "objectName": "PersonalInformation",
+            "saveInRedux": true,
+            "reduxToRequestObjPath": "",
+            "reduxUiReadPath": ""
+          }
+        }
+      ]
+    },
+    "AddressInformation": {
+      "displayName": "Dependent Information",
+      "viewConentOnly": "true",
+      "skipAndGo": false
+    },
+    "EmploymentInformation": {
+      "displayName": "Coverage Selection",
+      "skipAndGo": false
+    },
+    "PreferredCommunication": {
+      "displayName": "Enrollment Summary",
+      "skipAndGo": true,
+      "skipAddInitial": true
+    }
+  },
+
+  "statusIcons": {
+    "complete": "check",
+    "visited": "minus",
+    "current": "chevron-left",
+    "locked": "lock"
+  },
+
+  "layout": {
+    "showNavigation": false,
+    "formClassName": " col-lg-9",
+    "additionalClass":"px-3",
+    "formType": "multiSectionForm",
+    "errorColor": "#F44336",
+    "formLayoutType": "EmployeeProfileConfig",
+    "errorColor": "#F44336",
+    "confirmation": {
+      "submissionTextBefore": "View ",
+      "submissionTextAfter": " details",
+      "confirmationMessage": "The employee record has been created.",
+      "formReference": ["PersonalInfo"],
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/employer/companyProfile"
+    },
+    "stepButtonLabels": {
+      "goBack": "Back",
+      "next": "Continue",
+      "submit": "Continue",
+      "cancel": "Cancel"
+    },
+    "stepButtonClasses": {
+      "goBack": " col-12 offset-lg-5 offset-md-4 col-lg-2 col-md-2 py-2",
+      "cancel": "hideElement",
+      "next": " col-12 col-lg-2 col-md-2 py-2"
+    },
+ 
+    "cancelRedirect": "/employer/searchForAnEmployee",
+
+
+    "onLoadApiCall": [
+      {
+        "apiconfig": {
+          "url": "/getClientByIdFromDb",
+          "APIfn": "getAPIResponse",
+          "objectName": "empConfigInfo",
+          "saveInRedux": true,
+          "reduxToRequestObjPath": "",
+          "reduxUiReadPath": ""
+        }
+      },
+      {
+        "apiconfig": {
+          "url": "/getAllPersonalDataFromDb",
+          "APIfn": "getAPIResponse",
+          "objectName": "personalInfo",
+          "saveInRedux": true,
+          "reduxToRequestObjPath": "",
+          "reduxUiReadPath": ""
+        }
+      },
+      {
+        "apiconfig": {
+          "url": "/getAllContactDataFromDb",
+          "APIfn": "getAPIResponse",
+          "objectName": "contactInfo",
+          "saveInRedux": true,
+          "reduxToRequestObjPath": "",
+          "reduxUiReadPath": ""
+        }
+      },
+      {
+        "apiconfig": {
+          "url": "/getAllEmploymentDataFromDb",
+          "APIfn": "getAPIResponse",
+          "objectName": "employmentInfo",
+          "saveInRedux": true,
+          "reduxToRequestObjPath": "",
+          "reduxUiReadPath": ""
+        }
+      },
+        {
+          "apiconfig": {
+            "url": "/getAllCommunicationDataFromDb",
+            "APIfn": "getAPIResponse",
+            "objectName": "communicationInfo",
+            "saveInRedux": true,
+            "reduxToRequestObjPath": "",
+            "reduxUiReadPath": ""
+          }
+        }
+      
+    ],
+
+    "onSubmitApiCall": [
+    
+      {
+        "apiconfig": {
+          "url": "/createClientIntoDb",
+          "APIfn": "getAPIResponse",
+          "objectName": "data",
+          "saveInRedux": false,
+          "failurePath":  "data?.data?.error",
+          "message": "Duplicate entry",
+          "successPath": "data?.result"
+         
+        }
+      }
+
+     
+    ],
+
+    "displayErrorModel": true
+  }
+
+}

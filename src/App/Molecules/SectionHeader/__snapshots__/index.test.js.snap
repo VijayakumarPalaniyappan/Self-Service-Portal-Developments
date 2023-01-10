@@ -1,0 +1,5 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tests for rendering SectionHeader Component - no target should pass shallow snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering SectionHeader Component should pass shallow snapshot test 1`] = `undefined`;

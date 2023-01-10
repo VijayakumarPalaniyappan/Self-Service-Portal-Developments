@@ -1,0 +1,13 @@
+{
+  "btn"  :{
+    "id" : "btnid",
+    "name" : "btn",
+    "type": "button",
+    "className": "cls",
+    "disabled": false,
+    "datatoggle" : "tgl",
+    "ariahaspopup" : "aria-haspopup",
+    "ariaexpanded": "aria-expanded"
+  }
+}
+

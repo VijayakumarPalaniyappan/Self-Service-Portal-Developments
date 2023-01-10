@@ -1,0 +1,109 @@
+  .accordion {
+    max-width: 37.5rem;
+    margin: 2rem auto;
+  }
+  
+  .accordion-title {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 0.75rem 0rem;
+    border-bottom: 0.06rem solid #00000033;
+  }
+
+  .dropdown-item:last-child .accordion-title {
+    border-bottom: none;
+  }
+
+  .dropdown-item {
+    padding: 0px 24px;
+    text-align: left;
+    font: normal normal 600 14px/19px;
+    letter-spacing: 0px;
+    color: #767676 !important;
+    opacity: 1;
+    font-size: 0.9rem;
+
+
+  }
+
+  .dropdown-item:focus, .dropdown-item:hover, .accordion-image:hover {
+    color: #2C6EF2 !important;
+    background-color: #FFFFFF;
+  }
+
+  .dropdown-item-open {
+    color: #202020 !important;
+  }
+
+  .accordion-image-container {
+    display: flex;
+  }
+
+  .accordion-image {
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.75rem;
+  }
+
+  .accordion-text {
+    margin-left: 0.47rem;
+    
+  }
+
+  .accordion-text-no-image {
+    margin-left: 1.5rem;
+  }
+  .accordion-options {
+    padding: 0.5rem 0rem;
+    border-bottom: 0.061px solid #00000033;
+    font-size: 0.9rem;
+  }
+  .accordion-item {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color:#002C77 !important;
+  }
+
+  .accordion-item:hover {
+    color: #2C6EF2 !important;
+    background-color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .accordion-content {
+    padding: 0 1.5rem;
+    border-bottom: 0.0625rem solid #00000033;
+    
+  }
+
+  .accordion-content > .accordion-content-item:first-child {
+    padding-top: 0.75rem;
+  }
+  .accordion-content > .accordion-content-item:last-child {
+    padding-top: 1rem;
+    padding-bottom: 0.75rem;
+
+  }
+
+  .dropdown-item-open:hover, .accordion-content:hover {
+    color: #202020 !important;
+  }
+  
+  .accordion-content-item {
+    display: flex;
+    white-space: initial;
+    /* padding-bottom: 0.75rem; */
+  }
+
+  .accordion-content-item-text {
+    margin: 0 !important;
+    font-size: 0.9rem;
+    line-height: 1.2rem;
+  }
+  .accordion-content-item-title {
+    font-weight: 600;
+  }

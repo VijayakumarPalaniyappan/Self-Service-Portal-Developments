@@ -1,0 +1,22 @@
+{
+    "id" : "cancel",
+    "name" : "cancel",
+    "buttonGroup": false,
+    "className": "",
+    "children" : "Cancel",
+    "loading": false,
+    "disabled": false,
+    "content": "cancel",
+    "mulitpleIndex" : true,
+    "result": "test",
+    "dropDownType": "image",
+    "element" : {
+      "callback" : {"valueFrom" : "test"}
+    },
+    "conditionalRender" : {"valueFrom" : "test", "hide" : false},
+    "options": [
+      { "value": "us", "text": "United States" },
+      { "value": "ca", "text": "Canada" },
+      { "value": "mx", "text": "Mexico" }
+    ]
+  }

@@ -1,0 +1,71 @@
+{
+    "headers": [
+      {
+        "value": "Référence",
+        "config": {
+          "className": ""
+        },
+        "valueType" : "checkBox"
+      },
+      {
+        "value": "Evènement",
+        "config": {
+          "className": ""
+        }
+      },
+      {
+        "value": "Date de déclaration",
+        "config": {
+          "className": ""
+        }
+      },
+      {
+        "value": "StatuT",
+        "config": {
+          "className": ""
+        }
+      }
+    ],
+    "body": [
+      {
+        "value": "data.name",
+        "rearSector": "",
+        "rearDataSegmentPath": "",
+        "type": "expression",
+        "config": {
+          "className": ""
+        },
+        "row" : [{"valueType" : "date"}, {"value" : "date"}]
+      },
+      {
+        "value": "data.lossType",
+        "rearSector": "",
+        "rearDataSegmentPath": "",
+        "type": "expression",
+        "config": {
+          "className": ""
+        }
+      },
+      {
+        "value": "data.declarationDate",
+        "rearSector": "",
+        "rearDataSegmentPath": "",
+        "type": "expression",
+        "config": {
+          "valueType": "date",
+          "format": "MM/DD/YYYY"
+        }
+      },
+      {
+        "value": "data.status",
+        "rearSector": "",
+        "rearDataSegmentPath": "",
+        "type": "expression",
+        "config": {
+          "optionsname": "StatusConstants",
+          "valueType": "status",
+          "value": ""
+        }
+      }
+    ]
+  }

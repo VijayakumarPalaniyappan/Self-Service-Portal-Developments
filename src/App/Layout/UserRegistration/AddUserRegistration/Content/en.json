@@ -1,0 +1,189 @@
+{
+  "forms": {
+    "EmployeeValidation": {
+      "displayName": "Employee Validation",
+      "needCustomizedApiCall1": true,
+      "onNextApiCall": [
+        {
+          "apiconfig": {
+            "url": "/sign-up/employee-data",
+            "APIfn": "getAPIResponse",
+            "objectName": "MFAAddEmployeeData",
+            "saveInRedux": true,
+            "reduxToRequestObjPath": "",
+            "reduxUiReadPath": ""
+          }
+        }
+      ]
+    },
+  
+    "UserAccountVerifyEmail": {
+      "displayName": "verify Email",
+      "onNextApiCall": [
+        {
+          "apiconfig": {
+            "url": "/sign-up/set-password",
+            "APIfn": "getAPIResponse",
+            "objectName": "MFAUserAccountVerifyEmailData",
+            "saveInRedux": true,
+            "reduxToRequestObjPath": "",
+            "reduxUiReadPath": ""
+          }
+        }
+      ]
+    },
+    "MultiFactorAuthentication": {
+      "displayName": "Multi Factor Authentication",
+      "onNextApiCall": [
+        {
+          "apiconfig": {
+            "url": "/sign-up/set-preferred-channel",
+            "APIfn": "getAPIResponse",
+            "objectName": "MFAMultiFactorAuthenticationData",
+            "saveInRedux": false,
+            "reduxToRequestObjPath": "",
+            "reduxUiReadPath": ""
+          }
+        }
+      ]
+    }
+  },
+  "formToShowAlert": "EmployeeValidation",
+  "isRegisteration": true,
+  "customizeBackBtnWidth": "custom",
+  "customizeContinueBtnWidth": "custom",
+  "hideSectionHeader": true,
+  "statusIcons": {
+    "complete": "check",
+    "visited": "minus",
+    "current": "chevron-left",
+    "locked": "lock"
+  },
+
+  "layout": {
+    "showNavigation": false,
+    "formClassName": " col-lg-12 py-6",
+    "formType": "stepForm",
+    "stepButtonLabels": {
+      "goBack": "Back",
+      "next": "Continue",
+      "submit": "Continue",
+      "cancel": "Cancel",
+      "Submit": "Continue"
+
+    },
+    
+    "stepButtonClasses": {
+      "goBack": "   col-12 ml-xl-auto  col-md-auto  pt-2 pb-1 px-xl-0 ml-0 pl-md-0 pl-2 pr-1 ml-md-0 pr-md-2 ",
+      "next": "       col-12  col-lg-auto col-md-auto  py-2  pr-xl-1 pl-xl-3   ml-xl-0  ml-md-0   pr-md-3 pr-lg-2  pr-0 pl-2  ",
+
+      "cancel": "hideElement"
+    },
+   
+    "formUser": "user",
+    "errorColor": "#F44336",
+    "dualColumn1": ["col-lg-6 col-md-5", "col-lg-6 col-md-7"],
+    "dualColumn": ["col-lg-5 col-md-5 px-0 ", "col-lg-7 col-md-7 pl-lg-5  px-0 "],
+
+    "formLayoutType": "AddUserRegistration",
+    "confirmation": {
+      "triBox":true,
+      "submissionTextBefore": "",
+      "submissionTextAfter": " details",
+      "formHeader": "User Registration",
+      "confirmationMessage": "You have successfully completed the user registration process!",
+      "tipTitle": "Did you Know?",
+      "tipMessage": "If you are physically tired, the best thing to do is exercise, as it will give you more energy than sitting.",
+      "formReference": ["EmployeeValidation"],
+      "confirmationImage": {
+        "imgLink": "Icon Thumbs Up.png",
+        "imgAlt": "Divisions"
+      },
+      "tipImage": {
+        "imgLink": "Icon Knowledge.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectMessage": "Click here to login",
+      "redirectURL": "/enrollment"
+    },
+    "bottomLink": {
+      "text": "Back to login",
+      "url": "/enrollment"
+    },
+    "cancelRedirect": "/employer/companyProfile",
+    "successRedirect": "/employer/companyProfile",
+    "shouldShowTip": false,
+    
+    "haveCallBeforeRedirect": "true",
+    "updatedLoggedUserEntity": "/userLegalEntitiy",
+    "leftCardDataPath": "loggedUserEntity?.legalEntityIdentity",
+    "rightCardDataPath": "UserAccount",
+    "errormessage": "red",
+    "formHeader": "32px",
+    "displayErrorModel": true,
+    "formSubmit": {
+      "url": "/sign-up/set-preferred-channel",
+      "failurePath": "data?.result?.[0].$error",
+      "successPath": "data?.['_Result']"
+    },
+
+      "onSubmitApiCall": [
+      {
+        "apiconfig": {
+          "url": "/sign-up/set-preferred-channel",
+          "APIfn": "getAPIResponse",
+          "objectName": "MFAMultiFactorAuthenticationData",
+          "saveInRedux": false,
+          "reduxToRequestObjPath": "",
+          "reduxUiReadPath": ""
+        }
+      }
+    ],
+    "passwordBarStyle": {
+      "barColors" : {
+        "defaultColor" : "#DADADA",
+        "weakColor"    : "#FF0054",
+        "mediumColor"  : "#FEBD01",
+        "strongColor"  : "#8BC926"
+      },
+      "width"        :" 25%", 
+      "height"       : "0.25rem",
+      "messageHeight": "1rem",
+
+      "progressClasses":{
+        "rowWrapper": "row progress-bg ml-0 mr-0",
+        "colWrapper": "col-12  progress  mt-1 mb-0 mr-0 pr-0"
+      }
+    },
+    "toolTipStyle": {
+      "toolTipClasses" : {
+        "outerRow"          : "row tippy-text ml-0 pl-0 pt-0 pb-0 justify-content-between",
+        "contentOuterCol"   : "col tippy-text mt-3 pt-5 px-2 justify-content-center",
+        "titleOuterRow"     : "row mt-5",
+        "titleInnerCol"     : "col-12 mx-0 pt-3 pr-0 px-0",
+        "titleInnerRow"     : "row ml-0 py-0 my-0 pb-1 pl-4 text-left",
+        "tipsOuterRow"      : "row ",
+        "tipsOuterCol"      : "col-12 mr-3  pl-0 pr-3 mr-5 pb-3 pt-1",
+        "tipsInnerRow"      : "row mr-2",
+        "tipsInnerColPullet": "col-1 px-0 mx-0",
+        "tipsInnerColText"  : "col-11 px-0 mx-0",
+
+         "placement": "right-end",
+         "maxWidth" : "250px"
+      },
+      "tipStyle": {
+        "titleInnerCol": {
+          "color"          :"#004280", 
+          "backgroundColor":"#EDF9FC", 
+          "fontWeight"     : "bold", 
+          "fontSize"       :"12pt"
+        },
+        "tipOuterCol": {
+          "color"          :"#202020", 
+          "backgroundColor":"#EDF9FC"
+        }
+      }
+    }
+   
+  }
+}

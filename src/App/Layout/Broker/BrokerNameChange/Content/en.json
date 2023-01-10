@@ -1,0 +1,34 @@
+{
+    "forms": {
+      "BrokerNewName": {
+        "displayName": "Broker Name",
+        "title": "New Broker Name",
+        "titleImage": "icon_new_name.png"
+      },
+      "BrokerNameValidation": {
+        "displayName": "Broker Name Change Validation",
+        "title": "Broker Name Change Validation",
+        "titleImage": "icon_new_name.png"
+      }
+    },
+    "statusIcons": {
+      "complete": "check",
+      "visited": "minus",
+      "current": "chevron-left",
+      "locked": "lock"
+    },
+    "layout": {
+      "showNavigation": true,
+      "formClassName": " col-lg-9 py-5",
+      "formType": "stepForm",
+      "formLayoutType": "BrokerNameChange",
+      "cancelRedirect": "/brokerProfile",
+      "formSubmit": {
+        "url":"/changeBrokerName",
+        "failurePath" : "data?.result?.[0].$error",
+        "successPath"  : "data?.['_Result']"
+      },
+      "leftCardDataPath" : "loggedUserEntity?.brokerIdentity",
+      "rightCardDataPath":"BrokerNewName"
+    }
+  }

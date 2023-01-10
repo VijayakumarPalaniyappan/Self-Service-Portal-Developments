@@ -1,0 +1,8 @@
+
+[
+  { "text": "Default", "value": "Default Theme" },
+  { "text": "Dark", "value": "Dark Theme" },
+  { "text": "Light", "value": "Light Theme" },
+  { "text": "Party", "value": "Party Theme" }
+
+]

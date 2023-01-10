@@ -1,0 +1,10 @@
+
+.primaryGroupOutline {
+  background-color: #ffffff !important;
+  border-color: #1a88e2 !important;
+}
+
+.primaryGroupOutline:hover {
+  color: #1a88e2 !important;
+  background-color:#ffffff !important;
+} 

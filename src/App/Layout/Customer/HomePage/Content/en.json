@@ -1,0 +1,57 @@
+{
+  "view": {
+    "displayName": "View Invoice",
+    "title": "View Invoice"
+  },
+  "layout": {
+    "statusButton": {
+      "fontSize": "12px",
+      "color": "#d51b61",
+      "borderRadius": "4px",
+      "border": "solid 1px #d51b61"
+    },
+    "viewType": "HomePageView",
+    "actionCall": {
+      "searchClientPolicies": {
+        "apiconfig": {
+          "url": "/searchClientPolicies",
+          "loader" : false
+        }
+      },
+      "searchClaims": {
+        "apiconfig": {
+          "url": "/searchClaims",
+          "APIfn": "getAPIResponse",
+          "loader" : false
+        }
+      },
+      "clientContactDetails": {
+        "apiconfig": {
+          "url": "/clientContactDetails",
+          "APIfn": "getAPIResponse",
+          "responseIdentifier": "contracts",
+          "saveInRedux": true
+        }
+      },
+      "getInvoice" : {       
+        "apiconfig": {
+          "url": "/getInvoice",
+          "APIfn": "getAPIResponse",
+          "responseIdentifier": "Payments",
+          "saveInRedux": true
+        }
+      },
+       "getAllPossibleAccountsForClient": {
+        "apiconfig": {
+          "url": "/getAllPossibleAccountsForClient"
+        }
+      },
+      "searchAccountOperationsWithCriteria": {
+        "apiconfig": {
+          "url": "/searchAccountOperationsWithCriteria"
+        }
+      }
+     
+    }
+  }
+}

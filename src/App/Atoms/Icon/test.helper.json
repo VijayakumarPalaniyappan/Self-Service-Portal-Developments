@@ -1,0 +1,68 @@
+{
+  "userCircle"  :
+  {
+    "iconType": ["fa", "user-circle"],    
+    "className": "dropdown-toggle header_user_icon",
+    "size" : "2x",
+    "label" : "",
+    "rest" :"...rest"
+  }, 
+  "bars"  :
+  {
+    "iconType": ["fas", "bars"],    
+    "className": "iconContainer",
+    "size" : "2x",
+    "label" : ""
+  }, 
+  "facebook"  :
+  {
+    "iconType": ["fab","facebook-f"],    
+    "className": "mx-3",
+    "size" : "2x",
+    "label" : ""
+  }, 
+  "twitter"  :
+  {
+    "iconType": ["fab","twitter"],    
+    "className": "mx-3",
+    "size" : "2x",
+    "label" : ""
+  }, 
+  "youtube"  :
+  {
+    "iconType": ["fab","youtube"],    
+    "className": "mx-3",
+    "size" : "2x",
+    "label" : ""
+  }, 
+  
+  "linkedIn"  :
+  {
+    "iconType": ["fab","linkedin "],    
+    "className": "mx-3",
+    "size" : "2x",
+    "label" : ""
+  }, 
+  "calendar"  :
+  {
+    "iconType": ["far", "calendar-alt"],
+    "className": "calendarIcon",
+    "size" : "",
+    "label" : ""
+  }, 
+  "circle"  :
+  {
+    "icon": ["fa", "circle"],
+    "className": "fa-stack-2x notification_circle_icon",
+    "size" : "",
+    "label" : ""
+  }, 
+  "bell"  :
+  {
+    "iconType": ["fa", "bell"],
+    "className": "fa-stack-1x fa-inverse",
+    "size" : "",
+    "label" : ""
+  }
+}
+

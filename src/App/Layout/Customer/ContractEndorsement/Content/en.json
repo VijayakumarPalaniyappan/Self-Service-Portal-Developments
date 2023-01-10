@@ -1,0 +1,139 @@
+{
+  "forms": {
+    "LoanSelection": {
+      "displayName": "LoanSelection",
+      "title": "Loan Selection",
+      "titleImage": "icon_personal_information.png",
+      "skipAndGo": false,
+
+      "onNextApiCallSeq": [
+        {
+          "apiconfig": {
+            "url": "/getDocumentRequestsContainerForClaimEndorsement"
+          },
+          "APIfn": "getAPIResponse",
+          "objectName": "GetDocumentEndorsement",
+          "saveInRedux": true
+        },
+        {
+          "apiconfig": {
+            "url": "/getPrincipalBalanceForLoanAtDate"
+          },
+          "APIfn": "getAPIResponse",
+          "objectName": "GetPrincipalBalanceForLoan",
+          "saveInRedux": true
+        }
+      ]
+    },
+    "BuyBack": {
+      "displayName": "BuyBack",
+      "title": "Entering the buyback and submitting it",
+      "titleImage": "img_contact_info.png",
+      "skipAndGo": false
+    }
+  },
+ 
+
+  "layout": {
+    "showNavigation": true,
+    "formClassName": " col-lg-9 py-5",
+    "formType": "stepForm",
+    "formLayoutType": "ContractEndorsement",
+    "stepButtonLabels": {
+      "goBack": "Go Back",
+      "next": "Next",
+      "submit": "Submit",
+      "cancel": "Cancel"
+    },
+    "confirmation": {
+      "submissionTextBefore": "",
+      "submissionTextAfter": "",
+      "confirmationMessage": "Your request has been submitted successfully.",
+      "confirmationMessageTwo": "Our teams will study your file and get back to you quickly.",
+      "redirectMessage": "Retour sur avenant au contrat.",
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/client/home"
+    },
+    "cancelRedirect": "/client/home",
+    "formSubmit": {
+      "url": "/loanReimbursementEndorsement",
+      "failurePath" : "data?.result?.[0].$error",
+      "successPath"  : "data?.['_Result']"
+    },
+    "displayErrorModel": true,
+    "actionCall": {
+      "getLoanPolicyDetails": {
+        "apiconfig": {
+          "url": "/getLoanPolicyDetails"
+        }
+      },
+      "getPrincipalBalanceForLoanAtDate": {
+        "apiconfig": {
+          "url": "/getPrincipalBalanceForLoanAtDate"
+        }
+      }
+    },
+    "modals": [
+      {
+        "modalId": "buyBack",
+        "modalTitle": "Vouchers",
+        "modalDialog": "modalDialog",
+        "modalBody": "modalBody",
+        "elements": [
+          [
+            {
+              "type": "fileUploader",
+              "name": "excel-file-uploader",
+              "label": "",
+              "placement": "col-lg-12 col-sm-12",
+              "validations": {},
+              "config": {
+                "uploadErrorMessage": "Please add file(s) with extension- pdf and size less than 300kb",
+                "browserButton": {
+                  "dropperText": "Drag and drop file here to upload",
+                  "label": "Browse and Upload",
+                  "acceptFileLists": [".pdf"],
+                  "maxSizeHeigth": "5120",
+                  "maxSizeWidth": "1024",
+                  "acceptErrorMessage": ["File type must be"],
+                  "maxSizeErrorMessage": ["File is larger than", "byte"]
+                },
+                "processButton": {
+                  "label": "Validate"
+                }
+              }
+            }
+          ]
+        ],
+        "footerElements": [
+          [
+            {
+              "name": "closeButton",
+              "type": "button",
+              "placement": "col-md-1",
+              "className": "closeButton mr-4",
+              "label": "Close",
+              "data-dismiss": "modal"
+            }
+          ]
+        ],
+        "confirmationMessage": "Validated successfully.",
+        "confirmationImage": {
+          "imgLink": "icon_success.png",
+          "imgAlt": "ivisions"
+        }
+      }
+    ],
+    "sectionHeader": {
+      "breadcrumbs": [
+        { "to": "", "text": "Contract" },
+        { "to": "/", "text": "Certificate Administration" }
+      ],
+      "title": "Amendment to the contract",
+      "current": "Amendment to the contract"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "forms": {
+    "SearchForAnEnrollment": {
+      "displayName": "Search for an Enrollment"
+    }
+  },
+  "layout": {
+    "showNavigation": false,
+    "formClassName": "col-lg-12",
+    "formType": "searchForm",
+    "formLayoutType": "SearchEnrollment",
+    "creationText": "New Enrollment",
+    "name": "Search for an Enrollment",
+    "formSubmit": {
+      "url": "/search/enrollment",
+      "failurePath" : "data?.result?.[0].$error",
+      "successPath"  : "data?.['_Result']"
+    },
+    "modals": [
+      {
+        "modalId": "MemberParticipationModal",
+        "modalTitle": "Participation Information",
+        "modalDialog": "modalDialog",
+        "modalBody": "modalBody",
+        "footerElements": [
+          [
+            {
+              "name": "closeButton",
+              "type": "button",
+              "placement": "col-md-1",
+              "className": "closeButton",
+              "label": "Close",
+              "data-dismiss": "modal"
+            }
+          ]
+        ]
+      }
+    ],
+
+    "actionCall": {
+      "search": {
+        "apiconfig": {
+          "url": "/getParticipations"
+        }
+      }
+    },
+    "sectionHeader": {
+      "breadcrumbs": [],
+      "sectionHeaderButtons": [
+        {
+          "type": "button",
+          "label": "Participation Information",
+          "className": "participationInformation float-md-left float-lg-none",
+          "url": "#",
+          "icon": "pie-chart.png",
+          "target": "MemberParticipationModal",
+          "toggle": "modal"
+        },
+        {
+          "type": "button",
+          "label": "New Enrollment",
+          "className": "dropdown-toggle newEnrollment float-md-left float-lg-none",
+          "url": "#",
+          "carot": true
+        }
+      ]
+    }
+  }
+}

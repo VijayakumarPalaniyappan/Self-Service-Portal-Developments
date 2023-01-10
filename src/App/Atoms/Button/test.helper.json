@@ -1,0 +1,74 @@
+{
+  "cancel"  :{
+    "id" : "cancel",
+    "name" : "cancel",
+    "buttonGroup": false,
+    "className": "",
+    "children" : "Cancel",
+    "loading": false,
+    "disabled": false,
+    "content": "cancel",
+    "mulitpleIndex" : true,
+    "result": "test",
+    "element" : {
+      "callback" : {"valueFrom" : "test"}
+    },
+    "conditionalRender" : {"valueFrom" : "test", "hide" : false}
+  },
+  "noButtonGroup"  :{
+    "id" : "cancel",
+    "name" : "cancel",
+    "className": "",
+    "children" : "Cancel",
+    "loading": false,
+    "disabled": false,
+    "content": "cancel",
+    "element" : {
+      "callback" : {"valueFrom" : "test"}
+    },
+    "conditionalRender" : {"valueFrom" : "test", "hide" : false}
+  },
+  "next"  :{
+    "id" : "next",
+    "name" : "next",
+    "buttonGroup": false,
+    "className": "",
+    "children" : "Next",
+    "loading": false,
+    "disabled": false,
+    "content": "next",
+    "element" : {
+      "callback" : {"valueFrom" : "test"}
+    },
+    "conditionalRender" : {"valueFrom" : "test", "hide" : false}
+  },
+  "aboutUs"  :{
+    "id" : "aboutUs",
+    "name" : "aboutUs",
+    "buttonGroup": false,
+    "className": "",
+    "children" : "AboutUs",
+    "loading": false,
+    "disabled": false,
+    "content": "aboutUs",
+    "element" : {
+      "callback" : {"valueFrom" : "test"}
+    },
+    "conditionalRender" : {"valueFrom" : "test", "hide" : false}
+  },
+  "contactUs"  :{ 
+    "id" : "contactUs",
+    "name" : "contactUs",
+    "buttonGroup": false,
+    "className": "",
+    "children" : "ContactUs",
+    "loading": false,
+    "disabled": false,
+    "content": "contactUs",
+    "element" : {
+      "callback" : {"valueFrom" : "test"}
+    },
+    "conditionalRender" : {"valueFrom" : "test", "hide" : false}
+  }
+}
+

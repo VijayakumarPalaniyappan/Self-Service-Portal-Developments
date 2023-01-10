@@ -1,0 +1,15 @@
+{
+  "policyLinks": [
+    { "link": "LÉGAL", "to": "/" },
+    { "link": "POLITIQUE DE CONFIDENTIALITÉ", "to": "/" },
+    { "link": "POLITIQUE DE COOKIE", "to": "/" }
+  ],
+  "siteLinks": [
+    { "link": "PLAN DU SITE", "to": "/" },
+    { "link": "CONDITIONS D'UTILISATION", "to": "/" }
+  ],
+  "socials": ["twitter", "linkedin", "youtube", "facebook-f"],
+  
+  "rightsText":"Mphasis Wyde. Tous les droits sont réservés."
+
+}

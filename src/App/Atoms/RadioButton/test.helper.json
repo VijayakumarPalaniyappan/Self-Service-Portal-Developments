@@ -1,0 +1,17 @@
+{
+  "gender" : {   
+              "name" : "gender", 
+
+              "inputs" :[
+                  {"label" : "Male",   "value" : "gMale", "id" : "MaleId", "icon" : "maleIcon", "checked" : "false"},
+                  {"label" : "Female", "value" : "gFemale", "id" : "FemaleId", "icon" : "femaleIcon", "checked" : "false"}
+              ]
+            },
+ "member" : {  
+              "name" : "member", 
+              "inputs" :[
+                  {"label" : "All Members",      "value" : "cAllMembers", "id" :  "All MembersId", "icon" : "allIcon", "checked" : "false"},
+                  {"label" : "Enrolled Members", "value" : "cOnlyEnrolled", "id" :  "Enrolled MembersId", "icon" : "enrolledIcon", "checked" : "false"}
+              ]
+            }
+}

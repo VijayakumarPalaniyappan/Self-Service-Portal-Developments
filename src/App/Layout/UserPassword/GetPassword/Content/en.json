@@ -1,0 +1,156 @@
+{
+  "forms": {
+      "EmployeeValidationForgotPassword": {
+      "displayName": "Employee Validation Password"
+    },
+    "MFAForgotPassword": {
+      "displayName": "verify Email"
+    },
+    "PasswordValidation": {
+      "displayName": "Name Change Validation Password"
+    }
+   
+  
+  },
+  "customizeBackBtnWidth": "custom",
+  "customizeContinueBtnWidth": "custom",
+  "isUserInfo": "UserInformation",
+  "isPassword": true,
+  "hideSectionHeader": true,
+  "statusIcons": {
+    "complete": "check",
+    "visited": "minus",
+    "current": "chevron-left",
+    "locked": "lock"
+  },
+
+  "layout": {
+    "showNavigation": false,
+    "formClassName": " col-lg-12 py-6 px-lg-2 px-0 ",
+    "formType": "stepForm",
+    "stepButtonLabels": {
+      "goBack": "Back",
+      "next": "Continue",
+      "submit": "Continue",
+      "cancel": "Cancel"
+    },
+    "stepButtonClasses": {
+      "goBack": " col-12 ml-xl-auto col-md-auto  pt-2 pb-1 px-xl-0 ml-lg-4  ml-3 ml-xl-1 pr-5 ml-md-0 pr-md-2 pl-md-0",
+      "cancel": "hideElement",
+      "next": "   col-12  col-lg-auto col-md-auto py-2    ml-xl-3  ml-lg-4 ml-md-0 ml-3 pr-5 px-xl-0 pr-lg-2 pl-md-0 pr-md-4 mr-md-1  "
+    },
+    "stepButtonStyle" : {"alignSelf": "flex-end"},
+
+    "formUser": "user",
+    "errorColor": "#F44336",
+    "dualColumn": ["col-xl-5 col-lg-5 col-md-5 px-xl-5 mx-xl-0 px-md-4 mx-md-4  ", "  col-xl-6 col-lg-6  col-md-6 offset-xl-1 mb-0 pt-2 pr-lg-4 pr-md-0 pr-1 "],
+    "formLayoutType": "GetPassword",
+    "confirmation": {
+      "triBox":true,
+      "submissionTextBefore": "",
+      "submissionTextAfter": " details",
+      "formHeader": "Reset Password",
+      "confirmationMessage": "You have successfully changed your password.",
+      "tipTitle": "Did you Know?",
+      "tipMessage": "If you are physically tired, the best thing to do is exercise, as it will give you more energy than sitting.",
+      "formReference": ["EmployeeValidationForgotPassword"],
+      "confirmationImage": {
+        "imgLink": "Icon Thumbs Up.png",
+        "imgAlt": "Divisions"
+      },
+      "confirmationSuccessImage": {
+        "imgLink": "ForgotUserNameSad.png",
+        "imgAlt": "Divisions"
+      },
+      "tipImage": {
+        "imgLink": "Icon Knowledge.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectMessage": "Click here to login",
+      "redirectURL": "/enrollment"
+    },
+    "bottomLink": {
+      "text": "Back to login",
+      "url": "/enrollment"
+    },
+    "shouldShowTip": false,
+
+    "cancelRedirect": "/employer/companyProfile",
+    "successRedirect": "/employer/companyProfile",
+    "haveCallBeforeRedirect": "true",
+    "updatedLoggedUserEntity": "/userLegalEntitiy",
+    "leftCardDataPath": "loggedUserEntity?.legalEntityIdentity",
+    "rightCardDataPath": "UserAccount",
+    "errormessage": "red",
+    "formHeader": "32px",
+    "displayErrorModel": true,
+
+      "onSubmitApiCall": [
+      {
+        "apiconfig": {
+          "url": "",
+          "APIfn": "getAPIResponse",
+          "objectName": "data",
+          "saveInRedux": false,
+          "failurePath": "data?.data?.error",
+          "successPath": "data?._Result"
+  
+        }
+      }
+    ],
+  
+    "passwordBarStyle": {
+      "barColors" : {
+        "defaultColor" : "#DADADA",
+        "weakColor"    : "#FF0054",
+        "mediumColor"  : "#FEBD01",
+        "strongColor"  : "#8BC926"
+      },
+      "width"        :" 25%", 
+      "height"       : "0.25rem",
+      "messageHeight": "1rem",
+
+      "progressClasses":{
+        "rowWrapper": "row progress-bg ml-0 mr-0",
+        "colWrapper": "col-12  progress  mt-1 mb-0 mr-0 pr-0"
+      }
+    },
+    "toolTipStyle": {
+      "toolTipClasses" : {
+        "outerRow"          : "row tippy-text ml-0 pl-0 pt-0 pb-0 justify-content-between",
+        "contentOuterCol"   : "col tippy-text mt-3 pt-5 px-2 justify-content-center",
+        "titleOuterRow"     : "row mt-5",
+        "titleInnerCol"     : "col-12 mx-0 pt-3 pr-0 px-0",
+        "titleInnerRow"     : "row ml-0 py-0 my-0 pb-1 pl-4 text-left",
+        "tipsOuterRow"      : "row ",
+        "tipsOuterCol"      : "col-12 mr-3  pl-0 pr-3 mr-5 pb-3 pt-1",
+        "tipsInnerRow"      : "row mr-2",
+        "tipsInnerColPullet": "col-1 px-0 mx-0",
+        "tipsInnerColText"  : "col-11 px-0 mx-0",
+
+         "placement": "right-end",
+         "maxWidth" : "250px"
+      },
+      "tipStyle": {
+        "titleInnerCol": {
+          "color"          :"#004280", 
+          "backgroundColor":"#EDF9FC", 
+          "fontWeight"     : "bold", 
+          "fontSize"       :"12pt"
+        },
+        "tipOuterCol": {
+          "color"          :"#202020", 
+          "backgroundColor":"#EDF9FC"
+        }
+      }
+    }
+   
+  }
+
+
+
+ 
+
+ 
+  
+}

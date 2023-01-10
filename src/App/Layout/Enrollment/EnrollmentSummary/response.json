@@ -1,0 +1,215 @@
+{
+    "treedata": {
+        "treeGroup": [
+            {
+                "treeBody": [
+                    {
+                        "treeLayout": [
+                            {
+                                "section": [
+                                    [
+                                        {
+                                            "text": "Name",
+                                            "placement": "col-lg-3 col-sm-3; mt-2 text-14b"
+                                        },
+                                        {
+                                            "text": "Gender",
+                                            "placement": "col-lg-2 col-sm-2; mt-2 text-14b"
+                                        },
+                                        {
+                                            "text": "Date of Birth",
+                                            "placement": "col-lg-2 col-sm-2; mt-2 text-14b"
+                                        },
+                                        {
+                                            "text": "Address",
+                                            "placement": "col-lg-5 col-sm-5; mt-2 text-14b"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "collapse": true,
+                                            "value": "",
+                                            "placement": "col-lg-3 col-sm-3 prod-text-14",
+                                            "sector": "name"
+                                        },
+                                        {
+                                            "placement": "col-lg-2 col-sm-2 prod-text-14",
+                                            "sector": "gender"
+                                        },
+                                        {
+                                            "elementor": true,
+                                            "content": "",
+                                            "placement": "col-lg-2 col-sm-2 prod-text-14",
+                                            "sector": "dateofbirth",
+                                            "name": " coverage-subscrpitiondate",
+                                            "value": "",
+                                            "type": "readOnly",
+                                            "insideSpan": true,
+                                            "config": {
+                                                "valueType": "date",
+                                                "format": "MM/DD/YYYY"
+                                            }
+                                        },
+                                        {
+                                            "placement": "col-lg-5 col-sm-5 prod-text-14",
+                                            "sector": "address"
+                                        },
+                                        {
+                                            "subTreeLayout": {
+                                                "section": [
+                                                    [
+                                                        {
+                                                            "text": "Policy id",
+                                                            "placement": "listHeaderItem"
+                                                        },
+                                                        {
+                                                            "text": "Reference",
+                                                            "placement": "listHeaderItem"
+                                                        },
+                                                        {
+                                                            "text": "Effective Date",
+                                                            "placement": "listHeaderItem"
+                                                        },
+                                                        {
+                                                            "text": "Premium",
+                                                            "placement": "listHeaderItem"
+                                                        }
+                                                    ],
+                                                    [
+                                                        {
+                                                            "collapse": true,
+                                                            "value": "",
+                                                            "placement": "arrowListItem",
+                                                            "sector": "policy_id"
+                                                        },
+                                                        {
+                                                            "placement": "itemText",
+                                                            "sector": "reference"
+                                                        },
+                                                        {
+                                                            "elementor": true,
+                                                            "content": "",
+                                                            "placement": "itemText",
+                                                            "sector": "effectivedate",
+                                                            "name": "invoiceFrequency-label",
+                                                            "type": "readOnly",
+                                                            "value": "",
+                                                            "insideSpan": true,
+                                                            "config": {
+                                                                "valueType": "date",
+                                                                "format": "MM/DD/YYYY"
+                                                            }
+                                                        },
+                                                        {
+                                                            "placement": "itemText",
+                                                            "sector": "premium"
+                                                        }
+                                                    ]
+                                                ],
+                                                "placement": "treeSubLayout"
+                                            }
+                                        }
+                                    ]
+                                ],
+                                "placement": "treeBodyLayout"
+                            }
+                        ],
+                        "placement": ""
+                    }
+                ]
+            }
+        ]
+    },
+    "placementStyle": [
+        {
+            "billingCardHeader": {
+                "placement": "row col-lg-12 col-sm-12 text-16 header-single-container"
+            }
+        },
+        {
+            "treeBodyLayout": {
+                "placement": "row col-lg-12 col-sm-12 treeBodyLayout"
+            }
+        },
+        {
+            "treeSubLayout": {
+                "placement": "row col-lg-12 col-sm-12 treeSubLayout list-row"
+            }
+        },
+        {
+            "plainSection": {
+                "placement": "col-lg-12 col-sm-12"
+            }
+        },
+        {
+            "listPlainContainer": {
+                "placement": "col-lg-12 col-sm-12 list-row"
+            }
+        },
+        {
+            "treeSectionLayout": {
+                "placement": "col-lg-12 col-sm-12 list-row treeSectionLayout"
+            }
+        },
+        {
+            "headerSingleContainer": {
+                "placement": "col-lg-12 col-sm-12 text-16 header-single-container"
+            }
+        },
+        {
+            "treeSubLayout": {
+                "placement": "row col-lg-12 col-sm-12 treeSubLayout list-row"
+            }
+        },
+        {
+            "treeSectionLayout": {
+                "placement": "col-lg-12 col-sm-12 list-row treeSectionLayout"
+            }
+        },
+        {
+            "subheaderPlainContainer": {
+                "placement": "col-lg-11 col-sm-11 text-16 sub-header-plain-container list-border"
+            }
+        },
+        {
+            "headerText": {
+                "placement": "col-lg-3 col-sm-3 text-14b"
+            }
+        },
+        {
+            "subHeaderText": {
+                "placement": "col-lg-2 col-sm-2 text-14"
+            }
+        },
+        {
+            "itemText": {
+                "placement": "col-lg-3 col-sm-3 text-14"
+            }
+        },
+        {
+            "arrowListItem": {
+                "placement": "col-lg-3 col-sm-3 text-14b"
+            }
+        },
+        {
+            "listItem": {
+                "placement": "col-lg-2 col-sm-2 text-14 list-item"
+            }
+        },
+        {
+            "arrowHeaderText": {
+                "placement": "col-lg-3 col-sm-3 text-14b arrow-header-text"
+            }
+        },
+        {
+            "listHeaderItem": {
+                "placement": "col-lg-3 col-sm-3 text-14b"
+            }
+        },
+        {
+            "subItemText": {
+                "placement": "col-lg-2 col-sm-2 text-14"
+            }
+        }
+    ]
+}

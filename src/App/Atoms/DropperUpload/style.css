@@ -1,0 +1,10 @@
+.delete-cursor {
+    color: #1a88e2;
+    cursor: pointer;
+  }
+  
+ .file-status{
+    border-radius: 4px;
+    border: solid 1px #ececec;
+    background-color: #fcfcfc;
+ }

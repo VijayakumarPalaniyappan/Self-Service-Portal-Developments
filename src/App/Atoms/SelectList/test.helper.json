@@ -1,0 +1,51 @@
+{   "formik":
+    {
+        "values": {
+            "homePage": {
+                "submissionDate": "today"
+            },
+            "submissionDate":{
+                "recentDate": "today"
+            }
+        },
+        "errors": {},
+        "touched": {},
+        "isSubmitting": false,
+        "isValidating": false,
+        "submitCount": 0,
+        "initialValues": {
+            "homePage": {
+                "recentDate": "today"
+            }
+        },
+        "initialErrors": {},
+        "initialTouched": {},
+        "isValid": true,
+        "dirty": false,
+        "validateOnBlur": true,
+        "validateOnChange": true,
+        "validateOnMount": false
+    },
+    "formName": "homePage",
+    "element": {
+        "type": "readOnly",
+        "name": "submissionDate",
+        "label": "Submission Date",
+        "placement": " col-12 col-md-6 col-lg-6 mb-2",
+        "value": "",
+        "image": "number.png",
+        "config": {
+            "valueType": "date",
+            "format": "MM/DD/YYYY",
+            "className" : "test", 
+            "placementClass" : "test", 
+            "parentClass" : "test",
+            "listClassName" : "test"
+        },
+        "subElement" :{
+            "name" : "test",
+            "labelClassName" : "date-card-element-label"
+        }
+    },
+    "selectOptions" :[{"key" : "value" }]
+}

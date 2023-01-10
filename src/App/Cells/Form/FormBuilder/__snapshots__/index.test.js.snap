@@ -1,0 +1,11 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tests for rendering FormBuilder should pass mount snapshot 1`] = `undefined`;
+
+exports[`Tests for rendering FormBuilder-!isMultiple should pass mount snapshot 1`] = `undefined`;
+
+exports[`Tests for rendering FormBuilder-!isMultiple,!changeConfig should pass mount snapshot 1`] = `undefined`;
+
+exports[`Tests for rendering FormBuilder-!props.innerForm should pass mount snapshot 1`] = `undefined`;
+
+exports[`Tests for rendering FormBuilder-!props.innerForm,(item.type === 'email') should pass mount snapshot 1`] = `undefined`;

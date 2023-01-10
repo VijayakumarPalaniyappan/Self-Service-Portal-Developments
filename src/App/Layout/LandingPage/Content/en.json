@@ -1,0 +1,56 @@
+{
+  "title": {
+    "mainTitle": "Welcome! Let's get started",
+    "subTitle": "Please select your role and login"
+  },
+  "panels": [
+    {
+      "img": "icon_employer_desktop.png",
+      "title": "Client",
+      "body": "Enroll employees, view billing, access benefit plans and reports.",
+      "login": { "link": "Login", "to": "/client" },
+      "register": { "link": "Register", "to": "/userRegistration" },
+      "config": {
+        "className": ""
+      }
+    },
+    {
+      "img": "icon_employer_desktop.png",
+      "title": "Employer",
+      "body": "Enroll employees, view billing, access benefit plans and reports.",
+      "login": { "link": "Login", "to": "/employer" },
+      "register": { "link": "Register", "to": "/userRegistration" },
+      "config": {
+        "className": ""
+      }
+    },
+    {
+      "img": "icon_employee_desktop.png",
+      "title": "Employee",
+      "body": "View summary of benefits, manage claims, and maintain personal profile.",
+      "login": { "link": "Login", "to": "/customer" },
+      "register": { "link": "Register", "to": "/userRegistration" }
+    },
+      {
+      "img": "icon_employee_desktop.png",
+      "title": "Broker",
+      "body": "View book of business, commission statements, and application status.",
+      "login": { "link": "Login", "to": "/broker" },
+      "register": { "link": "Register", "to": "/userRegistration" },
+      "config":{
+        "className" : ""
+      }   
+    },
+    {
+      "img": "icon_employer_desktop.png",
+      "title": "Enrollment",
+      "body": "Enroll employees, view billing, access benefit plans and reports.",
+      "login": { "link": "Log In", "to": "/enrollment" },
+      "register": { "link": "Register", "to": "/userRegistration" },
+      "config": {
+        "className": ""
+      }
+    }
+     
+  ]
+}

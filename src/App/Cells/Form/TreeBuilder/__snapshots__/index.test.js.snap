@@ -1,0 +1,5 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tests for rendering TreeBuilder Component-en should pass mount snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering TreeBuilder Component-en should pass shallow snapshot test 1`] = `undefined`;

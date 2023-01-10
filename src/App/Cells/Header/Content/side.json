@@ -1,0 +1,58 @@
+{
+  "navBarLinks": [
+       
+    
+    {
+      "navLink": "SECURITY SETTINGS",
+      "dropdownMenu": [
+    
+        {
+          "id": "1",
+          "dropdownLink": "Change Password",
+          "to": "",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Change MFA Contact",
+          "to": "",
+          "dropdownSubLinks": []
+        }
+      ]
+    },
+    {
+      "navLink": "CONTACT US",
+     
+      "dropdownMenu": [
+      
+        {
+          "id": "4",
+          "dropdownLink": "Toll Free: (888) 123-4567",
+          "workHours": "Mon-Fri",
+          "email": "contact@mercer.com",
+          "contactInfo": [
+            {"title":"Toll Free", "content": "(888) 123-4567"},
+            {"title":"workHours", "content": "Mon-Fri"},
+
+            {"title":"email", "content": "contact@mercer.com"}
+          ],
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Set Up Automatic Payments",
+              "placement": "d-none d-md-flex",
+              "to": "/employee/home"
+            }
+           
+          ]
+        }
+      ]
+    }
+    
+   
+  ],
+  "navItemState": [
+    { "name": "SECURITY SETTINGS", "isExpanded": false },
+    { "name": "CONTACT US", "isExpanded": false }
+  ],
+  "headerNavItem": [{ "name": "HOME" }]
+}

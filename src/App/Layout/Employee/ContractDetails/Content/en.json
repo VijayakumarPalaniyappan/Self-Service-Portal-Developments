@@ -1,0 +1,20 @@
+{
+
+      "viewContent": {
+        "displayName": "Contract Details",
+        "title": "Contract Details"
+      },
+      "viewLayout": {
+        "viewType": "ClientContractDetails",
+        "statusButton": {
+          "fontSize": "12px",
+          "color": "#00a190",
+          "borderRadius": "4px",
+          "border": "solid 1px #00a190"
+        },
+        "apiconfig": {
+          "url": "/clientContractDetails"
+        }
+      }
+    }
+      

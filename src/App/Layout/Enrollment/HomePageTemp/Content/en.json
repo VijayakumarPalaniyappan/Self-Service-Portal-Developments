@@ -1,0 +1,56 @@
+{
+  "view": {
+    "displayName": "Welcome, Ann",
+    "title": "Welcome, Ann"
+  },
+  "layout": {
+    "viewType": "HomePageTemp",
+    "statusButton": {
+      "fontSize": "12px",
+      "color": "#00a190",
+      "borderRadius": "4px",
+      "border": "solid 1px #00a190"
+    },
+    "sectionHeader": {
+      "breadcrumbs": [],
+      "leftColumnClass": "col-lg-6 col-md-4 col-12 col-sm-12 py-2",
+      "rightColumnClass": "col-lg-6 col-md-8 col-sm-12 py-2 col-12 d-flex justify-content-end",
+      "elements": [
+        {
+          "type": "readOnly",
+          "name": "WelcomeCalendar",
+          "label": "",
+          "readOnlyClassWrapper": "px-3",
+          "image": "calendar_home.png",
+          "config": {
+            "className": "",
+            "style": {
+              "fontWeight": "600",
+              "color": "#0077A0",
+              "fontSize": "1.25rem",
+              "lineHeight": "1.688rem"
+            }
+          }
+        },
+        {
+          "type": "label",
+          "name": "welcomeHeaderInfo",
+          "label": "2023 Open Enrollment:",
+          "value": "2023 Open Enrollment:",
+          "subtitle": "21 days remaining",
+          "hasSubtitle": true,
+          "config": {
+            "className": "px-0 py-0 mx-0 my-0",
+            "subtitleClassName": "px-2 font-weight-normal",
+            "style": {
+              "fontWeight": "600",
+              "color": "#0077A0",
+              "fontSize": "1.25rem",
+              "lineHeight": "1.688rem"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

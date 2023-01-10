@@ -1,0 +1,132 @@
+{
+  "forms": {
+    "Event": {
+      "displayName": "Evènement",
+      "title": "Evènement",
+      "titleImage": "icon_personal_information.png",
+      "skipAndGo": false,
+      "skipFormPath" : "GetDocumentRequests._Result.requirementRequests",
+      "onNextApiCallSeq": [
+        {
+          "apiconfig": {
+            "url": "/createOrUpdateClaimNA"
+          },
+          "APIfn": "getAPIResponse",
+          "objectName": "CreateOrUpdateClaim",
+          "saveInRedux" :true       
+            
+        },
+        {
+          "apiconfig": {
+            "url": "/getDocumentRequestsContainerForClaim"
+          },
+          "APIfn": "getAPIResponse",
+          "objectName": "GetDocumentRequests",
+          "saveInRedux" :true,
+          "getDataFrom":   [{
+            "name" : "InternalClaimId",
+            "path" : "CreateOrUpdateClaim._Result.claim.name"
+          }]
+        }
+      ],
+      "skipPath" : ""
+    },
+    "Vouchers": {
+      "displayName": "Pièces Justificatives",
+      "title": "Pièces Justificatives",
+      "titleImage": "img_contact_info.png",
+      "skipAndGo": false
+    }
+  },
+ 
+
+  "layout": {
+    "showNavigation": true,
+    "formClassName": " col-lg-9 py-5",
+    "formType": "stepForm",
+    "formLayoutType": "ClaimDeclaration",
+    "stepButtonLabels":{
+      "goBack":"Retour",
+      "next":"Suivant",
+      "submit":"Soumettre",
+      "cancel":"Annuler"
+    },
+    "confirmation": {
+      "submissionTextBefore": "",
+      "submissionTextAfter": "",
+      "confirmationMessage": "Nous avons bien enregistré votre déclaration. ",    
+
+      "confirmationMessageTwo" : "Nos équipes vont étudier votre dossier et reviendront vers vous rapidement.",
+      "redirectMessage" : "Retour sur sinistres.",
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/customer/home"
+    },
+    "cancelRedirect": "/customer/home",
+    "formSubmit": {
+      "url":"/claimDeclaration",
+      "failurePath" : "data?.result?.[0].$error",
+      "successPath"  : "data?.['_Result']"
+    },
+    "displayErrorModel" : true,
+     "errorModelName" : "Messages d'erreur",
+     "modals": [
+      {
+        "modalId": "claimUpload",
+        "modalTitle": "Pièces Justificatives",
+        "modalDialog": "modalDialog",
+        "modalBody": "modalBody",
+        "elements": [
+          [
+            {
+              "type": "fileUploader",
+              "name": "excel-file-uploader",
+              "label": "",
+              "placement": "col-lg-12 col-sm-12",
+              "validations": {},
+              "config": {
+                "uploadErrorMessage": "Veuillez ajouter un fichier avec des extension - pdf et une taille inférieure à 300kb",
+                "browserButton": {
+                  "dropperText": "Faites glisser et déposez le fichier ici pour le télécharger",
+                  "label": "Parcourir et télécharger",
+                  "acceptFileLists": [".pdf"],
+                  "maxSizeHeigth": "5120",
+                  "maxSizeWidth": "1024",
+                  "acceptErrorMessage": ["Le type de fichier doit être"],
+                  "maxSizeErrorMessage": ["Le fichier est plus volumineux que", "byte"]
+                },
+                "processButton": {
+                  "label": "Valider"
+                }
+              }
+            }
+          ]
+        ],
+        "footerElements": [
+          [
+            {
+              "name": "closeButton",
+              "type": "button",
+              "placement": "col-md-1",
+              "className": "closeButton mr-4",
+              "label": "conclure",
+              "data-dismiss": "modal"
+            }
+          ]
+        ],
+        "confirmationMessage": "Validé avec succès.",
+        "confirmationImage": {
+          "imgLink": "icon_success.png",
+          "imgAlt": "ivisions"
+        }
+      }
+    ],
+    "sectionHeader": {
+      "breadcrumbs": [{ "to": "/claims", "text": "Sinistre" }],
+      "title": "Déclaration de sinistre",
+      "current": "Déclaration de sinistre"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{   
+  "name":"test",
+  "id" : "test",
+  "label"    : "Title", 
+  "defaultValue" : "cSingle",
+ 
+  "optionKind":"apiCall",
+  "optionsConfig": {
+    "reduxObject":  "contracts",
+    
+    "mapperObject": [
+      {
+        "takingDateform": "contracts",
+        "text": "Single",
+        "value": "cSingle"
+      }
+    ],
+    "validations": {
+      "string": {
+        "required": "This field is required"
+      }
+    }
+  },
+  "formik" : {
+    "values" : {
+      "test" : {
+        "test" : "test"
+      },
+      "maritalStatus" : ""
+    },
+    "formName" : "test"
+    } , 
+  "className": "",
+  "classNameWrapper": "",
+  "disabled": true,
+  "required": true,
+  "leftTextAddOn" : true,
+  "requiredValidation": true,
+  "element": {
+    "config" : {
+      "valueType" : "currency",
+      "format" : "test",
+      "locale": "us",
+      "currency": "usd",
+      "style": "currency",
+      "optionsname" : "CurrencyConstants"
+    },
+    "label": "Marital Status",
+    "name": "maritalStatus",
+    "optionsname": "MaritalStatusConstants",
+    "placement": "col-md-2",
+    "rearSector": "maritalStatus",
+    "type": "sele",
+    "valueConfig": {
+      "reduxObject": "MaritalStatusConstants",
+      "mapperObject": [
+        {
+          "takingDateform": "MaritalStatusConstants",
+          "value": "cSingle",
+          "text": "Single"
+        },
+        {
+          "takingDateform": "",
+          "value": ["one", "two"],
+          "text": ["one", "two"]        
+        }
+      ]
+    },
+   
+    "optionKind":"apiCall",
+    "config" : {
+      "valueType" : "currency",
+      "format" : "test",
+      "optionsname" : "CurrencyConstants"
+    }
+
+  },
+  "formName" : "test"
+ 
+}

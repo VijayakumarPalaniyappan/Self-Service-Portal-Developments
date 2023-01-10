@@ -1,0 +1,41 @@
+.primaryBackground {
+  background-color: #002C77 !important;
+  border-color: #002C77 !important;
+  font-family: 'NotoSansMedium',
+}
+
+.primaryOutline {
+  color: #002C77 !important;
+  border-color: #002C77 !important;
+}
+
+.primaryOutline:hover {
+  color: #fff !important;
+  background-color: #002C77 !important;
+}
+
+.btn.moreRounded {
+  border-radius: 1.875rem !important;
+}
+
+
+.makeHomeButton {
+  background: #ffffff !important;
+  color: #002C77 !important;
+  border-radius: 1.875rem; 
+  
+  bottom: 0.6rem;
+
+  font-size: 1rem;
+  font-weight: 500;
+
+}
+
+.makeHomeButton:hover {
+  background: #002C77 !important;
+  color: #ffffff !important;
+}
+
+.disabledButton {
+  pointer-events: none;
+}

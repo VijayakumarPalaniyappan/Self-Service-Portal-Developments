@@ -1,0 +1,16 @@
+{
+  "element":{
+  
+    "value": "Participations",
+    "appendValue" : "test",
+    "valueConfig": {
+      "reduxObject": "loggedUserEntity",
+      "mapperObject": {
+        "value": "currentObject.loginInformation.logins[0].applicationLogin.paramEntity.name"
+      }
+    },
+    "config" : {"style":   {"backgroundColor": "#ef5a88"}},
+    "currentDate":"2022-04-19"
+  },
+  "value" : "test"
+}

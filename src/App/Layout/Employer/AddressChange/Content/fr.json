@@ -1,0 +1,32 @@
+{
+  "forms": {
+    "NewAddress": {
+      "displayName": "New Address",
+      "title": "New Address",
+      "titleImage": "icon_new_address.png"
+    },
+    "AddressValidation": {
+      "displayName": "Address Validation",
+      "title": "Address Validation",
+      "titleImage": "icon_new_address.png"
+    }
+  },
+ 
+  "layout": {
+    "showNavigation": true,
+    "formClassName": " col-lg-9 py-5",
+   "formType": "stepForm",
+    "formLayoutType": "AddressChange",
+    "cancelRedirect": "/employer/companyProfile",
+    "successRedirect": "/employer/companyProfile",
+    "haveCallBeforeRedirect" : "true",
+    "updatedLoggedUserEntity" : "/userLegalEntitiy",
+    "leftCardDataPath" : "loggedUserEntity?.correspondences?.[0]?.address",
+    "rightCardDataPath":"NewAddress",
+    "formSubmit": {
+      "url":"/changeAddress",
+      "failurePath" : "data?.result?.[0].$error",
+      "successPath"  : "data?.['_Result']"
+    }
+   }
+}

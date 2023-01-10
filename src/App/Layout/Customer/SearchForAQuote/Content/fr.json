@@ -1,0 +1,30 @@
+{
+  "forms": {
+    "SearchForAQuote": {
+      "displayName": "Search for a Quote"
+    }
+  },
+  "layout": {
+    "showNavigation": false,
+    "formClassName": "col-lg-12",
+    "formType": "searchForm",
+    "formLayoutType": "SearchQuote",
+    "name": "Search for a Quote",
+    "formSubmit": {
+      "url":"/search/quote",
+      "failurePath" : "data?.result?.[0].$error",
+      "successPath"  : "data?.['_Result']"
+    },
+    "sectionHeader": {
+      "breadcrumbs": [],
+      "sectionHeaderButtons": [
+        {
+          "type": "button",
+          "label": "Actions",
+          "className": "dropdown-toggle actions",
+          "url": "#"
+        }
+      ]
+    }
+  }
+}

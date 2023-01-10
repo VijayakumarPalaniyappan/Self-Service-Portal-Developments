@@ -1,0 +1,99 @@
+import React from 'react';
+import './styles.css';
+import Image from '../Image/';
+/*This atom is created to display the information which contains a icon,title and list of items  */
+const StickyNote = (props) => {
+  const {
+    children,
+    className,
+    value,
+    image,
+    title,
+    secondTitle,
+    thirdTitle,
+    text,
+    hideElement,
+    hidden,
+    classNameWrapper,
+    iconClass,
+    headerClass,
+    listClass,
+    olClass,
+    notNumbered,
+    MultipleTitleStyles,
+    ...rest
+  } = props;
+  let listItem = '';
+  let notes = [];
+  // value.forEach(function (listItem, index) {
+
+  //   notes.push(listItem);
+  // });
+  let additionalClasses = hideElement ? 'hideElement' : classNameWrapper;
+  return (
+    // <span className={'statusBadge py-1 px-2 ' + className} {...rest}>
+    <div className={!notNumbered ? 'sticky-note' + '  ' + additionalClasses :  'sticky-note mr-2  ' + additionalClasses  } hidden={hidden} >
+      {/** MFA */}
+      {!notNumbered ? 
+        <>
+          <div className="row">
+            <div className={iconClass}>
+              {' '}
+              <Image
+                key={Math.random()}
+                // className={`card-header-image align-self-end element-image ml-3 mr-2`}
+                className={`card-header-image align-self-end element-image`}
+                filename={image}
+              />
+            </div>
+            <div className={headerClass + ' stickyNoteHeader '}>{title}</div>
+          </div>
+          <div className="row">
+            <div className={listClass}>
+              <div>
+                <ol className={olClass}>
+                  {value.map((tip) => (
+                    <li className="pt-1">{tip}</li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </>
+        :
+        /**registeration*/
+        <>
+          <div className="row mx-0 ">
+            <div className={iconClass}>
+              {' '}
+              <Image
+                key={Math.random()}
+                // className={`card-header-image align-self-end element-image ml-3 mr-2`}
+                className={`card-header-image align-self-end element-image`}
+                filename={image}
+              />
+            </div>
+            <div className={listClass}>
+              <div>
+                <div className={olClass}>
+                  {MultipleTitleStyles ? <div className="pt-1">
+                    <span  className="first-title">{title}</span>
+                    <span className="second-title">{secondTitle}</span>
+                    <span  className="first-title">{thirdTitle}</span>
+                  </div> : value.map((tip) => (
+                    <div className="pt-1">{tip}</div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </>
+
+      }
+    </div>
+
+    // {/* </span> */}
+  );
+};
+
+export default StickyNote;

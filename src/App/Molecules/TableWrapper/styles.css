@@ -1,0 +1,21 @@
+.addMultiple .action {
+    color: #1a88e2;
+    cursor: pointer;
+  }  
+  .headerRadius {
+    border-radius: 4pt 4pt 0pt 0pt;
+  }
+  .mobileTableBorder {
+    border: 1pt solid #DADADA; 
+    border-radius: 0pt 0pt 4pt 4pt;
+  }
+  .mobileTableBorderBottom {
+    border-bottom: 1pt solid #DADADA;  
+  }
+  .mobileTableBorderBottom:last-child {
+    border-bottom: none;
+  }
+  .subtitleCollapse {
+    font-weight: 600;
+    color: #202020;
+  }

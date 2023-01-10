@@ -1,0 +1,437 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+//import './styles.css';
+import { Styles } from './styles';
+import { getValueFromKeyString } from '../../Utils/Helper/GetValueFromKeyString';
+import { Modal } from 'bootstrap';
+import { Icon } from '../../Atoms';
+import $ from 'jquery';
+import { useState, useEffect } from 'react';
+import Loader from '../../Atoms/Loader';
+import { COUNT_DOWN } from '../../../Store/Slices/StartTimer';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  CLEAR_CODE,
+  CLEAR_INPUT,
+  EDIT_ELEMENT_ERROR,
+  EDIT_EMAIL,
+  EDIT_EMAIL_VALUE,
+  EDIT_PHONE,
+  EMAIL_BE_READ_ONLY,
+  EMAIL_ERROR,
+  HIDE_VERIFY_BUTTON,
+  PHONE_BE_READ_ONLY,
+} from '../../../Store/Slices/Registeration';
+import {
+  DISABLE_CONTINUE_BUTTON,
+  DISABLE_ENTER_CODE,
+  DISABLE_PROCESS,
+  DISABLE_SUBMIT_BUTTON,
+} from '../../../Store/Slices/DisableButton';
+import toast from 'react-hot-toast';
+import { logoutUser } from '../../../Store/Slices/Auth/userAuth';
+import { logoutUserEntity } from '../../../Store/Slices/Auth/loggedUserEntity';
+import { APIRequestParallel, logoutUserResponse } from '../../../Store/Slices/Entities/response';
+import http from '../../../Common/Services/HttpService/index';
+import { HIDE_COL, HIDE_ERROR_MESSAGE, SHOW_ALERT } from '../../../Store/Slices/RegisterationError';
+import { RESET_PASSWORD, RETRIEVE_USER } from '../../../Store/Slices/ForgotUser';
+import { HIDE_ROW } from '../../../Store/Slices/HideShowRow';
+
+const Button = (props) => {
+  const {
+    stpClick,
+    id,
+    name,
+    hidden,
+    hideElement,
+    modalPopUp,
+    buttonGroup,
+    onClick,
+    icon,
+    onMouseEnter,
+    onMouseLeave,
+    className,
+    children,
+    content,
+    loading = false,
+    disabled,
+    rounded,
+    outline,
+    setActivateButton,
+    result,
+    mulitpleIndex,
+    noBackground,
+    modalName,
+    expression,
+    formName = '',
+    showContent = [],
+    link,
+    config = {},
+    timer,
+    shouldCallTimer,
+    buttonForEmail,
+    buttonForPhone,
+    iconButton,
+    images,
+    buttonName,
+    isRegisteration,
+    backButton,
+    shouldDisableContinue,
+    shouldEnableContinue,
+    buttonPurpose,
+    onClickApiCall,
+    errorFound,
+    continueBtnSpecial,
+    registerOrRetrieve,
+    modalButton,
+    ...rest
+  } = props;
+if(name ==='DependentInformation.save') console.log(disabled)
+  let { disabledSubmitBtn, codeIsEntered, disableRegisterationProcess } = useSelector(
+    (storeState) => storeState.disableButton
+  );
+ 
+  let {
+    email,
+    phone,
+    editEmail,
+    editPhone,
+    emailError,
+    hideVerifyButton,
+    hideVerifyEmailButton,
+  } = useSelector((storeState) => storeState.registeration);
+  const [hideEditButton, setHideEditButton] = useState(false);
+  const [showLoader, setShowLoader] = useState(true);
+  let { isAPICallInProgress } = useSelector((storeState) => storeState.entities.response);
+  const { registerationError } = useSelector((storeState) => storeState);
+  useEffect(() => {
+    ( name === 'UserAccountVerifyEmail.editEmail' ||
+      name === 'MultiFactorAuthentication.editPhone') &&
+      setHideEditButton(emailError);
+  }, [emailError, buttonName]);
+  const dispatch = useDispatch();
+
+  const error = () => toast.error('Please enter security code.');
+  let disabledVerifyBtn;
+
+
+ // registerationError.hasError && registerationError.errorCount >= 3 && showAlert() 
+
+  const handleClick = (event) => {
+    if (props.parentButtonAction) {
+      props.parentButtonAction(event, props.element);
+    }
+    event.stopPropagation();
+    //registerationError.hasError && registerationError.errorCount >= 3 && showAlert() 
+
+    /** clear store state on logout */
+    if (id === 'logoutNoButton') {
+      dispatch(logoutUser());
+      dispatch(logoutUserEntity());
+      dispatch(logoutUserResponse());
+      dispatch(RETRIEVE_USER(false));
+      dispatch(RESET_PASSWORD(false));
+      http.setUserType('');
+    }
+
+    if (buttonGroup) {
+      setActivateButton(event.target.id);
+    }
+    if (props.callback) {
+      let index = mulitpleIndex ? mulitpleIndex : 0;
+      let id = getValueFromKeyString(result, rest?.element?.callback?.valueFrom, index) || '';
+      props.callback(id);
+    }
+    if (modalName) {
+      if (modalPopUp) {
+      
+        setShowLoader(true);
+        {
+          showLoader && <Loader loading={showLoader} />;
+        }
+        $(`#${modalName}`).modal('toggle');
+        if(props && props.formik) {
+          props.formik.resetForm();
+        }
+        // props.formik &&
+        //   props.formik.setValues({
+        //     [formName]: {
+        //       ...props.formik.values[formName],
+        //       [`${modalName}Validations`]: true,
+        //     },
+            // edit: false,
+            // ...props.formik.values,
+          // }
+          // );
+      } else {
+        if (props.formik && props.formik.values && props.formik.values.hasOwnProperty('edit'))
+          delete props.formik.values.edit;
+        // setShowLoader(true);
+        $(`#${modalName}`).modal('hide');
+        props.formik &&
+          props.formik.setValues({
+            [formName]: {
+              ...props.formik.values[formName],
+              [`${modalName}Validations`]: false,
+            },
+            ...props.formik.values,
+          });
+      }
+    }
+
+    /** Reset timer when user click Send Code Button - Registeration */
+    if (shouldCallTimer) {
+      !emailError && dispatch(COUNT_DOWN({ start: true }));
+    } else {
+      dispatch(COUNT_DOWN({ start: false }));
+    }
+
+    /** Disable/enable submit code button in registeration */
+    if (shouldDisableContinue) dispatch(DISABLE_SUBMIT_BUTTON({ disabled: true }));
+
+    /** pop error when security code not entered */
+    id === 'submitButton' && !codeIsEntered && error();
+
+    /** Clear old code value when user click Send Code Button - Registeration */
+    if (buttonForEmail)
+      dispatch(EDIT_EMAIL_VALUE({ editEmail: true, shouldClearInput: false, clearCode: '' }));
+
+    if (buttonForPhone) {
+      dispatch(EDIT_PHONE({ editPhone: true, shouldClearInput: false, clearCode: '' }));
+      dispatch(DISABLE_ENTER_CODE({ codeIsEntered: false }));
+    } else if (registerOrRetrieve) {
+      dispatch(DISABLE_CONTINUE_BUTTON({ disabled: false }));
+    }
+
+    /** Name should be replaced by flag */
+    if (
+      name === 'MultiFactorAuthentication.editPhone' ||
+      name === 'MFAForgotUsername.continueButton' ||
+      name === 'MFAForgotPassword.continueButton'
+    ) {
+      dispatch(DISABLE_CONTINUE_BUTTON({ disabled: true }));
+      dispatch(DISABLE_ENTER_CODE({ codeIsEntered: false }));
+      dispatch(DISABLE_PROCESS({ disabled: true }));
+    }
+
+    /** Name should be replaced by flag */
+    if (
+      name === 'UserAccountVerifyEmail.verifyEmail' ||
+      name === 'MultiFactorAuthentication.sendCodeBtn' ||
+      name === 'MFAForgotPassword.continueButton' ||
+      name === 'MFAForgotUsername.continueButton'
+    ) {
+      dispatch(CLEAR_INPUT({ shouldClearInput: true }));
+      dispatch(DISABLE_ENTER_CODE({ codeIsEntered: false }));
+      !emailError && dispatch(COUNT_DOWN({ start: true }));
+      dispatch(HIDE_ERROR_MESSAGE(false));
+      dispatch(HIDE_COL(false));
+    }
+    if (
+      name === 'MFAForgotPassword.tryAnotherMethodButton' ||
+      name === 'MFAForgotUsername.tryAnotherMethodButton'
+    ) {
+      dispatch(CLEAR_INPUT({ shouldClearInput: false }));
+    }
+    if (name === 'MultiFactorAuthentication.sendCodeBtn') {
+      dispatch(DISABLE_ENTER_CODE({ codeIsEntered: false }));
+    }
+    if (name === 'MultiFactorAuthentication.sendCodeBtn') {
+      dispatch(DISABLE_ENTER_CODE({ codeIsEntered: false }));
+    }
+    if (name === 'MFAForgotPassword.cancelButton' || name === 'MFAForgotUsername.cancelButton') {
+      dispatch(DISABLE_ENTER_CODE({ codeIsEntered: false }));
+      dispatch(COUNT_DOWN({ start: false }));
+      dispatch(HIDE_ERROR_MESSAGE(false));
+      dispatch(HIDE_COL(false));
+    }
+    if (
+      name === 'MFAForgotPassword.tryAnotherMethodButton' ||
+      name === 'MFAForgotUsername.tryAnotherMethodButton'
+    ) {
+      dispatch(COUNT_DOWN({ start: false }));
+      dispatch(HIDE_ERROR_MESSAGE(true));
+      dispatch(HIDE_COL(true));
+    }
+    name === 'UserAccountVerifyEmail.verifyEmail' && email && !emailError && dispatch(EMAIL_BE_READ_ONLY(true));
+    name === 'MultiFactorAuthentication.sendCodeBtn' && phone && dispatch(PHONE_BE_READ_ONLY(true));
+    name === 'MFAForgotPassword.continueButton' && dispatch(EMAIL_BE_READ_ONLY(false));
+    if (name === 'UserAccountVerifyEmail.verifyEmail' && emailError) dispatch(EMAIL_ERROR(true));
+    disabledVerifyBtn = emailError;
+    if (name === 'DependentInformation.save' )     dispatch(HIDE_ROW(false))
+
+    if (name === 'DependentInformation.addDependent') dispatch(HIDE_ROW(false))
+
+    // disabledVerifyBtn = disableVerifyEmailButton && name === 'UserAccountVerifyEmail.verifyEmail';
+    onClick && onClick(event);
+  };
+
+  const handleMouseEnter = (event) => {
+    onMouseEnter && onMouseEnter(event);
+  };
+
+  const handleMouseLeave = (event) => {
+    onMouseLeave && onMouseLeave(event);
+  };
+
+  let classes = 'btn ';
+  let buttonId = buttonGroup ? { id: id } : '';
+  if (rounded) {
+    classes += ' py-2 px-4 moreRounded ';
+  }
+  if (outline) {
+    classes += 'btn-outline-primary primaryOutline ';
+  }
+  //added this for button as link
+  else if (link) {
+    classes += 'btn btn-link';
+    // classes += 'btn btn-link'
+  } else if (iconButton) {
+    classes += 'btn ';
+    // classes += 'btn btn-link'
+  } else if (noBackground) {
+    classes += '';
+  } else if (!buttonGroup) {
+    classes += 'btn-primary primaryBackground ';
+  }
+
+  if (disabled) {
+    classes += 'disabledButton ';
+  }
+  classes += className;
+
+  if (result && Object.keys(result).length != 0 && rest?.element?.conditionalRender) {
+    let index = mulitpleIndex ? mulitpleIndex : 0;
+    let value = getValueFromKeyString(result, rest.element.conditionalRender.valueFrom, index);
+    let hide = rest.element.conditionalRender.hide;
+    if (value == hide) {
+      return null;
+    }
+  }
+
+  let imgSrc;
+  try {
+    imgSrc = require(`../../../Assets/Images/${images.filename}`).default;
+  } catch (e) {
+    imgSrc = '';
+  }
+
+  /** Determine if continue button disbaled/not based on input  */
+  const disabledSubmitButton =
+    name === 'MultiFactorAuthentication.submitButton' && disabledSubmitBtn;
+  const disabledContinueButton =
+    (name === 'registerationBtn' || name === 'continueBtn') && disableRegisterationProcess;
+  const shouldDisableButton =
+    disabledVerifyBtn ||
+    disabledSubmitButton ||
+    disabledContinueButton ||
+    ((name === 'registerationBtn' || name === 'continueBtn') && disabled);
+
+  let addClasses;
+  let adClasses;
+
+  let additionalClasses;
+  if (
+    name !== 'UserAccountVerifyEmail.editEmail' &&
+    name !== 'MultiFactorAuthentication.editPhone' &&
+    hideElement
+  )
+    additionalClasses = ' hideElement ';
+  else if (
+    name !== 'UserAccountVerifyEmail.editEmail' &&
+    name !== 'MultiFactorAuthentication.editPhone' &&
+    !hideElement
+  )
+    additionalClasses = classes;
+  if (name === 'UserAccountVerifyEmail.editEmail' && !editEmail && !errorFound)
+    addClasses = classes;
+  else addClasses = ' hideElement ';
+  if (name === 'MultiFactorAuthentication.editPhone' && !editPhone && !errorFound)
+    adClasses = classes;
+  else {
+    adClasses = ' hideElement ';
+  }
+
+  /** Customized disable button for registeration, reset password, retrieve userid  */
+  let disablesStyle = { color: '#949494', backgroundColor: '#DADADA', borderColor: '#DADADA' };
+  let hideVerifyBtn =
+    (hideVerifyButton && name === 'UserAccountVerifyEmail.editEmail') ||
+    (emailError && name === 'UserAccountVerifyEmail.verifyEmail');
+  let hideVerifyEmailBtn = hideVerifyEmailButton && name === 'MultiFactorAuthentication.editPhone';
+  return showContent.includes(id) || showContent.length === 0 ? (
+    <>
+      <Styles />
+      <button
+        {...buttonId}
+        style={!shouldDisableButton ? (config && config.style) || {} : disablesStyle}
+        name={name || id}
+        // id ={id}
+        buttonPurpose={buttonPurpose}
+        buttonName={buttonName}
+        type="button"
+        className={
+          name !== 'MultiFactorAuthentication.editPhone'
+            ? additionalClasses || addClasses
+            : adClasses
+        }
+        disabled={
+          buttonPurpose
+            ? false
+            : !continueBtnSpecial
+            ? loading || disabled
+            : loading ||
+              disabled ||
+              disabledVerifyBtn ||
+              disabledSubmitButton ||
+              disabledContinueButton
+        }
+        onClick={loading || stpClick ? undefined : handleClick}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        hidden={hideVerifyBtn || hideVerifyEmailBtn || hideEditButton || hidden}
+        // hidden={test || hidden}
+        // hidden={hidden}
+        {...rest}
+      >
+        {/* {icon && <Icon icon={['fas', 'plus']} />} */}
+        {icon && <Icon icon={icon} />}
+
+        {/** Render image on edit/verify email/mobile - Registeration */}
+        {(buttonForEmail || buttonForPhone) && (
+          <img src={imgSrc} className={'img-fluid '} alt="img" />
+        )}
+        {content || children}
+      </button>
+      {/* {
+          showLoader && <Loader loading={showLoader} />
+        } */}
+    </>
+  ) : null;
+};
+Button.propTypes = {
+  id: PropTypes.string,
+  name: PropTypes.string,
+  buttonGroup: PropTypes.bool,
+  hidden: PropTypes.bool,
+  onClick: PropTypes.func,
+  onMouseEnter: PropTypes.func,
+  onMouseLeave: PropTypes.func,
+  setActivateButton: PropTypes.func,
+  className: PropTypes.string,
+  children: PropTypes.any,
+  loading: PropTypes.bool,
+  disabled: PropTypes.bool,
+  content: PropTypes.any,
+  showContent: PropTypes.array,
+};
+Button.defaultProps = {
+  disabled: false,
+  outline: false,
+  rounded: false,
+  className: '',
+  showContent: [],
+};
+
+export default Button;
+
+

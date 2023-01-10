@@ -1,0 +1,17 @@
+{
+  "defaultMail" : {   
+                "name"  : "IsDefault", 
+                "label" : "Is Default",
+                "cValue" : false,
+                "checked": ""
+            },
+ "noMail" :  {   
+                "name": "noMailingAddress",
+                "label": "No Mailing Address",
+                "cValue" : false,
+                "checked": ""
+              },
+  "setting" : {
+                "checkText" : "checked"
+              }
+}

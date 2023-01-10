@@ -1,0 +1,46 @@
+{
+  "forms": {
+    "NewAddress": {
+      "displayName": "New Address",
+      "title": "New Address",
+      "titleImage": "icon_new_address.png"
+    },
+    "AddressValidation": {
+      "displayName": "Address Validation",
+      "title": "Address Validation",
+      "titleImage": "icon_new_address.png"
+    }
+  },
+ 
+
+  "layout": {
+    "showNavigation": true,
+    "formClassName": " col-lg-9 py-5",
+    "formType": "stepForm",
+    "formLayoutType": "AddressChange",
+    "stepButtonLabels": {
+      "goBack": "Go Back",
+      "next": "Next",
+      "submit": "Submit",
+      "cancel": "Cancel"
+    },
+    "cancelRedirect": "/client/home",
+    "successRedirect": "/client/home",
+    "haveCallBeforeRedirect": "true",
+    "updatedLoggedUserEntity": "/personWithHistory",
+    "authReqObj": true,
+    "formSubmit": {
+      "url": "/clientAddressChange",
+      "failurePath" : "data?.result?.[0].$error",
+      "successPath"  : "data?.['_Result']"
+    },
+    "displayErrorModel": true,
+    "sectionHeader": {
+      "breadcrumbs": [],
+      "title": "Address Change",
+      "current": "Address Change"
+    },
+    "leftCardDataPath" : "loggedUserEntity?.correspondences?.[0]?.address",
+    "rightCardDataPath":"NewAddress"
+  }
+}

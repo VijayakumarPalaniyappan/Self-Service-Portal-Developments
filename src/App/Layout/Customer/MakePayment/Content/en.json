@@ -1,0 +1,49 @@
+{
+  "forms": {
+    "MakePayment": {
+      "displayName": "Make a Payment",
+      "skipAndGo": false,
+      "submitText": "Apply Payment >"
+    }
+  },
+ 
+  "layout": {
+    "showNavigation": false,
+    "formClassName": " col-lg-9 py-5",
+    "formType": "stepForm",
+    "formLayoutType": "MakePayment",
+    "stepButtonLabels": {
+      "goBack": "Go Back",
+      "next": "Next",
+      "submit": "Submit",
+      "cancel": "Cancel"
+    },
+    "confirmation": {
+      "submissionTextBefore": "",
+      "submissionTextAfter": "",
+      "confirmationMessage": "We have recorded your Payment.",
+      "confirmationMessageTwo": "",
+      "redirectMessage": "Back to Home.",
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/customer/home"
+    },
+    "cancelRedirect": "/customer/home",
+    "formSubmit": {
+      "url": "/makePayment",
+      "failurePath" : "data?.result?.[0].$error",
+      "successPath"  : "data?.['_Result']"
+    },
+    "displayErrorModel": true,
+    "sectionHeader": {
+      "breadcrumbs": [
+    { "to": "", "text": "Billing and Payments" },
+    { "to": "/invoicesAndPaymentsHistory", "text": "Invoices and Payments" }
+  ],
+      "title": "Make a Payment",
+      "current": "Make a Payment"
+    }
+  }
+}

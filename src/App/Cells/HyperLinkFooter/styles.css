@@ -1,0 +1,22 @@
+.footer {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  /* position: absolute; */
+  /* height: 3.5rem; Footer height */
+}
+
+.footer .links {
+  background-color: #484848;
+  color: #e9e9eb;
+}
+
+.footer .copyright {
+  background-color: #333;
+  color: #fff;
+}
+
+.footer .list-inline-item a {
+  vertical-align: sub;
+  color: #e9e9eb;
+}

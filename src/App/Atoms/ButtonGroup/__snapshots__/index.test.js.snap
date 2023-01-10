@@ -1,0 +1,21 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Test Parent child Child component Child get mounted 1`] = `"<div><button id=\\"0\\" name=\\"0\\" type=\\"button\\" class=\\"btn btn-outline-primary primaryGroupOutline \\" list=\\"btn1,btn2\\"></button></div>"`;
+
+exports[`Test Parent child Child component Child get mounted 2`] = `"<div><button id=\\"0\\" name=\\"0\\" type=\\"button\\" class=\\"btn btn-outline-primary primaryGroupOutline \\" list=\\"btn1,btn2\\"></button></div>"`;
+
+exports[`Test Parent child Child component Child get mounted 3`] = `undefined`;
+
+exports[`Test Parent child Child component triggers onChange when clicked 1`] = `"<div><button id=\\"0\\" name=\\"0\\" type=\\"button\\" class=\\"btn btn-outline-primary primaryGroupOutline \\" list=\\"btn1,btn2\\"></button></div>"`;
+
+exports[`Test Parent child Child component triggers onChange when clicked 2`] = `"<div><button id=\\"0\\" name=\\"0\\" type=\\"button\\" class=\\"btn btn-outline-primary primaryGroupOutline \\" list=\\"btn1,btn2\\"></button></div>"`;
+
+exports[`Tests for rendering ButtonGroup Component Should display data based on props 1`] = `"<div><button id=\\"0\\" name=\\"0\\" type=\\"button\\" class=\\"btn btn-primary primaryBackground \\" buttons=\\"btn1,btn2\\"></button><button id=\\"1\\" name=\\"1\\" type=\\"button\\" class=\\"btn btn-outline-primary primaryGroupOutline \\" buttons=\\"btn1,btn2\\"></button></div>"`;
+
+exports[`Tests for rendering ButtonGroup Component Should display data based on props 2`] = `"<div></div>"`;
+
+exports[`Tests for rendering ButtonGroup Component call setActivateButton() 1`] = `"<div><button id=\\"0\\" name=\\"0\\" type=\\"button\\" class=\\"btn btn-outline-primary primaryGroupOutline \\" list=\\"btn1,btn2\\"></button></div>"`;
+
+exports[`Tests for rendering ButtonGroup Component call setActivateButton() 2`] = `"<div><button id=\\"0\\" name=\\"0\\" type=\\"button\\" class=\\"btn btn-outline-primary primaryGroupOutline \\" list=\\"btn1,btn2\\"></button></div>"`;
+
+exports[`Tests for rendering ButtonGroup Component should ButtonGroup pass snapshot test 1`] = `ShallowWrapper {}`;

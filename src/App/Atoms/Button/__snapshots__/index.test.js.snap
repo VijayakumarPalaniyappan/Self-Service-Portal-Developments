@@ -1,0 +1,7 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tests for Button onClick Handler check result 1`] = `"<button name=\\"cancel\\" type=\\"button\\" class=\\"btn \\" element=\\"[object Object]\\" conditionalRender=\\"[object Object]\\" rest=\\"[object Object]\\">cancel</button>"`;
+
+exports[`Tests for Button onClick Handler check result 2`] = `"<button name=\\"cancel\\" type=\\"button\\" class=\\"btn \\" element=\\"[object Object]\\" conditionalRender=\\"[object Object]\\" rest=\\"[object Object]\\" prps=\\"[object Object]\\">cancel</button>"`;
+
+exports[`Tests for Button onClick Handler should Button pass snapshot test 1`] = `ShallowWrapper {}`;

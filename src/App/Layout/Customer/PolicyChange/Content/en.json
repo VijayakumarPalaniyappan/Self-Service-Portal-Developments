@@ -1,0 +1,42 @@
+{
+  "forms": {
+    "PolicyChange": {
+      "displayName": "Request Policy Change",
+      "title": "Request Policy Change",
+      "titleImage": "icon_personal_information.png",
+      "skipAndGo": false
+    }
+  },
+ 
+  "layout": {
+    "showNavigation": false,
+    "formClassName": " col-lg-9 py-5",
+    "formType": "stepForm",
+    "formLayoutType": "PolicyChange",
+    "confirmation": {
+      "confirmationMessage": "The request for Policy Change has been done.",
+      "formReference": ["policyChange"],
+
+      "submissionTextBefore": "",
+      "submissionTextAfter": "",
+      "confirmationMessageTwo": "",
+      "redirectMessage": "Back to Home.",
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/customer/home"
+    },
+    "cancelRedirect": "/customer/home",
+    "successRedirect": "/customer/home",
+    "haveCallBeforeRedirect": "true",
+    "updatedLoggedUserEntity": "/personWithHistory",
+    "authReqObj": true,
+    "formSubmit": {
+      "url":"/policyChange",
+      "failurePath" : "data?.result?.[0].$error",
+      "successPath"  : "data?.['_Result']"
+    },
+    "displayErrorModel": true
+  }
+}

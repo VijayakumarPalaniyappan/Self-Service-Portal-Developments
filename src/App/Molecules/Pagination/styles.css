@@ -1,0 +1,15 @@
+.PaginationSpanText {
+  color: #c31d68;
+  font-size: 0.8rem;
+  /* padding-top: 1rem; */
+}
+
+.icon {
+  /* height: unset; */
+  color: #1a88e2;
+}
+
+.iconDisabled {
+  color: #a9a9a9;
+  pointer-events: none;
+}

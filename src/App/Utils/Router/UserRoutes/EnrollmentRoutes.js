@@ -1,0 +1,16 @@
+import React from 'react';
+import EnrollEmployee from '../../../Layout/Enrollment/EnrollEmployee';
+import HomePage from '../../../Layout/Enrollment/HomePage';
+import EmployeeProfile from '../../../Layout/Enrollment/EmployeeProfile';
+import HomePageTemp from '../../../Layout/Enrollment/HomePageTemp';
+import LifeEvent from '../../../Layout/Enrollment/LifeEvent';
+import Summary from '../../../Layout/Enrollment/EnrollmentSummary';
+
+export default [
+  { path: '/enrollment/enrollEmployee', component: EnrollEmployee },
+  { path: '/enrollment/home', component: HomePage },
+  { path: '/enrollment/employeeProfile', component: EmployeeProfile },
+  { path: '/enrollment/lifeEvent', component: LifeEvent },
+  { path: '/enrollment/enrollmentSummary', component: Summary },
+  // { path: '/enrollment/home', component: HomePageTemp },
+];

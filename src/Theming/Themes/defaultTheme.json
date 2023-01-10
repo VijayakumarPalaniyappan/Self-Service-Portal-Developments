@@ -1,0 +1,91 @@
+{
+  "name": "Default Theme",
+  "components": {
+    "app": {
+      "appBgColor": "#ffffff",
+      "appColor": "#212529"
+    },
+    "header": {
+      "headerBgColor": "#ffffff",
+      "dropDownColor": "#1272bd",
+      "headerBorderColor": "#2196F3",
+      "headerFontColor": "#ffffff"
+    },
+    "navigationBar": {
+      "navigationBgColor": "#04569a",
+      "navigationMainLinksFontColor": "#ffffff"
+    },
+    "footer": {
+      "footerBgColor": "#FAFAFA",
+      "copyrightBgColor": "#333333",
+      "footerCopyrightFontColor": "#767676",
+      "footerLinkFontColor": "#888888"
+    },
+    "link": {
+      "linkColor": "002C77",
+      "hoverColor": "#9bb4d0"
+    }
+  },
+  "molecules": {
+    "panel": {
+      "panelBgColor": "#ffffff"
+    },
+    "modal": {
+      "modalHeaderBgColor": "#182a5d",
+      "modalContentBgColor": "#ffffff"
+    },
+    "sectionHeader": {
+      "sectionHeaderBgColor": "#20305f",
+      "sectionHeaderBreadcrumbsFontColor": "#ffffff"
+    },
+    "changeBox": {
+      "changeBoxBgColor": "#ededed"
+    },
+    "navigation": {
+      "navigationDropDownItemsColor": "#1b74bc"
+    }
+  },
+  "cells": {
+    "stepperNavigation": {
+      "bgColor": "#f9f9f9",
+      "stepperNavigationActiveLinkFontColor": "#04569a"
+    }
+  },
+  "atoms": {
+    "boxcard": {
+      "boxcardBgColor": "#20305f",
+      "linearGradientTopColor": "#883383",
+      "linearGradientBottomColor": "#25336d"
+    },
+    "table": {
+      "headerBgColor": "#f3f3f3",
+      "headerHover": "#c9c9c9",
+      "headerColor": "#333333"
+    },
+    "treeCard": {
+      "treeCardBgColor": "#ededed"
+    },
+    "button": {
+      "primaryBgColor": "#002C77",
+      "primaryColor": "#ffffff",
+      "primaryBgColorHover": "#002C77",
+      "primaryOutlineHoverColor": "#ffffff",
+      "primaryOutlineBgColor": "#002C77",
+      "landingPanelLoginButton": "#006ec4",
+      "primaryGroupOutlineBgColor": "#ffffff",
+      "primaryGroupOutlineColor": "#002C77",
+      "primaryGroupOutlineHoverBgColor": "#002C77",
+      "primaryGroupOutlineHoverColor": "#ffffff",
+      "radioButtonGroupBgColor": "#002C77",
+      "radioButtonGroupColor": "#ffffff",
+      "closeButtonBgColor": "#ffffff",
+      "closeButtonColor": "#007bff"
+    },
+    "buttonDropdown": {
+      "buttonDropDownItemColor": "#002C77"
+    },
+    "iconDropdown": {
+      "iconDropDownItemColor": "#002C77"
+    }
+  }
+}

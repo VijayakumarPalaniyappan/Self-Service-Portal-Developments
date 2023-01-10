@@ -1,0 +1,85 @@
+{
+  "forms": {
+    "Name": {
+      "displayName": "Theme Name",
+      "title": "Theme Name",
+      "titleImage": "img_general_information.png",
+      "showDisplayMode": false
+    },
+
+    "Components": {
+      "displayName": "Components",
+      "title": "Components",
+      "titleImage": "img_general_information.png",
+
+      "showDisplayMode": false
+    },
+    "Molecules": {
+      "displayName": "Molecules",
+      "title": "Molecules",
+      "titleImage": "img_contact_info.png",
+      "skipAddInitial": true,
+      "viewConentOnly": "true"
+    },
+    "Cells": {
+      "displayName": "Cells",
+      "title": "Cells",
+      "titleImage": "img_contact_person.png",
+      "skipAddInitial": true,
+      "viewConentOnly": "true"
+    },
+    "Atoms": {
+      "displayName": "Atoms",
+      "title": "Atoms",
+      "titleImage": "img_bank_info.png",
+      "skipAddInitial": true,
+      "viewConentOnly": "true"
+    }
+  },
+
+  "layout": {
+    "showNavigation": false,
+    "formClassName": " col-lg-12 py-2.5",
+    "formType": "multiSectionForm",
+    "formLayoutType": "Theming",
+    "confirmation": {
+      "submissionTextBefore": "View",
+      "submissionTextAfter": " details",
+      "confirmationMessage": "The theme data is added.",
+      "formReference": ["Name"],
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/configurator/home"
+    },
+    "cancelRedirect": "/configurator/home",
+
+    "onSubmitApiCall": [
+      {
+        "apiconfig": {
+          "url": "/addClientToDb",
+          "APIfn": "getAPIResponse",
+          "objectName": "data",
+          "saveInRedux": false,
+          "failurePath": "data?.data?.error",
+          "successPath": "data?.result"
+  
+        }
+      },
+      {
+        "apiconfig": {
+          "url": "/addThemeToDb",
+          "APIfn": "getAPIResponse",
+          "objectName": "data",
+          "saveInRedux": false,
+          "failurePath":  "data?.data?.error",
+          "message": "Duplicate entry",
+          "successPath": "data?.result"
+         
+        }
+      }
+    ],
+    "displayErrorModel": true
+  }
+}

@@ -1,0 +1,57 @@
+{"className": "",
+"result": {
+    "treeCard": {
+        "treeData1": [
+    {
+        "treeHeader": null,
+        "treeBody": {
+            "treeLayout": [
+                {
+                    "section": [
+                        [
+                            {
+                                "collapse": true,
+                                "elementor": true,
+
+                                "value": "Claim Documents",
+                                "placement": "itemText"
+                            },
+                            {
+                                "section": [
+                                    [
+                                        {
+                                            "placement": "col-lg-3 col-sm-3 text-14"
+                                        },
+                                        {
+                                            "elementor": true,
+                                            "collapse": true,
+
+                                            "placement": "col-lg-3 col-sm-3 text-14",
+                                            "type": "fileDownloader",
+                                            "text": "Download",
+                                            "convertText": "data:application/pdf;base64,",
+                                            "value": "",
+                                            "sector": "name",
+                                            "contentSector": "content"
+                                        }
+                                    ]
+                                ],
+                                "placement": "treeSubLayout"
+                            }
+                        ]
+                    ],
+                    "placement": "treeBodyLayout"
+                }
+            ],
+            "placement": ""
+        },
+        "treeFooter": null
+    }
+]}},
+"element": {
+    "title": "treeData1",
+    "type": "TreeCard",
+    "name": "treeData1"
+}
+}
+

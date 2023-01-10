@@ -1,0 +1,124 @@
+{
+  "forms": {
+    "LifeEvent": {
+      "displayName": "Qualifying Life Event Enrollment"
+        }
+  },
+  "breadcrumbs": [{"to":"/enrollment","text":"Home"}],
+  "filename":"Icon_Back_Arrow.png",
+  "hasBreadCrumps":true,
+  "modalNamee": "userConfirmation",
+  "modalPopUpp": true,
+  "customizeBackBtnWidth": "custom",
+  "customizeContinueBtnWidth": "custom",
+  "lifeEvent":true,
+  "specialHeaderWidth":true,
+  "className": " px-md-0 px-1 ",
+  "layout": {
+    "showNavigation": false,
+    "formClassName": " col-lg-9 px-md-5 col-xl-12",
+    "formType": "stepForm",
+    "lifeEvent":true,
+    "formLayoutType": "LifeEvent",
+    "errorColor": "#F44336",
+    "confirmation": {
+      "submissionTextBefore": "View ",
+      "submissionTextAfter": " details",
+      "confirmationMessage": "The employee record has been created.",
+      "formReference": ["PersonalInfo"],
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      }
+    },
+    "stepButtonLabels": {
+      "goBack": "Back",
+      "next": "Continue",
+      "submit": "Continue",
+      "cancel": "Cancel"
+    },
+    "stepButtonClasses": {
+      "cancel": " col-12 col-lg-2 col-md-2 py-2 px-xl-2 px-1 col-xl-auto",
+      "next": " col-12 col-lg-2 col-md-2 py-2 px-xl-0 px-1 col-xl-auto",
+      "goBack": " col-12 offset-lg-3 col-lg-2 col-md-4 py-2 ml-xl-auto"
+    },
+ 
+    "cancelRedirect": "/enrollment/home",
+    "formSubmit": {
+      "url": "/createEmployee",
+      "failurePath": "data?.result?.[0].$error",
+      "successPath": "data?.['_Result']"
+    },
+    "modals": [
+      {
+        "modalId": "userConfirmation",
+        "modalTitle": "Confirmation",
+        "modalDialog": "modalDialog qleModalDialog",
+        "modalBody": "modalBodyMessage",
+        "elements": [
+          [
+            {
+              "name": "messageme",
+              "type": "readOnly",
+              "header": false,
+              "outerDiv": true,
+              "label": "",
+              "value": "Understanding how your benefits can change when you add or delete a family member will help you make informed decisions. You will need to provide a copy of the legal documents to the benefits department in order for your benefit changes to be approved. In a moment, you will have the opportunity to select the benefits that best meet your individual needs.",
+              "hideLabel": true,
+              "placement": "col-lg-12 px-0 ",
+              "containerClassName": "col-12 "
+            },
+            {
+              "name": "messageme",
+              "type": "readOnly",
+              "header": false,
+              "outerDiv": true,
+              "label": "",
+              "value": "Do you confirm the information entered for the Life Event?",
+              "hideLabel": true,
+              "placement": "col-lg-12 px-0 ",
+              "containerClassName": "col-12  "
+            },
+            {
+              "type": "button",
+              "name": "LifeEventNoButton",
+              "label": "No",
+              "className": "",
+              "config": {},
+              "data-dismiss": "modal",
+              "containerClassName": "col-6",
+              "placement": "text-right col-md-6  mt-4 ",
+              "shouldNotBeCol12":true,
+              "modalButton": true,
+              "outline": true
+            },
+  
+            {
+              "type": "button",
+              "name": "LifeEventYesButton",
+              "label": "Yes",
+              "className": "",
+              "config": {
+                "type": "redirect",
+                "redirectURL": "/enrollment/employeeProfile"
+              },
+              "data-dismiss": "modal",
+              "containerClassName": "col-6",
+              "placement": "text-left col-md-6 mt-4 ",
+              "shouldNotBeCol12":true,
+              "modalButton": "yes"
+            }
+          ]
+        ],
+        "footerElements": [],
+        "confirmationMessage": "",
+        "confirmationImage": {
+          "imgLink": "icon_success.png",
+          "imgAlt": "Divisions"
+        },
+        "errorMessage": ""
+      }
+    ],
+    "displayErrorModel": false
+  }
+}

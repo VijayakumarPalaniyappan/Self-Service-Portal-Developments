@@ -1,0 +1,74 @@
+{
+  "headerLeftFlexRow": {
+    "className": "navbar-nav flex-row col-sm-6 col-md-2"
+  },
+
+  "headerRightFlexRow": {
+    "className": "navbar-nav flex-row col-sm-6 col-md-10 d-flex justify-content-end"
+  },
+
+  "logoConfig": {
+    "name": "wydeLogo",
+    "type": "image",
+    "classNameWrapper": "ml-2 ml-lg-5",
+    "className": "wydeLogo",
+    "renderType": "all",
+    "to": "/",
+    "title": "Go to Home page.",
+    "filename": "Wyde_Logo_desktop.png",
+    "alt": "Wyde Logo"
+  },
+
+  "titleConfig": {
+    "name": "headerTitle",
+    "type": "readOnly",
+    "contentClassName": "headerTitle col-md-12 mx-4 d-none d-md-flex",
+    "renderType": "all",
+
+    "landingContent": "Wynsure Self Service Portals",
+    "Employee": "Wynsure Employee Portal",
+    "Employer": "Wynsure Employer Portal",
+    "Broker": "Wynsure Broker Portal"
+  },
+
+  "headerElements": [
+    {
+      "name": "languageIcon",
+      "type": "iconDropdown",
+      "liClassName": "alertIcon col-sm-6 py-4 col-1",
+      "renderType": "all",
+      "data-toggle": "dropdown",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "classNameWrapper": "logo landingPageFlagIconFunctionality",
+      "filename": "",
+      "className": "landingPageFlagIcon",
+      "optionType": "language",
+      "dropDownType": "image",
+      "dropdownClassName": "dropdown-menu dropdown-menu-right",
+      "aria-labelledby": "navbarDropdown",
+      "config": {"redirectURL": "test" }
+    }
+
+  
+  ],
+  "headerElementss": 
+    {
+      "name": "languageIcon",
+      "type": "iconDropdown",
+      "liClassName": "alertIcon col-sm-6 py-4 col-1",
+      "renderType": "all",
+      "data-toggle": "dropdown",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "classNameWrapper": "logo landingPageFlagIconFunctionality",
+      "filename": "",
+      "className": "landingPageFlagIcon",
+      "optionType": "language",
+      "dropDownType": "image",
+      "dropdownClassName": "dropdown-menu dropdown-menu-right",
+      "aria-labelledby": "navbarDropdown",
+      "config": {"redirectURL": "test" }
+    }
+
+}

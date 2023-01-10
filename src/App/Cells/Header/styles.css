@@ -1,0 +1,180 @@
+.header {
+  background: #fff;
+  border-bottom: 1px solid #ccc;
+  padding: 0.5rem 0.5rem;
+}
+.header .logo {
+  vertical-align: middle;
+}
+
+.header .primaryNav {
+  text-align: right;
+  vertical-align: middle;
+  margin-top: 0.5rem;
+}
+.header .primaryNav li {
+  display: inline;
+  margin-left: 2.5rem;
+  font-family: roboto;
+}
+.header .primaryNav li a {
+  color: #595959;
+  font-size: 16px;
+  vertical-align: middle;
+  font-family: roboto;
+}
+.header .primaryNav li a:hover {
+  color: #0096d6;
+  text-decoration: none;
+}
+.header .primaryNav li a.active {
+  color: #0096d6;
+}
+.header .clearfix {
+  clear: both;
+}
+
+.header .header-grid {
+  margin: 0;
+}
+
+@media (min-width: 992px) {
+  .header .header-grid {
+    margin: -0.5rem -5rem;
+  }
+}
+
+@media only screen and (min-width: 992px) and (orientation: landscape) {
+  .header .header-grid {
+    margin: 0;
+  }
+}
+
+@media only screen and (min-width: 992px) and (orientation: portrait) {
+  .header .header-grid {
+    margin: 0;
+  }
+}
+
+#navbarDropdown.dropdown-toggle::after {
+  display: none;
+}
+
+.userIcon {
+  padding-right: 0;
+  padding-left: 0;
+  margin-left: 1.875em;
+  max-width: fit-content;
+}
+
+.emailIcon {
+  padding-right: 0;
+  padding-left: 0;
+  margin-left: 2.375em;
+  max-width: fit-content;
+}
+
+.alertIcon {
+  padding-right: 0;
+  padding-left: 0;
+  margin-left: 1.75em;
+  max-width: fit-content;
+}
+
+.landingPageFlagIcon {
+  width: 1.3125rem;
+  height: 1.3125rem;
+  max-width: none;
+}
+
+@media (max-width: 992px) {
+  .landingPageFlagIcon {
+    width: 2.125rem;
+    height: 2.125rem;
+  }
+}
+
+.applicationFlagIcon {
+  width: 1.4375rem;
+  height: 1.4375rem;
+  max-width: none;
+}
+
+.landingPageFlagIconFunctionality {
+  pointer-events: none;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 992px) {
+  .landingPageFlagIconFunctionality {
+    pointer-events: auto;
+    margin-top: 0rem;
+  }
+}
+
+.applicationPageFlagIconFunctionality {
+  pointer-events: none;
+  margin-top: 0.19rem;
+}
+
+@media (max-width: 540px) {
+  .applicationPageFlagIconFunctionality {
+    pointer-events: auto;
+    margin-top: 0.08rem;
+  }
+}
+
+.langaugeComponent {
+  padding-top: 1.1rem;
+  
+}
+
+.themeComponent {
+  padding-top: 1.1rem;
+}
+
+.selectContainer .language {
+  min-width: max-content !important;
+  border-bottom: none;
+  color: #1272bd;
+}
+
+.selectContainer .theme {
+  min-width: max-content !important;
+  border-bottom: none;
+  color: #1272bd;
+}
+
+.landingPageLinks {
+  font-size: 0.875em;
+  font-weight: 500;
+  white-space: nowrap;
+  padding-top: 2em;
+  max-width: fit-content;
+}
+
+.grayLink {
+  color: #333333;
+}
+
+.wydeLogo {
+  max-width: none;
+  cursor: pointer;
+}
+
+.headerTitle {
+  font-size: 1.25em;
+  white-space: nowrap;
+  margin-bottom: 18px;
+}
+.headerDevider {
+  margin-bottom: 0.5rem;
+  color: "#009DE0" ;
+  opacity: 1;
+}
+.leftContainer {
+  display: flex;
+}
+.titleContainer {
+  margin: 0px 10px;
+}

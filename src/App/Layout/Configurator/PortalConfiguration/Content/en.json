@@ -1,0 +1,35 @@
+{
+  "forms": {
+    "Name": {
+      "displayName": "Theme Name",
+      "title": "Theme Selection",
+      "showDisplayMode": false
+    }
+  },
+
+  "layout": {
+    "showNavigation": false,
+    "formClassName": " col-lg-12 py-2.5",
+    "formType": "multiSectionForm",
+    "formLayoutType": "PortalConfiguration",
+    "confirmation": {
+      "submissionTextBefore": "View",
+      "submissionTextAfter": " details",
+      "confirmationMessage": "The theme is configured.",
+      "formReference": ["Name"],
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/configurator/home"
+    },
+    "cancelRedirect": "/configurator/home",
+
+    "formSubmit": {
+      "url": "/configureThemeToDB",
+      "failurePath": "data",
+      "successPath": "success"
+    },
+    "displayErrorModel": true
+  }
+}

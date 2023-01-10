@@ -1,0 +1,62 @@
+{
+ "enroll" :  {   
+  "to" : "/employer/enrollEmployee", 
+  "layout" : "EnrollEmployee", 
+  "children" : "Enroll An Employee"
+  },
+  "home" :  {   
+    "to" : "/employer/home", 
+    "layout" : "HomePage", 
+    "children" : "HOME"
+  },
+  "search" :  {   
+    "to" : "/employer/searchForAnEmployee", 
+    "layout" : "searchForAnEmployee", 
+    "children" : "Search for an Employee"
+  },
+  "nameChange" :  {   
+    "to" : "/employer/nameChange", 
+    "layout" : "NameChange", 
+    "children" : "Name Change"
+  },
+  "addressChange" :  {   
+    "to" : "/employer/nameChange", 
+    "layout" : "NameChange", 
+    "children" : "Name Change"
+  },
+  "viewDisburs" :  {   
+    "to" : "/employer/viewDisbursement", 
+    "layout" : "viewDisbursement", 
+    "children" : "View Disbursement"
+  },
+  "viewInvoice" :  {   
+    "to" : "/employer/viewInvoice", 
+    "layout" : "ViewInvoice", 
+    "children" : "View Invoice"
+  },
+  "viewPayment" :  {   
+    "to" : "/employer/viewPayment", 
+    "layout" : "ViewPayment", 
+    "children" : "View Payment"
+  },
+  "makePayment" :  {   
+    "to" : "/employer/makePayment", 
+    "layout" : "MakePayment", 
+    "children" : "Make a Payment"
+  },
+  "addBankkAcc" :  {   
+    "to" : "/employer/addBankAccount", 
+    "layout" : "AddBankAccount", 
+    "children" : "Add Bank Account"
+  },
+  "censusLoad" :  {   
+    "to" : "/employer/censusLoading", 
+    "layout" : "CensusLoading", 
+    "children" : "Census Loading"
+  },
+  "login" :  {   
+    "to" : "/employer", 
+    "layout" : "employer", 
+    "children" : "Login"
+  }
+}

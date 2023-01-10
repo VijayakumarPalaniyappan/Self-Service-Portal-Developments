@@ -1,0 +1,9 @@
+{
+
+  "statusIcons": {
+    "complete": "check",
+    "visited": "minus",
+    "current": "chevron-left",
+    "locked": "lock"
+  }
+}

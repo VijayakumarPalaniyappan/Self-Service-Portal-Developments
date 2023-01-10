@@ -1,0 +1,47 @@
+{
+  "forms": {
+    "GeneralInfo": {
+      "displayName": "Informations générales",
+      "title": "Informations générales",
+      "titleImage": "img_general_information.png",
+      "displayMode": "view",
+      "showDisplayMode" : false
+    },
+    "ContactInfo": {
+      "displayName": "Coordonnées",
+      "title": "Coordonnées",
+      "titleImage": "img_contact_info.png",
+      "skipAddInitial": true,
+      "viewConentOnly":"true"
+    },
+    "BankAccount": {
+      "displayName": "Compte bancaire",
+      "title": "Compte bancaire",
+      "titleImage": "img_bank_info.png",
+      "skipAddInitial": true,
+      "viewConentOnly":"true"
+    }
+  },
+ 
+  "layout": {
+    "hideAddNewBotton" : true,
+    "showNavigation": false,
+    "hideActions": true,
+    "hideSubmitButton":true,
+    "formClassName": " col-lg-12 py-2.5",
+    "formType": "multiSectionForm",
+    "formLayoutType": "MyProfile",
+    "sectionHeader":{
+      "breadcrumbs":[{ "to": "", "text": "My Information" }],
+      "title":"Mon Profil",
+      "current":"Mon Profil"
+    },
+    "actionCall": {
+      "getClientProfileDetails": {
+        "apiconfig": {
+          "url": "/getClientProfileDetails"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+
+
+.listClass{
+  background-color: #ffffff;
+  border: 1px solid #9CD9E4;
+
+  padding: 20px;
+}
+
+.listClassRight{
+  padding: 10px;
+  background-color: #F0FAFF;
+  border: 1px solid #9CD9E4;
+
+}
+
+.listTitle{
+font-family: NotoSansMedium;
+font-size: 1.25rem;
+color:#004C6C;
+}
+
+.listDescription{
+  font-family: NotoSansRegular;
+  font-size: 0.875rem;
+  color:#202020;
+  }

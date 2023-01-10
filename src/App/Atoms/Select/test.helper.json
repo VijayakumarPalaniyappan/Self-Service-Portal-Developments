@@ -1,0 +1,32 @@
+{
+   "title" :  {   
+    "id"  : "PersonalInfo.personTitle", 
+
+    "name"  : "PersonalInfo.personTitle", 
+    "label"    : "Title", 
+    "options" : 
+      {
+        "text": "Mr",
+        "value": "ptMr"      
+      }
+  },
+  "maritalStatus" :  {   
+    "name"  : "PersonalInfo.maritalStatus", 
+    "label"    : "Marital Status", 
+    "value"    : "", 
+    "options" : 
+      {
+        "text": "Single",
+        "value": "cSingle"
+      }
+  },
+  "nationality" :  {   
+    "name"  : "PersonalInfo.nationality", 
+    "label"    : "Nationality", 
+    "options" : 
+      {
+        "text": "AFGHANISTAN",
+        "value": "AFG"
+      }
+  }
+}

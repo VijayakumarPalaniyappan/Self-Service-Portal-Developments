@@ -1,0 +1,74 @@
+{
+  "forms": {
+    "PersonalInfo": {
+      "displayName": "Personal Information",
+      "title": "Personal Information",
+      "titleImage": "icon_personal_information.png",
+      "skipAndGo": false
+    },
+    "ContactInfo": {
+      "displayName": "Contact Information",
+      "title": "Contact Information",
+      "titleImage": "img_contact_info.png",
+      "skipAndGo": false
+    },
+    "EmploymentInfo": {
+      "displayName": "Employment Information",
+      "title": "Employment Information",
+      "titleImage": "img_employment_info.png",
+      "skipAndGo": false
+    },
+    "BankAccount": {
+      "displayName": "Bank Account",
+      "title": "Bank Account",
+      "titleImage": "img_bank_info.png",
+      "skipAndGo": true,
+      "skipAddInitial": true
+    },
+    "ContactPerson": {
+      "displayName": "Contact Person",
+      "title": "Contact Person",
+      "titleImage": "img_contact_person.png",
+      "skipAndGo": true,
+      "skipAddInitial": true
+    },
+    "PortalAccount": {
+      "displayName": "Portal Account",
+      "title": "Portal Account",
+      "titleImage": "img_portal_account.png",
+      "skipAndGo": true
+    }
+  },
+
+  "statusIcons": {
+    "complete": "check",
+    "visited": "minus",
+    "current": "chevron-left",
+    "locked": "lock"
+  },
+
+  "layout": {
+    "showNavigation": true,
+    "formClassName": " col-lg-9 py-5",
+    "formType": "stepForm",
+    "formLayoutType": "AddEmployee",
+    "confirmation": {
+      "submissionTextBefore": "View ",
+      "submissionTextAfter": " details",
+      "confirmationMessage": "The employee record has been created.",
+      "formReference": ["PersonalInfo"],
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/employer/companyProfile"
+    },
+    "cancelRedirect": "/employer/searchForAnEmployee",
+    "formSubmit": {
+      "url": "/createEmployee",
+      "failurePath": "data?.result?.[0].$error",
+      "successPath": "data?.['_Result']"
+    },
+    "displayErrorModel": true
+  }
+}

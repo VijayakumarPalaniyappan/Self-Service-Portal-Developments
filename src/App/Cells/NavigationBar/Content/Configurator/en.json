@@ -1,0 +1,37 @@
+{
+  "navBarLinks": [
+    {
+      "navLink": "HOME",
+      "dropdownMenu": [],
+      "to": "/configurator/home"
+    },
+
+    {
+      "navLink": "PORTAL CONFIGURATION",
+      "dropdownMenu": [],
+      "to": "/configurator/portalConfiguration"
+    },
+    {
+      "navLink": "ADD THEMING",
+      "dropdownMenu": [],
+      "to": "/configurator/theming"
+    },
+    {
+      "navLink": "UPDATE THEMING",
+      "dropdownMenu": [],
+      "to": "/configurator/updateTheming"
+    },
+    {
+      "navLink": "EMPLOYEE PROFILE CONFIGURATION",
+      "dropdownMenu": [],
+      "to": "/configurator/employeeProfileConfig"
+    },
+    {
+      "navLink": "DEPENDENT CONFIGURATION",
+      "dropdownMenu": [],
+      "to": "/configurator/dependentConfig"
+    }
+  ],
+  "navItemState": [],
+  "headerNavItem": [{ "name": "HOME" }]
+}

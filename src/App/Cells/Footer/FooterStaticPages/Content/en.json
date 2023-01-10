@@ -1,0 +1,394 @@
+{
+
+  "staticPages":
+  {
+    "wrapperClassName": "wrapper pb-2 ",
+    "titleClassName": "  title pb-1 pt-3 " ,
+    "cookieTitleClassName": "  title pb-1 pt-2 " ,
+    "subTitleClassName": "  sub-title py-1 ",
+    "contentClassName": "  content pt-1 pb-2 ",
+    "spanClassName": " span-title py-2 ",
+    "enClassName": " en-content ",
+    "termsClassName": " terms-of-use  pt-4 px-md-5",
+    "supportedClassName": " supported-browsers  pt-4  ",
+    "name": "",
+    "termsofUse":[
+      {
+        "id": "1",
+        "title": "",
+        "content": "Please read these terms and conditions carefully. By accessing the web site and any pages thereof, you agree to be bound by the terms and conditions below. The information and materials contained in these pages-and the terms, conditions and descriptions that appear-are subject to change without notice."
+      },
+      {
+        "id": "2",
+        "title": "Our Commitment to Security",
+        "content": "Mercer Health & Benefits Administration LLC has made a commitment to utilize appropriate physical, electronic, and managerial procedures to safeguard and help prevent unauthorized access, maintain data security, and keep information contained in this web site confidential, provided, however there can be no guarantee of absolute security of information transmitted over the Internet."
+      },
+      {
+        "id": "3",
+        "title": "No Warranty",
+        "content": "THE INFORMATION AND MATERIALS CONTAINED IN THIS SITE-INCLUDING TEXT, GRAPHICS, LINKS OR OTHER ITEMS-ARE PROVIDED “AS IS,” “AS AVAILABLE”. MERCER HEALTH & BENEFITS ADMINISTRATION LLC DOES NOT WARRANT THE ACCURACY, ADEQUACY OR COMPLETENESS OF THIS INFORMATION AND MATERIALS AND EXPRESSLY DISCLAIMS LIABILITY FOR ERRORS OR OMISSIONS IN THIS INFORMATION AND MATERIALS. NO WARRANTY OF ANY KIND, IMPLIED, EXPRESS OR STATUTORY, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF NON-INFRINGEMENT OF THIRD-PARTY RIGHTS, TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR IS GIVEN IN CONJUNCTION WITH THE INFORMATION AND MATERIALS. MERCER HEALTH & BENEFITS ADMINISTRATION LLC FURTHER DOES NOT WARRANT THAT THE SITE OR FORMAT OF THE INFORMATION OR MATERIALS ARE FREE OF ERRORS OR VIRUSES AND ARE NOT LIABLE FOR ANY DAMAGE YOU MAY SUFFER AS A RESULT OF SUCH DESTRUCTIVE FEATURES."
+      },
+      {
+        "id": "4",
+        "title": "Copyright",
+        "content": "Materials copyrighted by Mercer Health & Benefits Administration LLC or owned by any individual or entity are presented here for personal, non-commercial use only. Documents, content or images contained in this web site may not be copied or reproduced in any form without the written permission of Mercer Health & Benefits Administration LLC."
+      },
+      {
+        "id": "5",
+        "title": "Termination",
+        "content": "Either you or Mercer Health & Benefits Administration LLC may terminate this agreement with or without cause at any time and effective immediately. You may terminate by discontinuing use of this site and destroying all materials obtained from the site. This agreement will terminate immediately without notice from Mercer Health & Benefits Administration LLC if Mercer Health & Benefits Administration LLC determines, in its sole discretion that you have failed to comply with any provision of these terms. Upon termination by you or upon notice of termination by Mercer Health & Benefits Administration LLC, you must promptly destroy all materials obtained from the site and any copies thereof. The provisions under NO WARRANTY, COPYRIGHT and LIMITATION OF LIABILITY shall survive any termination of this agreement."
+      },
+      {
+        "id": "6",
+        "title": "Limitation of Liability",
+        "content": "In no event will Mercer Health & Benefits Administration LLC be liable for any damages, including without limitation direct or indirect, special, incidental, or consequential damages, losses or expenses arising in connection with any failure of performance, error, omission, interruption, defect, delay in operation or transmission, computer virus, or line or system failure, even if Mercer Health & Benefits Administration LLC, or a representative thereof, are advised of the possibility of such damages, losses, or expenses. Hyperlinks to other internet resources are at your own risk; the content, accuracy, opinions expressed, and other links provided by these resources are not investigated, verified, monitored, or endorsed by Mercer Health & Benefits Administration LLC."
+      },
+      {
+        "id": "7",
+        "title": "Restrictions on Usability",
+        "content": "The use of this web site and the information and materials contained in this site for any illegal purpose or in any manner inconsistent with the terms set forth herein is strictly prohibited. This web site and the information and materials contained in this site is to be used solely for your own use and benefit and is not to be used for resale or other transfer to, or use by or for the benefit of, any other person or entity. You agree not to copy, reproduce, recompile, decompile, disassemble, reverse engineer, distribute, publish, display, perform, modify, upload to, create derivative works from, transmit, or in any way exploit any part of the information or materials on the site except that you may download material and/or make print copies for your own use."
+      }
+    ],
+    "privacyStatement": [
+      {
+        "id": "1",
+        "title": "Privacy Notice",
+        "content1": "Mercer believes strongly in protecting the privacy of Internet users who visit this website (“site”). This Privacy Notice is intended to inform you of the ways in which this site collects personal information, the utilization of this information, and the ways in which we protect it. Generally, personal information is information that can identify you or your activities on the site or through services offered on the site. This Privacy Notice applies solely to data collected via the site; there may be additional personal (and other) information we have or collect about you pursuant to other relationships. Mercer operates this site, and collects your personal information, pursuant to the Terms of Use. By using this site, you acknowledge that you have read, understand and accept these Terms of Use. If you use this site as an employee or member of an organization, this site is also operated pursuant to any agreements we may have with your employer, association sponsor, or benefit program sponsor. Please take a moment to familiarize yourself with our privacy practices. Let us know if you have any questions by using the “Contact Us” feature of this Website. You may also contact the following for assistance with any question you may have: privacycoordinator@mercer.com.",
+        "paragraphs": [
+          {
+            "id": "1",
+            "content": "Mercer believes strongly in protecting the privacy of Internet users who visit this website (“site”). This Privacy Notice is intended to inform you of the ways in which this site collects personal information, the utilization of this information, and the ways in which we protect it. Generally, personal information is information that can identify you or your activities on the site or through services offered on the site."
+          },
+          {
+            "id": "2",
+            "content": "This Privacy Notice applies solely to data collected via the site; there may be additional personal (and other) information we have or collect about you pursuant to other relationships."
+          },
+          {
+            "id": "3",
+            "content": "Mercer operates this site, and collects your personal information, pursuant to the Terms of Use. By using this site, you acknowledge that you have read, understand and accept these $$Terms of Use$$. If you use this site as an employee or member of an organization, this site is also operated pursuant to any agreements we may have with your employer, association sponsor, or benefit program sponsor."
+          },
+          {
+            "id": "4",
+            "content": "Please take a moment to familiarize yourself with our privacy practices. Let us know if you have any questions by using the “Contact Us” feature of this Website. You may also contact the following for assistance with any question you may have: privacycoordinator@mercer.com."
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "title": "Which data do we collect?",
+        "content": "Generally, we may collect the following information about you and, if required for the services provided, about your dependents or beneficiaries: ",
+        "subContent": [
+          {
+            "id": "1",
+            "content": "Contact information such as your name, address, email address, and phone number."
+          },
+          {
+            "id": "2",
+            "content": "Demographic information such as your date of birth, marital status, and gender."
+          },
+          {
+            "id": "3",
+            "content": "Financial information such as your Social Security number, financial account numbers, credit/debit card numbers, benefits information, and salary."
+          },
+          {
+            "id": "4",
+            "content": "Health information such as a health insurance claim number, information submitted on a health insurance enrollment application, or information relating to health or mental condition or care thereof, insurance claims, or payment for health care."
+          },
+          {
+            "id": "5",
+            "content": "Decisions you may make with respect to the benefits administered."
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "title": "How do we collect data?",
+        "subTitle": "Information Provided by you, your Representatives or Third Parties",
+        "content1": "We collect information from you; your representative; your employer, association sponsor, or benefit program sponsor; and third parties that have roles in delivering services to you, your employer, association sponsor, or benefit program sponsor. These include insurance companies, plan administrators and vendors, brokers or agents, credit agencies, and financial institutions. You might provide this information when you visit this site; apply for insurance coverage; enroll in a benefits program; communicate with us through email, chat, and instant messenger; when you speak to a representative in our call center; or when you send mail/faxes to our office. In addition, your employer, association sponsor, or benefit program sponsor or someone acting on their behalf may provide us with information about you. If you supply us with personal information about other people, you represent that you have the authority to provide this information on their behalf. In these instances, you further represent that the individuals to whom this information relates have been informed of and understand the reason(s) for obtaining the information, the manner in which this information will be used and disclosed, and have consented to such use and disclosure.",
+        "paragraphs": [
+          {
+            "id": "1",
+            "content": "We collect information from you; your representative; your employer, association sponsor, or benefit program sponsor; and third parties that have roles in delivering services to you, your employer, association sponsor, or benefit program sponsor. These include insurance companies, plan administrators and vendors, brokers or agents, credit agencies, and financial institutions. You might provide this information when you visit this site; apply for insurance coverage; enroll in a benefits program; communicate with us through email, chat, and instant messenger; when you speak to a representative in our call center; or when you send mail/faxes to our office. In addition, your employer, association sponsor, or benefit program sponsor or someone acting on their behalf may provide us with information about you. "
+          },
+          {
+            "id": "2",
+            "content": "If you supply us with personal information about other people, you represent that you have the authority to provide this information on their behalf. In these instances, you further represent that the individuals to whom this information relates have been informed of and understand the reason(s) for obtaining the information, the manner in which this information will be used and disclosed, and have consented to such use and disclosure."
+          }
+        ],
+        "secondSubTitle": "Information Collected by Automated Means",
+        "secSubParagraphs": [
+          {
+            "id": "1",
+            "content": "We use various tools to track users of this site, including cookies and web beacons. Cookies are small pieces of text a website places on your computer to help remember information about your visit. Web beacons are tiny graphics with unique identifiers that are embedded invisibly on the web pages. Neither cookies nor web beacons can read data off your computer’s hard drive or collect your personal information. We use information collected from cookies and web beacons to improve your experience and the overall quality of our services. We also may use cookies and web beacons to collect information from third parties (such as Google) to help advertise our products and services, analyze the effectiveness of our marketing or the performance of this site, and determine whether you may be interested in other products or services. We also use web beacons to help deliver cookies and compile analytics. Our cookies and web beacons may come from third-party service providers who have our permission to place such tools on our site."
+          },
+          {
+            "id": "2",
+            "content": "You can refuse to accept cookies and delete them by adjusting your browser settings. Please note that refusing or deleting cookies may impair your browsing experience on the site, or prevent you from using some of its services, and it may also delete any preferences you have set. For more information about how to reject or delete cookies, consult with your browser’s or device’s help documentation, or visit www.aboutcookies.org. We do not use technology that recognizes Do-Not-Track signals from your browser. You can opt out of Internet-based advertising by installing a browser plugin from a third party, where available. For more information about Internet-based advertising, please see: www.networkadvertising.org/managing/opt_out.asp."
+          },
+          {
+            "id": "3",
+            "content": "In addition, in the course of ensuring network security and consistent service for all users, software programs may be employed to monitor network traffic, identify unauthorized access or access to nonpublic information, detect computer viruses and other software that might damage our computers or the network, and monitor and fine-tune our network’s performance. These programs may detect additional information from your computer such as your IP address, addresses from network packets, and other technical information. Such information is used only to maintain the security and performance of our networks and computer systems."
+          }
+        ]
+      },
+      
+      {
+        "id": "5",
+        "title": "Which do we use the data we collect?",
+        "content": "We use your personal information to: ",
+        "subContent": [
+          {
+            "id": 1,
+            "content": "Verify your identity."
+          },
+          {
+            "id": 2,
+            "content": "Process a transaction, enrollment, or service requested by you, directly or through a third party."
+          },
+          {
+            "id": 3,
+            "content": "Allow you to manage your benefits program."
+          },
+          {
+            "id": 4,
+            "content": "Contact you when necessary and respond to your requests and inquiries."
+          },
+          {
+            "id": 5,
+            "content": "Market products and services to you, including ours, those of our affiliates, and those of other third parties."
+          },
+          {
+            "id": 6,
+            "content": "If the information is a credit/debit card number, process such card payments directly or through third-party payment processing, clearing, or settlement system."
+          },
+          {
+            "id": 7,
+            "content": "Fulfill legal and regulatory requirements."
+          },
+          {
+            "id": 8,
+            "content": "Update information with credit bureaus."
+          },
+          {
+            "id": 9,
+            "content": "Detect and prevent fraud, suspicious claims, and other illegal activities."
+          },
+          {
+            "id": 10,
+            "content": "Analyze and improve products and services, enhance this site, and evaluate the effectiveness of our marketing activities and overall services."
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "title": "With whom do we share your data?",
+        "content": "We share your information to assist with managing and running this site, administer your benefits, or provide other products or services as requested by you, your employer, association sponsor, or benefit program sponsor. We may share this information with:",
+        "subContent": [
+          {
+            "id": 1,
+            "content": "Your employer, association sponsor or benefit program sponsor."
+          },
+          {
+            "id": 2,
+            "content": "Our affiliates, to enable them to provide services to you and to contact you regarding additional products and services that may be of interest to you."
+          },
+          {
+            "id": 3,
+            "content": "Third-party service providers that have been retained to perform services on our behalf or on behalf of your employer, association sponsor, or other benefit program sponsor, or as authorized by your employer, association sponsor, or other benefit program sponsor."
+          },
+          {
+            "id": 4,
+            "content": "Third party service providers identified by Mercer to offer services to you as you may select. These service offerings relate to your insurance coverage and may be required by law in certain states."
+          },
+          {
+            "id": 5,
+            "content": "Online Cookies: We do not sell personal information. As we explain in our Privacy Policy, we and our third party partners use cookies and other tracking technologies to analyze website traffic and facilitate marketing or advertising. You can learn more about the cookies utilized on this Site and opt out of our and our third party partners’ use of certain cookies using our Cookie Management tool."
+          }
+        ],
+        "secondContent": "Third parties to whom we disclose information are required by law and/or contractual requirements to keep your personal information confidential and secure. These parties may not use or disclose it except as reasonably necessary to provide services on our behalf, on behalf of your employer, association sponsor, or other benefit program sponsor, or to comply with or as permitted by applicable law.",
+        "thirdContent": "We do not rent, sell, or otherwise disclose your information to unaffiliated third parties for their own marketing, unless so authorized by your employer, association sponsor, or benefit program sponsor.",
+        "fourthContent": "We may disclose your personal information without obtaining your prior permission, as permitted by law, including instances when we believe it is necessary to: (a) prevent physical or financial harm; (b) enforce the Terms of Use; (c) respond to claims of suspected or actual illegal activity; (d) respond to an audit or investigate a complaint or security threat; or (e) comply with law or legal process."
+      },
+      {
+        "id": "7",
+        "title": "What steps do we take to protect your information?",
+        "content": "This site and all information submitted by or on behalf of you through this site may be collected, stored, and processed in countries other than the one in which you reside, including, but not limited to, the United States.",
+        "secondContent": "We restrict access to your personal information to only those employees of ours, our affiliates, and third- party service providers who reasonably need it to provide products and/or services. We have implemented physical, administrative, and technical safeguards to protect your personal information from unauthorized access. However, as effective as our security measures are, no security system is impenetrable. We cannot guarantee the security of these systems, nor can we guarantee that information supplied by you or on your behalf cannot be intercepted while being transmitted over the Internet."
+      },
+      {
+        "id": "8",
+        "title": "What rights and obligations do you have with respect to your data?",
+        "subTitle": "Accessing and Correcting your Information",
+        "content": "Keeping your information accurate and up-to-date is very important. Inaccurate or incomplete information could impair our ability to deliver relevant services to you. Please let us know about any necessary changes to your personal information by using the “Contact Us” feature of this Site.",
+        "secondSubTitle": "Securing your Own Information",
+        "secondSubContent": "By using this site, you represent that you will likewise take measures to protect this information, including the maintenance of any username and password in a confidential manner, and restricting system access to those who may need such access on your behalf."
+      },
+      {
+        "id": "9",
+        "title": "Some Other Matters",
+        "matters": [
+          {
+            "id": "1",
+            "title": "External Links",
+            "content": "This site includes links to other websites that are operated by other organizations. If you access another organization’s website using a link provided, that organization may collect information from you. We are not responsible for the content or privacy practices of linked websites or their use. Once you have left this site via such a link (you can tell where you are by checking the URL in the location bar on your browser), you should refer to those websites’ privacy policies, terms of use, and practices to determine how they handle any information they collect from you."
+          },
+          {
+            "id": "2",
+            "title": "Does this privacy notice apply to international users?",
+            "content": "This Privacy Notice is provided in accordance with and subject to the laws of the United States. If you access this site from a location outside the U.S., you agree that your use of this site is subject to the terms of this Privacy Notice and the Terms of Use"
+          },
+          {
+            "id": "3",
+            "title": "Business Transactions",
+            "content": "In the event we sell some or all of our assets, it is possible your personal information could be one of the assets transferred to the purchaser. We may disclose and/or transfer your personal information to a third-party purchaser in these circumstances."
+          },
+          {
+            "id": "4",
+            "title": "Children",
+            "content": "This site is not intended for children, and we do not knowingly collect, use, or disclose information of children under the age of thirteen (13) without the consent of their parents or legal guardians. In an instance where such information was collected, it would be purely accidental and unintentional."
+          },
+          {
+            "id": "5",
+            "title": "Rights of California Residents",
+            "content": "Click $$here$$ for our California Resident Privacy Notice."
+          },
+          {
+            "id": "6",
+            "title": "Changes to this Privacy Notice",
+            "content": "This Privacy Notice and any document to which it refers are subject to change at any time. If we make material updates to this Privacy Notice, we will update the date it was last changed. Any changes we make to this Privacy Notice will become effective immediately when we post the revised Privacy Notice on this site. We recommend that you review this Privacy Notice regularly for changes."
+          },
+          {
+            "id": "7",
+            "title": "Questions or Concerns",
+            "content": "If you have any questions, requests, concerns, or complaints about this Privacy Notice, or our privacy practices in general, please contact us using the “Contact Us” feature of this site."
+          }
+        ]
+      }
+
+
+    ],
+    "supportedBrowsers": 
+      {
+        "en": [
+          {
+            "id": "1",
+            "title": "",
+            "content": "",
+            "subContent": [
+              {
+                "id": "1",
+                "content": "Microsoft Edge"
+              },
+              {
+                "id": "2",
+                "content": "Google Chrome"
+              },
+              {
+                "id": "3",
+                "content": "Apple Safari"
+              },
+              {
+                "id": "4",
+                "content": "Mozilla Firefox"
+              }
+            ],
+            "ques": [
+              {
+                "id": "1",
+                "qcontent": "Why should I use a supported browser?",
+                "acontent": "Supported browsers will display the website as intended, and ensure that the website is usable."
+
+              },
+             
+              {
+                "id": "2",
+                "qcontent": "Why should I update my browser?",
+                "acontent": "We recommend upgrading your browser and operating system to the latest versions as soon as upgrades are available for your device. Newer versions often have higher levels of security and better functions."
+
+              }
+            ],
+            
+            "secondContent":"As we update our code for browser upgrades, older versions of the above browsers will still display our website, but expect mixed results as the browser upgrades may not be backwards compatible." ,
+            "secTitle": "Other settings that can affect your website experience",
+            "thirdContent":" In order for our websites to work properly, the following features must be enabled/disabled: " ,
+            "thirdSubContent": [
+              {
+                "id": "1",
+                "content": "Cookies should be enabled"
+              },
+              {
+                "id": "2",
+                "content": "JavaScript should be enabled"
+              },
+              {
+                "id": "3",
+                "content": "128-bit Secure Sockets Layer (SSL) encryption or higher should be enabled"
+              },
+              {
+                "id": "4",
+                "content": "Pop up blocker should be disabled"
+              }
+            ]
+          }
+         
+         
+        ]
+      },
+      "cookieNotice": 
+      {
+        "en": [
+          {
+            "id": "1",
+            "title": "",
+            "content": "Effective Date: 06/12/2022",
+            "secondContent":"We use cookies and related tracking technologies, including web beacons, tracking pixels and log files (collectively referred to as “cookies”) on this website to distinguish you from other users, assess and improve functionality of the website and our services, and provide you with a good experience." ,
+            "secTitle": "WHAT IS A COOKIE",
+            "thirdContent": "Cookies are pieces of information shared between your web browser and a web site. Some cookies are necessary for making the website work. Some help us assess and improve its performance. We also use cookies to help provide relevant content, products, and services to you. A cookie cannot read data from your computer’s hard drive.",
+            "fourthContent": " There are different kinds of cookies with different functions:",
+            "subContent": [
+              {
+                "id": "1",
+                "content": "Session cookies: these cookies are only stored on your computer during your web session. They are automatically deleted when the browser is closed. They usually store an anonymous session ID allowing you to browse a website without having to log in to each page. They do not collect any information from your computer."
+              },
+              {
+                "id": "2",
+                "content": "Persistent cookies: these cookies are stored as a file on your computer and remain there when you close your web browser. They can be read by the website that created them when you visit the website again."
+              },
+              {
+                "id": "3",
+                "content": "First-party cookies: these cookies are created by our company. They are stored and sent between our servers and your computer’s hard drive. These cookies may be either Session or Persistent cookies. "
+              },
+              {
+                "id": "4",
+                "content": "Third-party cookies: these cookies are created by one of our third-party partners. They are stored and sent between the third-party’s server and your computer’s hard drive. These cookies are usually Persistent cookies."
+              }
+            ],
+            "thirdTitle": "HOW AND WHY WE USE COOKIES",
+            "fifthContent": "Depending on the website we may use cookies for the following purposes:",
+            "firstSubTitle": "Where Strictly Necessary",
+            "firstSubContent": "These cookies are essential in order to enable you to move around the website and use its features, such as accessing secure areas of the website. Without these cookies, services you have asked for, such as obtaining a quote or logging into your account, cannot be provided. These cookies do not gather information about you that could be used for marketing or remembering where you have been on the internet.",
+            "secondSubTitle": "Functionality",
+            "secondSubContent": "These cookies allow our website to remember choices you make (such as your username, language, or the region you are in) and provide enhanced features. For instance, a website may be able to remember your log in details, so that you do not have to repeatedly sign-in to your account when using a particular device to access our website. These cookies can also be used to remember changes you have made to text size, font, and other parts of web pages that you can customize. They may also be used to provide services you have requested such as viewing a video or commenting on an article. The information these cookies collect is usually de-identified. They do not gather any information about you that could be used for advertising or remember where you have been on the internet.",
+            "thirdSubTitle": "Analytics",
+            "thirdSubContent": "These cookies collect information about how visitors use a website, for instance which pages visitors go to most often, and if they get error messages from web pages. They also allow us to record and count the number of visitors to the website, all of which enables us to see how visitors use the web site in order to improve the way that our web site works.",
+            "fourthSubTitle": "Advertising",
+            "fourthSubContent": "These cookies are used for the purpose of displaying advertisements that will be relevant to you and for managing the performance of advertisements. Advertising cookies are generally third-party cookies and may be present even if there is no advertising in use on the website.",
+            "fifthSubTitle": "IP Addresses",
+            "fifthSubContent": "When you visit our website, we may collect your Internet Protocol (“IP”) addresses to track and aggregate non-Personal Information. For example, we may use IP addresses to monitor the regions from which users navigate the website.",
+            "fourthTitle": "COOKIE NOTICE DOES NOT COVER THIRD PARTY WEBSITES",
+            "sixthContent": "When we include links to other websites, please bear in mind they will have their own privacy and cookie policies that will govern the use of any information you submit. We recommend you read their policies as we are not responsible or liable for their privacy practices.",
+            "fifthTitle": "CHANGES TO THE COOKIE NOTICE",
+            "seventhContent": "We may update this notice occasionally and we encourage you to review the policy from time to time to stay informed of how we are using cookies. We post the effective date of the policy at the top of the page.",
+            "sixthTitle": "CONTACT US",
+            "eigthContent": "If you have any questions about this Cookie Notice, please use the contact details in the Header."
+
+
+
+          }
+         
+         
+        ]
+      }
+  }
+  
+}

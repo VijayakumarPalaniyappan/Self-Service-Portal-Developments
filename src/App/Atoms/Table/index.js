@@ -1,0 +1,212 @@
+import React, { useState, useEffect } from 'react';
+import PropTypes from 'prop-types';
+// import './styles.css';
+import { Styles } from './styles';
+import moment from 'moment';
+import Checkbox from '../Checkbox';
+import Button from '../Button';
+
+const Table = (props) => {
+  const { body = [], headers } = props;
+  let [sortedClicked, setSortedClicked] = useState(false);
+  let [rowElements, setRowElements] = useState();
+  let [prevIndex, setPrevIndex] = useState(-1);
+  let [selectedRows, setSelectedRows] = useState([]);
+
+  function sortIndex(index) {
+    if (index !== prevIndex) {
+      body.sort(function (cellA, cellB) {
+        if (cellA[index].valueType === 'date') {
+          return new Date(cellA[index].value) - new Date(cellB[index].value);
+        } else if (cellA[index].valueType !== 'checkBox') {
+          return cellA[index].value > cellB[index].value
+            ? 1
+            : cellA[index].value < cellB[index].value
+            ? -1
+            : 0;
+        }
+      });
+      setPrevIndex(index);
+    } else {
+      body.sort(function (cellA, cellB) {
+        if (cellA[index].valueType === 'date') {
+          return new Date(cellB[index].value) - new Date(cellA[index].value);
+        } else if (cellA[index].valueType !== 'checkBox') {
+          return cellA[index].value > cellB[index].value
+            ? -1
+            : cellA[index].value < cellB[index].value
+            ? 1
+            : 0;
+        }
+      });
+      setPrevIndex(-1);
+    }
+
+    setSortedClicked(!sortedClicked);
+  }
+
+  const handleHeaderCheck = (event) => {
+    let headerCheckBox = headers.find((item) => {
+      return item.valueType === 'checkBox';
+    });
+    if (headerCheckBox) {
+      headerCheckBox.checked = event.target.checked;
+    }
+
+    body.forEach((row, rowIndex) => {
+      row.forEach((cellContent, cellIndex) => {
+        if (cellContent.valueType === 'checkBox') {
+          cellContent.checked = event.target.checked;
+        }
+      });
+    });
+    setSortedClicked(!sortedClicked);
+  };
+
+  const handleRowCheck = (event, value) => {
+    let index = event.target.id ? event.target.id.split(':') : [];
+    if (index.length >= 2) {
+      body[index[0]][index[1]].checked = event.target.checked;
+
+      let headerCheckBox = headers.find((item) => {
+        return item.valueType === 'checkBox';
+      });
+      let headerCheck = false;
+      if (event.target.checked) {
+        headerCheck = true;
+        body.forEach((row) => {
+          if (row[index[1]].checked == false) {
+            headerCheck = false;
+          }
+        });
+      }
+      if (headerCheckBox) {
+        headerCheckBox.checked = headerCheck;
+      }
+      setSortedClicked(!sortedClicked);
+      let newSelectedRows = [...selectedRows];
+      if (event.target.checked) {
+        if (newSelectedRows.indexOf(value) === -1) {
+          props.tableParentAction(event, [...newSelectedRows, value]);
+          setSelectedRows([...newSelectedRows, value]);
+        }
+      } else {
+        if (newSelectedRows.indexOf(value) > -1) {
+          let key = newSelectedRows.indexOf(value);
+          newSelectedRows.splice(key, 1);
+          props.tableParentAction(event, [...newSelectedRows]);
+          setSelectedRows([...newSelectedRows]);
+        }
+      }
+    }
+  };
+
+  const headerElements = headers.map((header, headerIndex) => {
+    // function to form table header
+    if (header.valueType === 'checkBox') {
+      return (
+        <th
+          className={`header-no-wrap colHeader ${(header.config && header.config.className) || ''}`}
+          scope="col"
+          style={header.config && header.config.style}
+        >
+          <Checkbox
+            id="headerCheck"
+            onChange={handleHeaderCheck}
+            value={header.value}
+            label={header.label}
+          />
+        </th>
+      );
+    } else {
+      return (
+        <>
+          <Styles />
+          <th
+            className={`header-no-wrap colHeader ${
+              (header.config && header.config.className) || ''
+            }`}
+            scope="col"
+            style={header.config && header.config.style}
+            onClick={(e) => sortIndex(headerIndex)}
+          >
+            {header.value || ''}
+          </th>
+        </>
+      );
+    }
+  });
+
+  useEffect(() => {
+    let tableData;
+    let elements = body.map((row, rowIndex) => {
+      /* function to form table */
+      const cellElements = row.map((cellContent, cellIndex) => {
+        // Formats the date value
+        if (cellContent.valueType === 'date' && cellContent.value) {
+          let date = new Date(cellContent.value + 'T00:00:00');
+          tableData = moment(date).format(cellContent.format);
+
+          // handleRowCheck(e, cellContent.value, cellContent.elementName);
+        } else if (cellContent.valueType === 'checkBox') {
+          tableData = (
+            <Checkbox
+              id={rowIndex + ':' + cellIndex}
+              key = {cellIndex}
+              onChange={(e) => handleRowCheck(e, cellContent.value)}
+              value={cellContent.value}
+              label={cellContent.label}
+              checked={cellContent.checked}
+            />
+          );
+        } else if (cellContent.valueType === 'button') {
+          tableData = props.tableParentAction(cellContent, cellIndex);
+          tableData = (
+            <Button
+              id={rowIndex + ':' + cellIndex}
+              onChange={handleRowCheck}
+              value={cellContent.value}
+              label={cellContent.label}
+              content={'Button'}
+            />
+          );
+        } else {
+          tableData = cellContent.value;
+        }
+
+        return (
+          <td
+            className={`table-data-no-wrap ${cellContent.className}`}
+            name={cellContent.name}
+            key={cellIndex}
+          >
+            {tableData ? tableData : ''}
+          </td>
+        );
+      });
+      return <tr key={rowIndex}>{cellElements}</tr>;
+    });
+    setRowElements(elements);
+  }, [body, sortedClicked]);
+  const { tableHeaderStyle = {} } = props;
+  return (
+    <div className={`table-responsive scrollbar ${props.classNameWrapper}`}>
+      <table className={`table atomTable ${props.className}`}>
+        <thead>
+          <tr style={tableHeaderStyle}>{headerElements}</tr>
+        </thead>
+        <tbody>{rowElements}</tbody>
+      </table>
+    </div>
+  );
+};
+Table.propTypes = {
+  headers: PropTypes.array,
+  body: PropTypes.arrayOf(PropTypes.array),
+};
+Table.defaultProps = {
+  headers: [],
+  body: [[]],
+};
+
+export default Table;

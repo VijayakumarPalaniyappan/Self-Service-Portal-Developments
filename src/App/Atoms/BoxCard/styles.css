@@ -1,0 +1,46 @@
+.date-card-element-label {
+  font-family: Roboto;
+  font-size: 14px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.57;
+  letter-spacing: normal;
+  text-align: left;
+  color: #ffffff;
+}
+
+.date-card-element-content {
+  font-family: Roboto;
+  font-size: 32px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.22;
+  letter-spacing: normal;
+  text-align: left;
+  color: #ffffff;
+}
+
+@media (max-width: 992px) {
+  .date-card-element-content {
+    font-size: 18px;
+    font-weight: 500;
+  }
+}
+
+.boxcard-border-flex {
+  flex-basis: 57%;
+  border-radius: 6px;
+  background-color: #20305f;
+}
+
+.boxcard-border-flex-radiant {
+  border-radius: 6px;
+  background-image: linear-gradient(to bottom, #883383, #25336d);
+}
+
+.boxcard-border-invoice {
+  border-radius: 6px;
+  background-color: #20305f;
+}

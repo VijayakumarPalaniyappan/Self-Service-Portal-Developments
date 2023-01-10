@@ -1,0 +1,15 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tests for rendering FormSelector-, no elements, no treedata, no isMultiple, no multiConfig should pass mount snapshot 1`] = `undefined`;
+
+exports[`Tests for rendering FormSelector-, no skipForm, no contentData should pass mount snapshot 1`] = `undefined`;
+
+exports[`Tests for rendering FormSelector-, no skipForm, no layout should pass mount snapshot 1`] = `undefined`;
+
+exports[`Tests for rendering FormSelector-multiSectionForm should pass mount snapshot 1`] = `undefined`;
+
+exports[`Tests for rendering FormSelector-no contentData.formsList[itemKey], no skipForm, no layout should pass mount snapshot 1`] = `undefined`;
+
+exports[`Tests for rendering FormSelector-searchForm should pass mount snapshot 1`] = `undefined`;
+
+exports[`Tests for rendering FormSelector-stepForm should pass mount snapshot 1`] = `undefined`;

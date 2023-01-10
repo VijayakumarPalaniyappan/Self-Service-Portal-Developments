@@ -1,0 +1,9 @@
+{
+  "banner"  :
+  {
+    "desktop": "hero_img_landing_desktop.png",
+    "tablet" : "hero_img_landing_tablet.png",
+    "mobile" : "hero_img_landing_mobile.png"
+  }
+}
+

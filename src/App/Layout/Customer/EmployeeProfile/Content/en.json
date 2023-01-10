@@ -1,0 +1,83 @@
+{
+  "forms": {
+    "EmployeeProfile": {
+      "displayName": "Employee Profile",
+
+      "skipAndGo": false,
+      "onNextApiCall": [
+        {
+          "apiconfig": {
+            "url": "/updateEmployeeInformation",
+            "APIfn": "getAPIResponse",
+            "objectName": "updateEmployeeInformation"
+          }
+        }
+      ]
+    },
+    "DependantInformation": {
+      "displayName": "Dependant Information",
+      "title": "Dependant Information",
+      "titleImage": "img_contact_info.png",
+      "skipAndGo": false
+    },
+    "ProductSelection": {
+      "displayName": "Product Selection",
+      "title": "Product Selection",
+      "titleImage": "img_employment_info.png",
+      "skipAndGo": false
+    },
+    "EnrollmentSummary": {
+      "displayName": "Enrollment Summary",
+      "title": "Enrollment Summary",
+      "titleImage": "img_bank_info.png",
+      "skipAndGo": true,
+      "skipAddInitial": true
+    }
+  },
+
+  "statusIcons": {
+    "complete": "check",
+    "visited": "minus",
+    "current": "chevron-left",
+    "locked": "lock"
+  },
+
+  "layout": {
+    "showNavigation": true,
+    "formClassName": " col-lg-9",
+    "formType": "stepForm",
+    "errorColor": "#F44336",
+    "formLayoutType": "EmployeeProfile",
+    "errorColor": "#F44336",
+    "confirmation": {
+      "submissionTextBefore": "View ",
+      "submissionTextAfter": " details",
+      "confirmationMessage": "The employee record has been created.",
+      "formReference": ["PersonalInfo"],
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/employer/companyProfile"
+    },
+    "stepButtonLabels": {
+      "goBack": "Back",
+      "next": "Continue",
+      "submit": "Continue",
+      "cancel": "Cancel"
+    },
+    "stepButtonClasses": {
+      "goBack": " col-12 offset-lg-3 col-lg-3 col-md-4 py-2",
+      "cancel": "hideElement",
+      "next": " col-12 col-lg-3 col-md-4 py-2"
+    },
+    "cancelRedirect": "/employer/searchForAnEmployee",
+    "formSubmit": {
+      "url": "/createEmployee",
+      "failurePath": "data?.result?.[0].$error",
+      "successPath": "data?.['_Result']"
+    },
+
+    "displayErrorModel": true
+  }
+}

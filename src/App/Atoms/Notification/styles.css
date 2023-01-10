@@ -1,0 +1,21 @@
+.notification_fa_stack[data-count]:after{
+  position:absolute;
+  right:0%;
+  top:1%;
+  content: attr(data-count);
+  font-size:.5rem;
+  padding:.6em;
+  border-radius:6.1rem;
+  line-height:1em;
+  color: white;
+  background:#d51b61;
+  text-align:center;
+  min-width:1em;
+  font-weight:bold;
+}
+
+.notification_circle_icon {
+ 
+  color: #ededed;
+   
+}

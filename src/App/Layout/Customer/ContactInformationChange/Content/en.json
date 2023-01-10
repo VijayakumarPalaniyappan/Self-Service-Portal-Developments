@@ -1,0 +1,52 @@
+{
+  "forms": {
+    "NewContactInformation": {
+      "displayName": "New Contact Information",
+      "title": "New Contact Information",
+      "titleImage": "icon_new_address.png"
+    },
+    "ContactInformationValidation": {
+      "displayName": "Contact Information Validation",
+      "title": "Contact Information Validation",
+      "titleImage": "icon_new_address.png"
+    }
+  },
+
+  "statusIcons": {
+    "complete": "check",
+    "visited": "minus",
+    "current": "chevron-left",
+    "locked": "lock"
+  },
+
+  "layout": {
+    "showNavigation": true,
+    "formClassName": " col-lg-9 py-5",
+    "formType": "stepForm",
+    "formLayoutType": "ContactInformationChange",
+    "stepButtonLabels": {
+      "goBack": "Go Back",
+      "next": "Next",
+      "submit": "Submit",
+      "cancel": "Cancel"
+    },
+    "cancelRedirect": "/customer/home",
+    "successRedirect": "/customer/home",
+    "haveCallBeforeRedirect": "true",
+    "updatedLoggedUserEntity": "/personWithHistory",
+    "authReqObj": true,
+    "formSubmit": {
+      "url": "/personCorrespondenceChange",
+      "failurePath": "data?.result?.[0].$error",
+      "successPath": "data?.['_Result']"
+    },
+    "leftCardDataPath": "loggedUserEntity?.correspondences?.[0]",
+    "rightCardDataPath": "NewContactInformation",
+    "displayErrorModel": true,
+    "sectionHeader": {
+      "breadcrumbs": [{ "to": "", "text": "My Information" }],
+      "title": "Contact Information Change",
+      "current": "Contact Information Change"
+    }
+  }
+}

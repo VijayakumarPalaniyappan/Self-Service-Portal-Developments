@@ -1,0 +1,57 @@
+{
+    "id": "homePage",
+    "image": "calendar.png",
+    "isMultiple": true,
+    "label": "Vality End Date",
+    "layout": "HomePageView",
+    "name": "validityEndDate",
+    "element":{
+        "config":{
+            "format": "MM/DD/YYYY",
+            "valueType": "date"
+        },
+        "valueConfig":{
+                "reduxObject": "loggedUserEntity",
+                "mapperObject": { "value": "test" }
+        },
+        "image": "calendar.png",
+        "label": "Vality End Date",
+        "name": "validityEndDate",
+        "placement": " col-12 col-md-6 col-lg-6 mb-2",
+        "type": "readOnly",
+        "validations":{},
+        "insideSpan" :"test",
+        "content" : "test"
+    },
+    "formik":
+    {
+        "values": { "homePage" : { "validityEndDate" : ["one", "two"]} },
+        "errors": {},
+        "touched": {},
+        "isSubmitting": false,
+        "isValidating": false,
+        "submitCount": 0,
+        "initialValues": {
+            "homePage": {
+                "recentDate": "today"
+            }
+        },
+        "initialErrors": {},
+        "initialTouched": {},
+        "isValid": true,
+        "dirty": false,
+        "validateOnBlur": true,
+        "validateOnChange": true,
+        "validateOnMount": false
+    },
+    "value": "2021-10-01",
+    "hideLabel": "undefined",
+    "config": {
+        "format": "MM/DD/YYYY",
+        "valueType": "date",
+        "optionsname": "test",
+        "displayType" :"list"
+    },
+    "formName": "homePage"
+}
+

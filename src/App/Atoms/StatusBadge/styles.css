@@ -1,0 +1,10 @@
+.statusBadge {
+  font-size: 0.6875rem;
+  color: #d51b61;
+  background-color: #fff;
+  text-align: center;
+  border: 1px solid #d51b61;
+  border-radius: 0.25rem;
+  text-transform: capitalize;
+  height: 1.6rem;
+}

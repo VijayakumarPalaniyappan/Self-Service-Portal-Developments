@@ -1,0 +1,30 @@
+{
+  "forms": {
+    "SearchForAnEmployee": {
+      "displayName": "Search for an Employee"
+    }
+  },
+  "layout": {
+    "showNavigation": false,
+    "formClassName": "col-lg-12",
+    "formType": "searchForm",
+    "formLayoutType": "SearchEmployee",
+    "creationText": "+ Add an Employee",
+    "name": "Search for an Employee",
+    "formSubmit": {
+      "url":"/search/employee",
+      "failurePath" : "data?.result?.[0].$error",
+      "successPath"  :  "data?.['_Result']"
+    },
+    "sectionHeader": {
+      "breadcrumbs": [],
+      "sectionHeaderButtons": [
+        {
+          "type": "button",
+          "label": "+ Add an Employee",
+          "url": "/addEmployee"
+        }
+      ]
+    }
+  }
+}

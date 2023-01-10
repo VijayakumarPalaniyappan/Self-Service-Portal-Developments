@@ -1,0 +1,63 @@
+{
+  "components": {
+    "footer": {
+      "footerBgColor": "#ffffff",
+      "copyrightBgColor": "#ffffff",
+      "footerCopyrightFontColor": "#888888",
+      "footerLinkFontColor": "#005A8E"
+    },
+    "app": { "appBgColor": "#ededed", "appColor": "#0080B2" },
+    "header": {
+      "headerBgColor": "#ffffff",
+      "dropDownColor": "#0080b2",
+      "headerBorderColor": "#00B0D3",
+      "headerFontColor": "#0080B2"
+    },
+    "navigationBar": { "navigationBgColor": "#edf5f7", "navigationMainLinksFontColor": "#222222" },
+    "link": { "linkColor": "#0080b2", "hoverColor": "#0056b3" }
+  },
+  "molecules": {
+    "changeBox": { "changeBoxBgColor": "#ededed" },
+    "panel": { "panelBgColor": "#ffffff" },
+    "modal": {
+      "modalHeaderBgColor": "#004280",
+      "modalContentBgColor": "#ffffff"
+    },
+    "sectionHeader": { "sectionHeaderBgColor": "#00b0d3","sectionHeaderBreadcrumbsFontColor" : "#ffffff" },
+    "navigation": { "navigationDropDownItemsColor": "#0080b2" }
+  },
+  "cells": { "stepperNavigation": { "bgColor": "#e2e2e2", "stepperNavigationActiveLinkFontColor": "#0080B2" } },
+  "atoms": {
+    "boxcard": {
+      "boxcardBgColor": "#20305f",
+      "linearGradientTopColor": "#883383",
+      "linearGradientBottomColor": "#25336d"
+    },
+    "table": {
+      "headerBgColor": "#00b0d3",
+      "headerHover": "#c9c9c9",
+      "headerColor": "#ffffff"
+    },
+    "treeCard": { "treeCardBgColor": "#ededed" },
+    "button": {
+      "primaryBgColor": "#0080b2",
+      "primaryColor": "#ffffff",
+      "primaryBgColorHover": "#0080b2",
+      "primaryOutlineHoverColor": "#ffffff",
+      "primaryOutlineBgColor": "#0080b2",
+      "landingPanelLoginButton": "#0080b2",
+      "primaryGroupOutlineBgColor": "#ffffff",
+      "primaryGroupOutlineColor": "#0080b2",
+      "primaryGroupOutlineHoverBgColor": "#0080b2",
+      "primaryGroupOutlineHoverColor": "#ffffff",
+      "radioButtonGroupBgColor": "#0080b2",
+      "radioButtonGroupColor": "#ffffff",
+      "closeButtonBgColor": "#ffffff",
+      "closeButtonColor": "#007bff"
+    },
+    "buttonDropdown": { "buttonDropDownItemColor": "#0080b2" },
+    "iconDropdown": { "iconDropDownItemColor": "#0080b2" }
+  },
+
+  "name": "Mercer Theme"
+}

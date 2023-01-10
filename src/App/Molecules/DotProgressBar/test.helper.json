@@ -1,0 +1,13 @@
+{ 
+  "className": "test",
+  "element": {
+    "name": "maritalStatus",
+    "dataObject": "test"
+  },  
+ 
+  "result":{
+    "maritalStatus": {
+      "test":["one", "two" ]
+    }
+  }
+}

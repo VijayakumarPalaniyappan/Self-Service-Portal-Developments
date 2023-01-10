@@ -1,0 +1,8 @@
+{
+  "load"  :
+  {
+    "loadTrue": "loadingtrue",
+    "loadFalse": "loadingfalse"
+   }
+}
+

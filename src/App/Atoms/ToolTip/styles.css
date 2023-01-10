@@ -1,0 +1,7 @@
+.toolTip:hover {
+    filter: brightness(200%);
+  }
+  .toolTipBorder{
+    border:2px solid #d7eafc;
+    border-radius:2;
+  }

@@ -1,0 +1,14 @@
+[
+  {
+    "label": "Amount Billed",
+    "value": "$5,500.00"
+  },
+  {
+    "label": "Past Due Amount",
+    "value": "$1000.00"
+  },
+  {
+    "label": "Payments & Credits",
+    "value": "$0.00"
+  }
+]

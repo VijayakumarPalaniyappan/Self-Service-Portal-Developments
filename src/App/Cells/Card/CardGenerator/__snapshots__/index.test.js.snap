@@ -1,0 +1,19 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tests for rendering CardGenerator should pass mount snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering CardGenerator should pass mount snapshot test 2`] = `undefined`;
+
+exports[`Tests for rendering CardGenerator should pass snapshot 1`] = `undefined`;
+
+exports[`Tests for rendering CardGenerator- !multipleColoumsCard should pass mount snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering CardGenerator- no type should pass mount snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering CardGenerator- type:blueBox should pass mount snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering CardGenerator-cardInnerElement.type not correct should pass mount snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering CardGenerator-copy should pass mount snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering CardGenerator-original should pass mount snapshot test 1`] = `undefined`;

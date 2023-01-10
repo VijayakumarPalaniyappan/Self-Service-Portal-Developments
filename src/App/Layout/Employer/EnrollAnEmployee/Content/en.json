@@ -1,0 +1,60 @@
+{
+  "forms": {
+    "PersonalInfo": {
+      "displayName": "Personal Information",
+      "title": "Personal Information",
+      "titleImage": "icon_personal_information.png",
+      "displayMode": "edit",
+      "showDisplayMode": false
+    },
+    "ContactInfo": {
+      "displayName": "Contact Information",
+      "title": "Contact Information",
+      "titleImage": "img_contact_info.png",
+      "skipAddInitial": false,
+      "viewConentOnly": "false"
+    },
+    "EmploymentInfo": {
+      "displayName": "Employment Information",
+      "title": "Employment Information",
+      "titleImage": "img_employment_info.png",
+      "skipAndGo": false
+    },
+    "BankAccount": {
+      "displayName": "Bank Account",
+      "title": "Bank Account",
+      "titleImage": "img_bank_info.png",
+      "skipAddInitial": false,
+      "viewConentOnly": "false"
+    }
+  },
+
+  "statusIcons": {
+    "complete": "check",
+    "visited": "minus",
+    "current": "chevron-left",
+    "locked": "lock"
+  },
+
+  "layout": {
+    "hideAddNewBotton": true,
+    "showNavigation": false,
+    "hideActions": true,
+    "hideSubmitButton": true,
+    "formClassName": " col-lg-12 py-2.5",
+    "formType": "multiSectionForm",
+
+    "formLayoutType": "AddEmployee",
+    "confirmation": {
+      "submissionTextBefore": "View",
+      "submissionTextAfter": " details",
+      "confirmationMessage": "The employee record has been created.",
+      "formReference": ["PersonalInfo"],
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/home"
+    }
+  }
+}

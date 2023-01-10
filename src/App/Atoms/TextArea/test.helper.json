@@ -1,0 +1,15 @@
+{
+  "textArea"  :
+  {
+    "id": "abc",
+    "name" : "xyz",
+    "label" : "abcname",
+    "value" : "xyzname",
+    "className" : "class",
+    "type" : "type",
+    "hidden" : false,
+    "required" : true,
+    "defaultValue" : "aaaa"
+  }
+}
+

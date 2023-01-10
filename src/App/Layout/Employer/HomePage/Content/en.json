@@ -1,0 +1,104 @@
+{
+  "view": {
+    "displayName": "",
+    "title": ""
+  },
+  "layout": {
+    "viewType": "HomePageView",
+    "modals": [
+      {
+        "modalId": "acceptQuoteModel",
+        "modalTitle": "Accept Quote",
+        "modalDialog": "modalDialog",
+        "modalBody": "modalBodyMessage",
+        "footerElements": [
+          [
+            {
+              "name": "closeButton",
+              "type": "button",
+              "placement": "col-md-1",
+              "className": "closeButton mr-4",
+              "label": "Close",
+              "data-dismiss": "modal"
+            }
+          ]
+        ],
+        "confirmationMessage": "The quote has been accepted successfully.",
+        "confirmationImage" : {
+          "imgLink": "icon_success.png",
+          "imgAlt": "Divisions"
+        },
+        "errorMessage":"The quote is not accepted"
+      }
+    ],
+    "actionCall": {
+      "acceptQuote": {
+        "apiconfig": {
+          "url": "/acceptGBPQuote"
+        }
+      },
+      "searchQuote": {
+        "apiconfig": {
+          "url": "/search/quoteList",
+          "APIfn": "getAPIResponse",
+          "objectName": "Quotes",
+          "saveInRedux": true
+        }
+      },
+      "getContractInformation": {
+        "apiconfig": {
+          "url": "/getContractInformationDetails",
+          "APIfn": "getAPIResponse",
+          "objectName": "Quotes",
+          "saveInRedux": true
+        }
+      },
+      "getAllPossibleAccountsForClient": {
+        "apiconfig": {
+          "url": "/getAllPossibleAccountsForClient"
+        }
+      },
+      "searchAccountOperationsWithCriteria": {
+        "apiconfig": {
+          "url": "/searchAccountOperationsWithCriteria"
+        }
+      }
+    },
+    "onLoadApiCall": [
+      {
+        "apiconfig": {
+          "url": "/getInvoice",
+          "APIfn": "getAPIResponse",
+          "objectName": "Payments",
+          "saveInRedux": true,
+          "reduxToRequestObjPath" : "",
+          "reduxUiReadPath":""
+        }
+      },
+      {
+        "apiconfig": {
+          "url": "/search/quoteList",
+          "APIfn": "getAPIResponse",
+          "objectName": "Quotes",
+          "saveInRedux": true
+        }
+      },
+      {
+        "apiconfig": {
+          "url": "/searchOperations",
+          "APIfn": "getAPIResponse",
+          "objectName": "searchOperations",
+          "saveInRedux": true
+        }
+      },
+      {
+        "apiconfig": {
+          "url": "/searchActorContactHistory",
+          "APIfn": "getAPIResponse",
+          "objectName": "searchActorContactHistory",
+          "saveInRedux": true
+        }
+      }
+    ]
+  }
+}

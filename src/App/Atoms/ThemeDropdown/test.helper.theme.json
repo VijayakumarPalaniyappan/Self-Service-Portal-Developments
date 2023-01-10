@@ -1,0 +1,20 @@
+{
+    "id" : "cancel",
+    "name" : "cancel",
+    "buttonGroup": false,
+    "className": "",
+    "children" : "Cancel",
+    "loading": false,
+    "disabled": false,
+    "content": "cancel",
+    "mulitpleIndex" : true,
+    "dropDownType": "theme",
+
+    "result": "test",
+    "element" : {
+      "callback" : {"valueFrom" : "test"}
+    },
+    "conditionalRender" : {"valueFrom" : "test", "hide" : false},
+    
+    "optionType" : "theme"
+}

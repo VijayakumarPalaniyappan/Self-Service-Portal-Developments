@@ -1,0 +1,27 @@
+.sectionHeader {
+  background-color: #20305f;
+}
+
+.sectionHeader .title {
+  font-size: 2rem;
+  font-weight: 300 !important;
+  color: #ffffff;
+  padding: 1rem 0;
+}
+
+.sectionHeader ul.breadcrumbs {
+  list-style: none;
+  padding: 0;
+}
+
+.sectionHeader ul.breadcrumbs li {
+  display: inline;
+  font-size: 0.875rem;
+  color: #a6acbf;
+}
+
+.sectionHeader ul.breadcrumbs li a {
+  font-size: 0.875rem;
+  color: #a6acbf;
+  font-weight: normal;
+}

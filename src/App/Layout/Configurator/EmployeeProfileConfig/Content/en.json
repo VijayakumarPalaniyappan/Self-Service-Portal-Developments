@@ -1,0 +1,78 @@
+{
+  "forms": {
+    "PersonalInformation": {
+      "displayName": "Employee Profile Config",
+
+      "skipAndGo": false
+    }
+  },
+
+  "statusIcons": {
+    "complete": "check",
+    "visited": "minus",
+    "current": "chevron-left",
+    "locked": "lock"
+  },
+
+  "layout": {
+    "showNavigation": false,
+    "formClassName": " col-lg-9",
+    "additionalClass": "px-3",
+    "formType": "multiSectionForm",
+    "errorColor": "#F44336",
+    "formLayoutType": "EmployeeProfileConfig",
+    "errorColor": "#F44336",
+    "confirmation": {
+      "submissionTextBefore": "Click Here for",
+      "confirmationMessage": "The employee Profile Config has been created.",
+      "formReferenceLinkText": "HomePage",
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/configurator/home"
+    },
+    "stepButtonLabels": {
+      "goBack": "Back",
+      "next": "Continue",
+      "submit": "Continue",
+      "cancel": "Cancel"
+    },
+    "stepButtonClasses": {
+      "goBack": " col-12 offset-lg-5 offset-md-4 col-lg-2 col-md-2 py-2",
+      "cancel": "hideElement",
+      "next": " col-12 col-lg-2 col-md-2 py-2"
+    },
+
+    "cancelRedirect": "/employer/searchForAnEmployee",
+
+    "onLoadApiCall": [
+      {
+        "apiconfig": {
+          "url": "/getClientByIdFromDb",
+          "APIfn": "getAPIResponse",
+          "objectName": "empConfigInfo",
+          "saveInRedux": true,
+          "reduxToRequestObjPath": "",
+          "reduxUiReadPath": ""
+        }
+      }
+    ],
+
+    "onSubmitApiCall": [
+      {
+        "apiconfig": {
+          "url": "/createClientIntoDb",
+          "APIfn": "getAPIResponse",
+          "objectName": "data",
+          "saveInRedux": false,
+          "failurePath": "data?.data?.error",
+          "message": "Duplicate entry",
+          "successPath": "data?.result"
+        }
+      }
+    ],
+
+    "displayErrorModel": true
+  }
+}

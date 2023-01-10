@@ -1,0 +1,132 @@
+.btn.participationInformation {
+  width: 16.875rem;
+  height: 3.125rem;
+  background-color: #ffffff !important;
+  margin-right: 1.25rem;
+  font-weight: 500;
+  color: #1a88e2;
+}
+
+.btn.newEnrollment {
+  width: 12.8125rem;
+  height: 3.125rem;
+  font-weight: 500;
+}
+
+.modalDialog {
+  max-width: 62.5rem;
+}
+
+@media (max-width: 992px) {
+  .modalDialog {
+    width: 44.5rem;
+  }
+}
+
+.member-container .modalBody {
+  height: 75vh;
+  margin-right: 1.875rem;
+  margin-top: 1.875rem;
+}
+
+.productContainer {
+  line-height: normal;
+  border-bottom: 2px solid #e3e3e3;
+  margin-left: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.productContent {
+  font-size: 1.625rem;
+  font-weight: 300;
+}
+
+.coverageContainer {
+  line-height: 1.2;
+  padding-bottom: 0.813rem;
+  margin-left: -1.875rem;
+}
+
+.coverageContent {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+@media (max-width: 992px) {
+  .coverageContainer {
+    font-size: 0.813rem;
+    margin-left: -1.188rem;
+  }
+}
+
+.rowTitleContainer {
+  margin-top: 0.125rem;
+}
+
+.rowTitleContent {
+  color: #333333;
+  position: relative;
+  bottom: 1.313rem;
+}
+
+@media (max-width: 992px) {
+  .rowTitleContent {
+    font-size: 0.875rem;
+  }
+}
+
+.dotPlacement {
+  text-align: center;
+  flex: 0 0 4%;
+  max-width: 4%;
+  margin-left: 0.625rem;
+  margin-top: 0.5rem;
+}
+
+.participationDot {
+  height: 0.875rem;
+  width: 0.875rem;
+}
+
+.cPSPassed {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #00a190;
+  margin-left: -1.875rem;
+  border-radius: 0.25rem;
+  border: solid 0.125rem #00a190;
+  padding: 0.25rem 0.5rem 0.25rem 0.5rem;
+}
+
+.cPSFailed {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #d51b61;
+  margin-left: -1.875rem;
+  border-radius: 0.25rem;
+  border: solid 0.125rem #d51b61;
+  padding: 0.25rem 0.5rem 0.25rem 0.5rem;
+}
+
+@media (max-width: 992px) {
+  .cPSPassed {
+    margin-left: -1.188rem !important;
+  }
+
+  .cPSFailed {
+    margin-left: -1.188rem !important;
+  }
+}
+
+/* .closeButton {
+  font-weight: 500;
+  background-color: #ffffff !important;
+  color: #007bff;
+  border-radius: 1.875rem;
+  padding: 0.563rem 1.313rem 0.563rem 1.313rem;
+} */
+
+/* .closeButton:hover {
+  color: #ffffff;
+  background-color: #007bff !important;
+} */

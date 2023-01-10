@@ -1,0 +1,32 @@
+.subTitle {
+  font-size: 1rem;
+  color: #000;
+}
+
+.subTitle {
+  color: #1e2e5c;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #1e2e5c;
+}
+
+.landingPanel .loginButton {
+  background-color: #006ec4;
+  font-weight: 500;
+  color: #fff;
+}
+
+.mercerButton {
+  /* background-color: #006ec4; */
+  background: '#002C77';
+    color: 'white';
+
+  font-weight: 500;
+  color: #fff;
+}
+
+.landingPanel a {
+  color: #0077c0;
+  font-size: 1rem;
+}
+

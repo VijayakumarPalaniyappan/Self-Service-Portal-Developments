@@ -1,0 +1,132 @@
+{
+  "forms": {
+  
+    "MultiFactorAuthentication": {
+      "displayNamee":"MFA"
+    }
+  
+
+  
+  },
+  "hideSectionHeader": true,
+  "statusIcons": {
+    "complete": "check",
+    "visited": "minus",
+    "current": "chevron-left",
+    "locked": "lock"
+  },
+
+  "layout": {
+    "moveToNext":true,
+    "showNavigation": false,
+    "formClassName": " col-lg-12 py-6",
+    "formType": "stepForm",
+    "additionalRowClass":true,
+    "stepButtonLabels": {
+      "goBack": "Back",
+      "next": "Continue",
+      "submit": "Continue",
+      "cancel": "Cancel"
+    },
+    "stepButtonClasses": {
+      "goBack": " col-12 offset-lg-3 col-lg-3 col-md-4 py-2",
+      "cancel": "hideElement",
+      "next": " col-12 col-lg-3 col-md-4 py-2"
+    },
+    "formUser": "enrollment",
+    "errorColor": "#F44336",
+    "dualColumn": ["col-12 col-lg-6 col-md-6 d-none d-md-block d-lg-block", "col-12 col-lg-6 col-md-6"],
+    "formLayoutType": "MultiFactorAuthentication",
+    "confirmation": {
+      "triBox":true,
+      "submissionTextBefore": "",
+      "submissionTextAfter": " details",
+      "formHeader": "User Registration",
+      "confirmationMessage": "You have successfully completed the user registration process!",
+      "tipTitle": "Did you Know?",
+      "tipMessage": "If you are physically tired, the best thing to do is exercise, as it will give you more energy than sitting.",
+      "formReference": ["EmployeeValidation"],
+      "confirmationImage": {
+        "imgLink": "Icon Thumbs Up.png",
+        "imgAlt": "Divisions"
+      },
+      "tipImage": {
+        "imgLink": "Icon Knowledge.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectMessage": "Click here to Login",
+      "redirectURL": "/enrollment"
+    },
+    "backRedirect": "/enrollment",
+    "cancelRedirect": "/employer/companyProfile",
+    "successRedirect": "/enrollment/home",
+    "haveCallBeforeRedirect": "true",
+    "updatedLoggedUserEntity": "/userLegalEntitiy",
+    "leftCardDataPath": "loggedUserEntity?.legalEntityIdentity",
+    "rightCardDataPath": "UserAccount",
+    "errormessage": "red",
+    "formHeader": "32px",
+    "displayErrorModel": true,
+    "showBackButton": true,
+
+      "onSubmitApiCall": [
+      {
+        "apiconfig": {
+          "url": "",
+          "APIfn": "getAPIResponse",
+          "objectName": "data",
+          "saveInRedux": false,
+          "failurePath": "data?.data?.error",
+          "successPath": "data?._Result"
+  
+        }
+      }
+    ],
+    "passwordBarStyle": {
+      "barColors" : {
+        "defaultColor" : "#DADADA",
+        "weakColor"    : "#FF0054",
+        "mediumColor"  : "#FEBD01",
+        "strongColor"  : "#8BC926"
+      },
+      "width"        :" 25%", 
+      "height"       : "0.25rem",
+      "messageHeight": "1rem",
+
+      "progressClasses":{
+        "rowWrapper": "row progress-bg ml-0 mr-0",
+        "colWrapper": "col-12  progress  mt-1 mb-0 mr-0 pr-0"
+      }
+    },
+    "toolTipStyle": {
+      "toolTipClasses" : {
+        "outerRow"          : "row tippy-text ml-0 pl-0 pt-0 pb-0 justify-content-between",
+        "contentOuterCol"   : "col tippy-text mt-3 pt-5 px-2 justify-content-center",
+        "titleOuterRow"     : "row mt-5",
+        "titleInnerCol"     : "col-12 mx-0 pt-3 pr-0 px-0",
+        "titleInnerRow"     : "row ml-0 py-0 my-0 pb-1 pl-4 text-left",
+        "tipsOuterRow"      : "row ",
+        "tipsOuterCol"      : "col-12 mr-3  pl-0 pr-3 mr-5 pb-3 pt-1",
+        "tipsInnerRow"      : "row mr-2",
+        "tipsInnerColPullet": "col-1 px-0 mx-0",
+        "tipsInnerColText"  : "col-11 px-0 mx-0",
+
+         "placement": "right-end",
+         "maxWidth" : "250px"
+      },
+      "tipStyle": {
+        "titleInnerCol": {
+          "color"          :"#004280", 
+          "backgroundColor":"#EDF9FC", 
+          "fontWeight"     : "bold", 
+          "fontSize"       :"12pt"
+        },
+        "tipOuterCol": {
+          "color"          :"#202020", 
+          "backgroundColor":"#EDF9FC"
+        }
+      }
+    }
+   
+  }
+}

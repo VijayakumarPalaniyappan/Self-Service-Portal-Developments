@@ -1,0 +1,45 @@
+{
+  "forms": {
+    "NewPersonName": {
+      "displayName": "New First Name and Last Name",
+      "title": "New First Name and Last Name",
+      "titleImage": "icon_new_name.png"
+    },
+    "PersonNameValidation": {
+      "displayName": "Name Change Validation",
+      "title": "Name Change Validation",
+      "titleImage": "icon_new_name.png"
+    }
+  },
+
+  "statusIcons": {
+    "complete": "check",
+    "visited": "minus",
+    "current": "chevron-left",
+    "locked": "lock"
+  },
+
+  "layout": {
+    "showNavigation": true,
+    "formClassName": " col-lg-9 py-5",
+    "formType": "stepForm",
+    "formLayoutType": "PersonNameChange",
+    "cancelRedirect": "/customer/home",
+    "successRedirect": "/customer/home",
+    "haveCallBeforeRedirect": "true",
+    "updatedLoggedUserEntity": "/personWithHistory",
+    "authReqObj": true,
+    "formSubmit": {
+      "url": "/changePersonName",
+      "failurePath": "data?.result?.[0].$error",
+      "successPath": "data?.['_Result']"
+    },
+    "leftCardDataPath": "loggedUserEntity?.personIdentityHistories?.[0]?.personIdentity",
+    "rightCardDataPath": "NewPersonName",
+    "sectionHeader": {
+      "breadcrumbs": [{ "to": "", "text": "My Information" }],
+      "title": "Name Change",
+      "current": "Name Change"
+    }
+  }
+}

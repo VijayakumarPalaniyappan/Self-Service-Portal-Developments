@@ -1,0 +1,16 @@
+{
+  "element":{
+  
+    "value": "",
+    "appendValue" : "test",
+    "valueConfig": {
+      "reduxObject": {"takingDateform":"test"},
+      "mapperObject": {"takingDateform":"test",
+        "value": "currentObject.loginInformation.logins[0].applicationLogin.paramEntity.name"
+      }
+    },
+    "config" : {"style":   {"backgroundColor": "#ef5a88"}},
+    "currentDate":"2022-04-19"
+  },
+  "value" : "Quote Number"
+}

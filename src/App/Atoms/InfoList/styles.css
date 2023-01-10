@@ -1,0 +1,18 @@
+.infoList {
+  list-style-type: none;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.infoList .label {
+  color: #666666;
+  padding: 0;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.infoList .value {
+  color: #333333;
+  font-size: 1.125rem;
+}

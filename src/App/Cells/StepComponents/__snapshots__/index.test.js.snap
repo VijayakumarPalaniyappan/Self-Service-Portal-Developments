@@ -1,0 +1,29 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tests for rendering BankAccount Component-en should pass shallow snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering ContactInfo Component-en should pass shallow snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering ContactPerson Component-en should pass shallow snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering EmploymentInfo Component-en should pass shallow snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering PersonalInfo Component-en should pass shallow snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering PortalAccount Component-en should pass shallow snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering StepFormBuilder Component- no placement should pass shallow snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering StepFormBuilder Component-en should pass shallow snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering StepFormBuilder Component-isMultiple :f should pass shallow snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering StepFormBuilder Component-isMultiple :fa should pass shallow snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering StepFormBuilder Component-isMultiple :false should pass shallow snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering StepFormBuilder Component-isMultiple :true should pass shallow snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering StepFormBuilder Component-item.type === 'expression' should pass shallow snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering Summary Component-en should pass shallow snapshot test 1`] = `undefined`;

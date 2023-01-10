@@ -1,0 +1,39 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tests for rendering Currency Component should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, no inputValue should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, pass(,,00) should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, pass(,,00), currency: EUR, locale == fr-FR should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, pass(,00) should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, pass(,00), currency: EURR, locale == fr-FRR should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, pass(,000) should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, pass(.) should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, pass(.)-decimalChr should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, pass(..00), currency: EURR, locale == fr-FRR should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, pass(.0)-decimalChr should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, pass(.0)-decimalChr should Currency pass snapshot test 2`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, pass(.00), currency: EURR, locale == fr-FRR should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, pass(.000) should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, pass(0.4)-decimalChr should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, value=., no inputValue should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, value=77. should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component, value=77.222 should Currency pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Currency Component. no value should Currency pass snapshot test 1`] = `ShallowWrapper {}`;

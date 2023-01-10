@@ -1,0 +1,22 @@
+.status-style { 
+   font-family: Roboto;   
+    font-weight: 500;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 2;
+    letter-spacing: normal;
+    text-align: left;    
+    margin-top: -2px;
+}
+/* changed the font size from 32px to 18px to fix the bigger font size in responsive*/
+.select-label-content{
+    font-family: Roboto;
+    font-size: 18px !important;
+    font-weight: 300;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 0.69;
+    letter-spacing: -0.96px;
+    text-align: left;
+    color: #333333;
+  }

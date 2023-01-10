@@ -1,0 +1,17 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tests for rendering FormGenerator should pass mount snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering FormGenerator, !props.skipForm should pass mount snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering FormGenerator, isDelete should pass mount snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering FormGenerator- !content.forms[itemKey].innerForm should pass mount snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering FormGenerator-content.forms[itemKey] should pass mount snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering FormGenerator-content.forms[itemKey]-mocked should pass mount snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering FormGenerator-isDelete:true should pass mount snapshot test 1`] = `undefined`;
+
+exports[`Tests for rendering useFormProgress should pass mount snapshot test 1`] = `undefined`;

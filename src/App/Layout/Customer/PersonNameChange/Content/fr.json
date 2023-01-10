@@ -1,0 +1,37 @@
+{
+  "forms": {
+    "NewName": {
+      "displayName": "New Legal Name",
+      "title": "New Legal Name",
+      "titleImage": "icon_new_name.png"
+    },
+    "NameValidation": {
+      "displayName": "Name Change Validation",
+      "title": "Name Change Validation",
+      "titleImage": "icon_new_name.png"
+    }
+  },
+ 
+  "layout": {
+    "showNavigation": true,
+    "formClassName": " col-lg-9 py-5",
+    "formType": "stepForm",
+    "formLayoutType": "PersonNameChange",
+    "cancelRedirect": "/customer/myProfile",
+    "successRedirect": "/customer/myProfile",
+    "haveCallBeforeRedirect" : "true",
+    "updatedLoggedUserEntity" : "personWithHistory",
+    "formSubmit": {
+      "url":"/changePersonName",
+      "failurePath" : "data?.result?.[0].$error",
+      "successPath"  : "data?.['_Result']"
+    },
+    "leftCardDataPath" : "loggedUserEntity?.personIdentityHistories?.[0]?.personIdentity",
+    "rightCardDataPath":"NewPersonName",
+    "sectionHeader":{
+      "breadcrumbs":[{ "to": "", "text": "My Information" }],
+      "title":"Name Change",
+      "current":"Name Change"
+    }
+  }
+}

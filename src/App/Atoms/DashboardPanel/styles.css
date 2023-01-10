@@ -1,0 +1,9 @@
+.portalPanel {
+  background-color: #fff;
+  border: 1px solid #ededed;
+  border-radius: 0.3125rem;
+}
+
+.portalPanel .header {
+  border-bottom: 1px solid #ededed;
+}

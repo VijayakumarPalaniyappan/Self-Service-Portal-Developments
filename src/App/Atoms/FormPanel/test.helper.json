@@ -1,0 +1,15 @@
+{
+  "contactPerson"  :
+  {
+    "header": "Contact Person",
+    "body" : "",
+    "children" : ""
+  },
+  "bankAccount"  :
+  {
+    "header": "New Bank Account",
+    "body" : "",
+    "children" : ""
+  }
+}
+

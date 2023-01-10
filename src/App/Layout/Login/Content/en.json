@@ -1,0 +1,318 @@
+{
+  "Client": {
+    "title": "Welcome to Wynsure Client Portal",
+    "subtitle": "View summary of benefits, manage claims, and maintain personal profile.",
+    "panelTitle": "Client Login",
+    "authPreUrl": "/actorForLoggedUser",
+    "authReqElement": "buid",
+    "authUrl": "/personWithHistory",
+    "redirectUrl": "client/home",
+    "banner": {
+      "desktop": "hero_img_broker_desktop.png",
+      "tablet": "hero_img_broker_tablet.png",
+      "mobile": "hero_img_broker_mobile.png"
+    },
+    "icon": "icon_broker_desktop.png",
+    "helpLinks": [
+      {
+        "to": "brokerLogin",
+        "text": "Forgot User Name?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Forgot Password?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Trouble Logging in?"
+      }
+    ],
+    "rememberMeLable": "Remember me",
+    "inputPlaceHolder": "User Name",
+    "passwordPlaceHolder": "Password",
+    "buttonLable": "Login",
+    "loginError": "Invalid Client Username or Password"
+  },
+  "Broker": {
+    "title": "Welcome to Wynsure Broker Portal",
+    "subtitle": "View book of business, commission statements, and application status.",
+    "panelTitle": "Broker Login",
+    "authUrl": "/userBrokerEntitiy",
+    "redirectUrl": "broker/home",
+    "banner": {
+      "desktop": "hero_img_broker_desktop.png",
+      "tablet": "hero_img_broker_tablet.png",
+      "mobile": "hero_img_broker_mobile.png"
+    },
+    "icon": "icon_broker_desktop.png",
+    "helpLinks": [
+      {
+        "to": "brokerLogin",
+        "text": "Forgot User Name?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Forgot Password?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Trouble Logging in?"
+      }
+    ],
+    "rememberMeLable": "Remember me",
+    "inputPlaceHolder": "User Name",
+    "passwordPlaceHolder": "Password",
+    "buttonLable": "Login",
+    "loginError": "Invalid Broker Username or Password"
+  },
+  "Employer": {
+    "title": "Welcome to Wynsure Employer Portal",
+    "subtitle": "Enroll employees, view billing, access benefit plans and reports.",
+    "panelTitle": "Employer Login",
+    "authUrl": "/userLegalEntitiy",
+    "redirectUrl": "employer/home",
+
+    "banner": {
+      "desktop": "hero_img_employer_desktop.png",
+      "tablet": "hero_img_employer_tablet.png",
+      "mobile": "hero_img_employer_mobile.png"
+    },
+
+    "icon": "icon_employer_desktop.png",
+    "onLoginAPICalls": [
+      {
+        "apiconfig": {
+          "url": "/gbpForLegalEntity",
+          "APIfn": "getAPIResponse",
+          "objectName": "gbpForLegalEntity",
+          "saveInRedux": true
+        }
+      }
+    ],
+    "inputPlaceHolder": "User Name",
+    "passwordPlaceHolder": "Password",
+    "buttonLable": "Login",
+    "rememberMeLable": "Remember me",
+    "helpLinks": [
+      {
+        "to": "brokerLogin",
+        "text": "Forgot User Name?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Forgot Password?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Trouble Logging in?"
+      }
+    ],
+    "loginError": "Invalid Employer Username or Password"
+  },
+  "Employee": {
+    "title": "Welcome to Wynsure Employee Portal",
+    "subtitle": "View summary of benefits, manage claims, and maintain personal profile.",
+    "panelTitle": "Employee Login",
+    "redirectUrl": "/employee/home",
+    "authUrl": "/userLegalEntitiy",
+    "banner": {
+      "desktop": "hero_img_employee_desktop.png",
+      "tablet": "hero_img_employee_tablet.png",
+      "mobile": "hero_img_employee_mobile.png"
+    },
+    "icon": "icon_employee_desktop.png",
+    "inputPlaceHolder": "User Name",
+    "passwordPlaceHolder": "Password",
+    "buttonLable": "Login",
+    "rememberMeLable": "Remember me",
+    "helpLinks": [
+      {
+        "to": "brokerLogin",
+        "text": "Forgot User Name?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Forgot Password?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Trouble Logging in?"
+      }
+    ],
+    "loginError": "Invalid Employee Username or Password"
+  },
+  "Customer": {
+    "title": "Welcome to Wynsure Employee Portal",
+    "subtitle": "View summary of benefits, manage claims, and maintain personal profile.",
+    "panelTitle": "Employee Login",
+    "authPreUrl": "/actorForLoggedUser",
+    "authReqElement": "buid",
+    "authUrl": "/personWithHistory",
+    "redirectUrl": "customer/home",
+    "banner": {
+      "desktop": "hero_img_employee_desktop.png",
+      "tablet": "hero_img_employee_tablet.png",
+      "mobile": "hero_img_employee_mobile.png"
+    },
+    "icon": "icon_employee_desktop.png",
+    "helpLinks": [
+      {
+        "to": "brokerLogin",
+        "text": "Forgot User Name?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Forgot Password?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Trouble Logging in?"
+      }
+    ],
+    "rememberMeLable": "Remember me",
+    "inputPlaceHolder": "User Name",
+    "passwordPlaceHolder": "Password",
+    "buttonLable": "Login",
+    "loginError": "Invalid Employee Username or Password"
+  },
+  "Enrollment": {
+    "id": "enrollment",
+    "titleNotNeeded": "Mercer Lifestyle Portal",
+    "title": "",
+    "welcomeTitle": "Welcome to [Company] benefit enrollment.",
+    "welcomeMessage": "This enrollment provides a convenient way to choose a benefits package that best fits your individual needs. If you have any questions about the online benefits enrollment tool or the benefit plan options, please call our call center at (Client contact center number)",
+    "subtitle": "Log In",
+    "panelTitle": "Enrollment Login",
+    "authPreUrl": "/getLoginUser",
+    "authReqElement": "bUID",
+    "authUrl": "/getEmployments",
+    "authKey": "buid",
+    "authPreKey": "url",
+    "userKey": "loginName",
+    "authPreApiconfig": "apiconfig",
+    "redirectUrl": "/multiFactorAuthentication",
+    "banner": {
+      "desktop": "login_image.png",
+      "tablet": "login_image.png",
+      "mobile": "login_image.png"
+    },
+
+    "icon": "icon_employer_desktop.png",
+    "onLoginAPICalls": [
+    ],
+    "label": "User ID",
+    "inputPlaceHolder": "Enter your registered email id",
+    "passwordPlaceHolder": "Enter password",
+    "buttonLable": "Log In",
+    "buttonLabel": "Register",
+    "helpLinks": [
+      {
+        "to": "/retrieveUserID",
+        "text": "Forgot User ID?",
+        "className": "col-6 link text-left"
+      },
+      {
+        "to": "/retrievePassword",
+        "text": "Forgot Password?",
+        "className": " col-6  link text-right"
+      }
+    ],
+
+    "urlLinks": {
+      "to": "brokerLogin",
+      "text": "/userRegistration"
+    },
+
+    "additionalInfoFirst": "DON’T HAVE AN ACCOUNT ?",
+    "additionalInfoSecond": "Register for a new account.",
+    "loginError": "Email address or password is incorrect",
+    "emailFormatError": "Please enter a valid email"
+  },
+  "EmployeeRegistration": {
+    "title": "Welcome to Mercer Enrollment Portal",
+    "subtitle": "View Product Benefits and Enroll",
+    "panelTitle": "Enrollment Login",
+    "authUrl": "/userLegalEntitiy",
+    "redirectUrl": "enrollment/home",
+    "banner": {
+      "desktop": "hero_img_employer_desktop.png",
+      "tablet": "hero_img_employer_tablet.png",
+      "mobile": "hero_img_employer_mobile.png"
+    },
+
+    "icon": "icon_employer_desktop.png",
+    "onLoginAPICalls": [
+      {
+        "apiconfig": {
+          "url": "/gbpForLegalEntity",
+          "APIfn": "getAPIResponse",
+          "objectName": "gbpForLegalEntity",
+          "saveInRedux": true
+        }
+      }
+    ],
+    "inputPlaceHolder": "User Name",
+    "passwordPlaceHolder": "Password",
+    "buttonLable": "Login",
+    "rememberMeLable": "Remember me",
+    "helpLinks": [
+      {
+        "to": "brokerLogin",
+        "text": "Forgot User Name?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Forgot Password?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Trouble Logging in?"
+      }
+    ],
+    "loginError": "Invalid Enrollment Username or Password"
+  },
+
+  "Configurator": {
+    "title": "Welcome to Wynsure Configurator Portal",
+    "subtitle": "Configuration portal for Clients",
+    "panelTitle": "Configurator Login",
+    "authUrl": "/userLegalEntitiy",
+    "redirectUrl": "configurator/home",
+    "banner": {
+      "desktop": "hero_img_employer_desktop.png",
+      "tablet": "hero_img_employer_tablet.png",
+      "mobile": "hero_img_employer_mobile.png"
+    },
+
+    "icon": "icon_employer_desktop.png",
+    "onLoginAPICalls": [
+      {
+        "apiconfig": {
+          "url": "/gbpForLegalEntity",
+          "APIfn": "getAPIResponse",
+          "objectName": "gbpForLegalEntity",
+          "saveInRedux": true
+        }
+      }
+    ],
+    "inputPlaceHolder": "User Name",
+    "passwordPlaceHolder": "Password",
+    "buttonLable": "Login",
+    "rememberMeLable": "Remember me",
+    "helpLinks": [
+      {
+        "to": "brokerLogin",
+        "text": "Forgot User Name?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Forgot Password?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Trouble Logging in?"
+      }
+    ],
+    "loginError": "Invalid Configurator Username or Password"
+  }
+}

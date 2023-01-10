@@ -1,0 +1,39 @@
+{
+  "view": {
+    "displayName": "Policy",
+    "title": "Policy Coverages"
+  },
+  "layout": {
+    "viewType": "PnC",
+    "statusButton": {
+      "fontSize": "12px",
+      "color": "#00a190",
+      "borderRadius": "4px",
+      "border": "solid 1px #00a190"
+    },
+    "sectionHeader":{
+      "breadcrumbs":[{ "to": "", "text": "Policy" }],
+      "title":"Policy Coverages",
+      "current":"Policy Coverages"
+    },
+    "actionCall": [
+      {
+        "treeName": "treedata",
+        "apiconfig": {
+          "url": "/getInsuredPolicyVehicleCoverages"
+        }
+      }
+    ],
+    "selectListConfig":{
+      "selectList":[
+        {"value": 1, "label": "Insured - 1", "status":"" },
+        {"value": 2, "label": "Insured - 2", "status":"" },
+        {"value": 3, "label": "Insured - 3", "status":"" },
+        {"value": 4, "label": "Insured - 4", "status":"" },
+        {"value": 5, "label": "Insured - 5", "status":"" }
+      ]
+    },
+    "reduxDataStore":"",
+    "reduxDataObject":""
+  }
+}

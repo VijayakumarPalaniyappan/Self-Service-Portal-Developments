@@ -1,0 +1,20 @@
+.buttonDropDown.dropdown {
+  left: unset;
+  background-color: unset;
+  box-shadow: unset;
+  z-index: auto;
+}
+
+.dropdown-item {
+  color: #1a88e2;
+}
+
+.buttonDropDown .dropdown-item:focus,
+.buttonDropDown .dropdown-item:hover {
+  background-color: #1a88e2;
+  color: #fff;
+}
+
+.buttonDropDown .dropdown-menu.show {
+  box-shadow: rgb(0 123 255 / 50%) 0px 0px 0px 0.2rem;
+}

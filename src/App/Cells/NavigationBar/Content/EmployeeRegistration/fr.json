@@ -1,0 +1,212 @@
+{
+  "navBarLinks": [
+    {
+      "navLink": "HOME",
+      "dropdownMenu": [],
+      "to": "/employer/home"
+    },
+    {
+      "navLink": "GROUP INFORMATION",
+      "dropdownMenu": [
+
+        {
+          "id": "1",
+          "dropdownLink": "Company Profile",
+          "to": "/employer/companyProfile",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Name Change",
+              "to": "/employer/nameChange"
+            },
+            {
+              "subLinkContent": "Address Change",
+              "to": "/employer/addressChange"
+            },
+            {
+              "subLinkContent": "Contact Information Change",
+              "to": "/employer/home"
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Contract Details",
+          "to": "/employer/contractDetails",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Request a Contract Amendment",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/home"
+            },
+            {
+              "subLinkContent": "Request a Contract Termination",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/home"
+            },
+            {
+              "subLinkContent": "Request a Contract Reinstatement",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/home"
+            },
+            {
+              "subLinkContent": "Set Up an Open Enrollment Period",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/openEnrollment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "navLink": "BILLING & PAYMENTS",
+      "dropdownMenu": [
+ 
+        {
+          "id": "1",
+          "dropdownLink": "Invoices & Payments History",
+          "to": "/employer/invoicesAndPaymentsHistory",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "View Disbursement",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/viewDisbursement"
+            },
+            {
+              "subLinkContent": "View Invoice",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/viewInvoice"
+            },
+            {
+              "subLinkContent": "View Payment",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/viewPayment"
+            },
+            {
+              "subLinkContent": "View Quote",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/viewQuote"
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Manage Payments",
+          "to": "/employer/home",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Make a Payment",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/home"
+            },
+            {
+              "subLinkContent": "Add Bank Account",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/addBankAccount"
+            },
+            {
+              "subLinkContent": "Set Up Automatic Payments",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/home"
+            },
+            {
+              "subLinkContent": "View Payment Settings",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/home"
+            },
+            {
+              "subLinkContent": "Change Payment Settings",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "navLink": "EMPLOYEES",
+      "dropdownMenu": [
+ 
+        {
+          "id": "1",
+          "dropdownLink": "Search For An Employee",
+          "to": "/employer/searchForAnEmployee",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Add An Employee",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/addEmployee"
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Search For An Enrollment",
+          "to": "/employer/searchForAnEnrollment",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Enroll An Employee",
+              "placement": "d-none d-md-flex",
+              "to": "/employer/enrollEmployee"
+            },
+            {
+              "subLinkContent": "Census Loading",
+              "placement": "d-none d-lg-flex",
+              "to": "/employer/censusLoading"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "navLink": "QUOTES",
+      "dropdownMenu": [
+ 
+        {
+          "id": "1",
+          "dropdownLink": "Search For a Quote",
+          "to": "/employer/searchForAQuote",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Request a Quote",
+          "to": "/employer/home",
+          "dropdownSubLinks": []
+        }
+      ]
+    },
+    {
+      "navLink": "REPORTS",
+      "dropdownMenu": [
+     
+        {
+          "id": "1",
+          "dropdownLink": "TBD",
+          "to": "/employer/home",
+          "dropdownSubLinks": []
+        }
+      ]
+    },
+    {
+      "navLink": "FORMS",
+      "dropdownMenu": [
+    
+        {
+          "id": "1",
+          "to": "/employer/home",
+          "dropdownLink": "Find a Form",
+          "dropdownSubLinks": []
+        }
+      ]
+    }
+  ],
+  "navItemState": [
+    { "name": "GROUP INFORMATION", "isExpanded": false },
+    { "name": "BILLING & PAYMENTS", "isExpanded": false },
+    { "name": "EMPLOYEES", "isExpanded": false },
+    { "name": "QUOTES", "isExpanded": false },
+    { "name": "REPORTS", "isExpanded": false },
+    { "name": "FORMS", "isExpanded": false }
+  ],
+  "headerNavItem": [{ "name": "HOME" }]
+}

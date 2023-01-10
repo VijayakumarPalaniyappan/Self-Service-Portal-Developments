@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tests for Accordion should Accordion pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for AccordionList should AccordionList pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for Chevron should Chevron pass snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`bar should do what I like 1`] = `undefined`;

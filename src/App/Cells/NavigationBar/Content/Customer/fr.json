@@ -1,0 +1,175 @@
+{
+  "navBarLinks": [
+    {
+      "navLink": "ACCUEIL",
+      "dropdownMenu": [],
+      "to": "/customer/home"
+    },
+    {
+      "navLink": "MON PROFIL",
+      "dropdownMenu": [],
+      "to": "/customer/myprofile"
+    },
+    {
+      "navLink": "CONTRAT",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Détails du contrat",
+          "to": "/customer/policyDetails",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Administration des certificats",
+          "to": "/customer/home",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Demander une modification de contrat",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/home"
+            },
+            {
+              "subLinkContent": "Demander la résiliation du contrat",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/home"
+            },
+  {
+              "subLinkContent": "Avenant au contrat",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/contractEndorsement"
+            }
+
+
+          ]
+        },
+        {
+          "id": "3",
+          "dropdownLink": "Télécharger les documents d'approbation",
+          "to": "/customer/home",
+          "dropdownSubLinks": []
+        }
+      ]
+    },
+    {
+      "navLink": "FACTURATION ET PAIEMENTS",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Historique de facturation et de paiement",
+          "to": "/customer/invoicesAndPaymentsHistory",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Voir la facture",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/viewInvoice"
+            },
+            {
+              "subLinkContent": "Voir le paiement",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/viewPayment"
+            },
+            {
+              "subLinkContent": "Voir le décaissement",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/viewDisbursement"
+            }
+          ]  
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Comptes",
+          "to": "/customer/home",
+          "dropdownSubLinks": []
+        }, 
+        {
+          "id": "3",
+          "dropdownLink": "Effectuer un paiement",
+          "to": "/customer/makePayment",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "4",
+          "dropdownLink": "Gérer les paiements automatiques",
+          "to": "/customer/home",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Configurer les paiements automatiques",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/home"
+            },
+            {
+              "subLinkContent": "Afficher les paramètres de paiement",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/home"
+            },
+            {
+              "subLinkContent": "Modifier les paramètres de paiement",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "navLink": "SINISTRE",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Déclaration de sinistre",
+          "to": "/customer/claimDeclaration",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Déposer une plainte",
+          "to": "/customer/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "3",
+          "dropdownLink": "Historique des Sinistres",
+          "to": "/customer/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "4",
+          "dropdownLink": "Notification de décès",
+          "to": "/customer/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "5",
+          "dropdownLink": "Télécharger les documents de Sinistres",
+          "to": "/customer/home",
+          "dropdownSubLinks": []
+        }
+      ]
+    },
+    {
+      "navLink": "DEVIS",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Demander un devis",
+          "to": "/customer/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Rechercher un devis",
+          "to": "/customer/home",
+          "dropdownSubLinks": []
+        }
+      ]
+    }
+  ],
+  "navItemState": [
+    { "name": "CONTRAT", "isExpanded": false },
+    { "name": "FACTURATION ET PAIEMENTS", "isExpanded": false },
+    { "name": "SINISTRE", "isExpanded": false },
+    { "name": "DEVIS", "isExpanded": false }
+  ],
+  "headerNavItem": [{ "name": "ACCUEIL" }, { "name": "MON PROFIL" }]
+}

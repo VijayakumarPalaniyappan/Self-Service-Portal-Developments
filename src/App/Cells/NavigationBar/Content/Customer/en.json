@@ -1,0 +1,165 @@
+{
+  "navBarLinks": [
+    {
+      "navLink": "HOME",
+      "dropdownMenu": [],
+      "to": "/customer/home"
+    },
+    {
+      "navLink": "MY INFORMATION",
+      "dropdownMenu": [
+
+        {
+          "id": "1",
+          "dropdownLink": "My Profile",
+          "to": "/customer/myProfile",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Employee Profile",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/employeeProfile"
+            },
+            {
+              "subLinkContent": "Name Change",
+              "to": "/customer/nameChange"
+            },
+            {
+              "subLinkContent": "Address Change",
+              "to": "/customer/addressChange"
+            },
+            {
+              "subLinkContent": "Contact Information Change",
+              "to": "/customer/contactInformationChange"
+            }
+          ]
+        }
+      ]
+    },
+    
+    {
+      "navLink": "POLICY",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Policy Details",
+          "to": "/customer/policyDetails",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Request Policy Change",
+          "to": "/customer/policyChange",
+          "dropdownSubLinks": []
+        }
+      ]
+    },
+    {
+      "navLink": "BILLING AND PAYMENTS",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Invoices and Payments",
+          "to": "/customer/invoicesAndPaymentsHistory",
+          "dropdownSubLinks": [
+           {
+              "subLinkContent": "Make a payment",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/makePayment"
+            },
+            {
+              "subLinkContent": "View Invoice",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/viewInvoice"
+            },
+            {
+              "subLinkContent": "View Bills",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/viewBills"
+            },
+            {
+              "subLinkContent": "View Payment",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/viewPayment"
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Manage Payment Settings",
+          "to": "/customer/home",
+          "dropdownSubLinks": [
+        
+            {
+              "subLinkContent": "Add a bank account",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/addBankAccount"
+            },
+            {
+              "subLinkContent": "Set up Auto Pay",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/home"
+            },
+            {
+              "subLinkContent": "Change Payment Settings",
+              "placement": "d-none d-md-flex",
+              "to": "/customer/home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "navLink": "CLAIMS",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "File A Claim",
+          "to": "/customer/claimDeclaration",
+          "dropdownSubLinks": []
+        },
+        {
+              "id": "2",
+              "dropdownLink": "View Disbursement",
+            
+              "to": "/customer/viewDisbursement",
+               "dropdownSubLinks": []
+            },
+
+        {
+          "id": "3",
+          "dropdownLink": "View Claim Details",
+          "to": "/customer/ViewClaimDetails",
+          "dropdownSubLinks": []
+        }
+
+      ]
+    },
+    {
+      "navLink": "QUOTES",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Search For a Quote",
+          "to": "/customer/searchForAQuote",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Request A Quote",
+          "to": "/customer/home",
+          "dropdownSubLinks": []
+        }
+      ]
+    }
+  ],
+  "navItemState": [
+    { "name": "MY INFORMATION", "isExpanded": false },
+    { "name": "POLICY", "isExpanded": false },
+    { "name": "BILLING AND PAYMENTS", "isExpanded": false },
+    { "name": "CLAIMS", "isExpanded": false },
+    { "name": "QUOTES", "isExpanded": false }
+  ],
+
+  "headerNavItem": [{ "name": "HOME" }]
+    
+}

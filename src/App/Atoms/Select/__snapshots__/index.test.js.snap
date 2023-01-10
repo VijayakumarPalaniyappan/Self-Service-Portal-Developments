@@ -1,0 +1,21 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tests for rendering Select Component call onChange inside useEffect 1`] = `"<div><div class=\\"pb-3 selectContainer \\"><select id=\\"PersonalInfo.personTitle\\" name=\\"PersonalInfo.personTitle\\" class=\\"w-100 selectText \\"><option value=\\"\\" hidden=\\"\\" disabled=\\"\\" data-testid=\\"PersonalInfo.personTitle\\"></option></select><label class=\\"selectLabel isFocused\\">Title</label></div></div>"`;
+
+exports[`Tests for rendering Select Component call onChange inside useEffect 2`] = `"<div><div class=\\"pb-3 selectContainer \\"><select id=\\"PersonalInfo.personTitle\\" name=\\"PersonalInfo.personTitle\\" class=\\"w-100 selectText \\"><option value=\\"\\" hidden=\\"\\" disabled=\\"\\" data-testid=\\"PersonalInfo.personTitle\\"></option></select><label class=\\"selectLabel isFocused\\">Title</label></div></div>"`;
+
+exports[`Tests for rendering Select Component no element.option 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering Select Component no element.option 2`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering Select Component no selectedValue 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering Select Component no selectedValue 2`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering Select Component should pass mount snapshot test 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering Select Component should pass shallow snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering Select Component useState 1`] = `ReactWrapper {}`;
+
+exports[`Tests for rendering Select Component useState 2`] = `ReactWrapper {}`;

@@ -1,0 +1,31 @@
+{
+  "view": {
+    "displayName": "View Disbursement",
+    "title": "View Disbursement"
+  },
+  "layout": {
+    "viewType": "ViewDisbursement",
+    "statusButton": {
+      "fontSize": "12px",
+      "color": "#00a190",
+      "borderRadius": "4px",
+      "border": "solid 1px #00a190"
+    },
+
+
+
+       "actionCall": {
+      "getViewDisbursement": {
+        "apiconfig": {
+          "url": "/getViewDisbursement"
+        }
+      },
+      "searchFinancialOperations": {
+        "apiconfig": {
+          "url": "/search/invoice"
+        }
+      }
+    }
+   
+  }
+}

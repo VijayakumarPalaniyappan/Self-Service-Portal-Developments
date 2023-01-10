@@ -1,0 +1,80 @@
+.label-header {
+  font-family: Roboto;
+  font-size: 0.875rem;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.03;
+  letter-spacing: normal;
+  text-align: left;
+  color: #666666;
+}
+.label-content {
+  font-family: NotoSanRegular;
+  font-size: 1rem;
+  font-weight: 500;
+  font-stretch: normal;
+  padding-top: 2rem;
+  font-style: normal;
+  line-height: 1.05;
+  letter-spacing: normal;
+  text-align: left;
+  color: #333333;
+}
+
+
+
+.invoices-card-border {
+  border-radius: 5px;
+  background-color: #20305f;
+}
+
+
+.enrollment-number{
+  line-height: 50px;
+  font-family: Roboto;
+  font-size: 22px;
+  font-weight: 500;
+  font-stretch: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-align: left;
+  color: #333333;
+}
+.contract-number {
+font-family: Roboto;
+font-size: 24px;
+font-weight: 300;
+font-stretch: normal;
+font-style: normal;
+line-height: 0.9;
+letter-spacing: -0.96px;
+text-align: left;
+color: #333333;
+}
+.Invoice-Number {
+  font-family: Roboto;
+  font-size: 24px;
+  font-weight: 500;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 0.92;
+  letter-spacing: normal;
+  text-align: left;
+  color: #333333;
+}
+
+
+.disbursement-content {
+  font-family: Roboto;
+  font-size: 24px;
+  font-weight: 500;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 0.92;
+  letter-spacing: normal;
+  text-align: left;
+  color: #333333;
+}
+
+

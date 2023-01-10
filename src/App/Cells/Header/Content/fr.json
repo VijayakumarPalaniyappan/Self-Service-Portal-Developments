@@ -1,0 +1,276 @@
+{
+  "headerLeftFlexRow": {
+    "className": "navbar-nav flex-row col-sm-6 col-md-2"
+  },
+
+  "headerRightFlexRow": {
+    "className": "navbar-nav flex-row col-sm-6 col-md-10 d-flex justify-content-end"
+  },
+
+  "logoConfig": {
+    "name": "wydeLogo",
+    "type": "image",
+    "classNameWrapper": "ml-2 ml-lg-5",
+    "className": "wydeLogo",
+    "renderType": "all",
+    "to": "/",
+    "title": "Go to Home page.",
+    "filename": "Wyde_Logo_desktop.png",
+    "alt": "Wyde Logo"
+  },
+
+  "titleConfig": {
+    "name": "headerTitle",
+    "type": "readOnly",
+    "contentClassName": "headerTitle col-md-12 mx-4 d-none d-md-flex",
+    "renderType": "all",
+
+    "landingContent": "Portails en libre-service Wynsure",
+    "Employee": "Portail des employés Wynsure",
+    "Employer": "Portail des employeurs Wynsure",
+    "Broker": "Portail des courtiers Wynsure",
+    "Configurator": "Portail des Configurateur Wynsure"
+  },
+
+  "headerElements": [
+    {
+      "name": "languageIcon",
+      "type": "iconDropdown",
+      "liClassName": "alertIcon col-sm-6 py-4 col-1",
+      "renderType": "landingPage",
+
+      "data-toggle": "dropdown",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "classNameWrapper": "logo landingPageFlagIconFunctionality",
+      "filename": "",
+      "className": "landingPageFlagIcon",
+      "optionType": "language",
+      "dropDownType": "image",
+      "dropdownClassName": "dropdown-menu dropdown-menu-right",
+      "aria-labelledby": "navbarDropdown"
+    },
+
+    {
+      "name": "languageIcon",
+      "type": "iconDropdown",
+      "liClassName": "alertIcon col-sm-6 py-4 col-1 ",
+      "renderType": "application",
+
+      "data-toggle": "dropdown",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "classNameWrapper": "logo applicationPageFlagIconFunctionality",
+      "filename": "",
+      "className": "applicationFlagIcon",
+      "optionType": "language",
+      "dropDownType": "image",
+      "dropdownClassName": "dropdown-menu dropdown-menu-right",
+      "aria-labelledby": "navbarDropdown"
+    },
+
+    {
+      "name": "language",
+      "type": "select",
+      "liClassName": "col-sm-6 col-md-1 d-none d-lg-block px-2 langaugeComponent",
+      "renderType": "landingPage",
+      "selectType": "language",
+      "id": "language",
+      "label": "",
+      "className": "language",
+      "defaultValue": "en"
+    },
+
+    {
+      "name": "language",
+      "type": "select",
+      "liClassName": "col-sm-6 col-md-2 col-lg-1 d-none d-md-block px-2 langaugeComponent",
+      "renderType": "application",
+      "selectType": "language",
+      "id": "language",
+      "label": "",
+      "className": "language",
+      "defaultValue": "en"
+    },
+
+    {
+      "name": "aboutUs",
+      "type": "link",
+      "liClassName": "landingPageLinks col-sm-6 col-md-1 ml-4 text-center d-none d-lg-flex",
+      "renderType": "landingPage",
+
+      "className": "grayLink",
+      "value": "À PROPOS DE NOUS",
+      "to": "#"
+    },
+
+    {
+      "name": "contactUs",
+      "type": "link",
+      "liClassName": "landingPageLinks col-sm-6 col-md-1 mr-2 text-center d-none d-lg-flex",
+      "renderType": "landingPage",
+
+      "className": "grayLink",
+      "value": "NOUS CONTACTER",
+      "to": "#"
+    },
+
+    {
+      "name": "menuDropDown",
+      "type": "iconDropdown",
+      "liClassName": "py-4 col-1 d-md-block ml-3 text-center d-flex d-lg-none",
+      "renderType": "landingPage",
+      "iconPrefix": "fas",
+      "iconName": "bars",
+      "dropDownType": "fontAwesome",
+      "dropdownClassName": "dropdown-menu dropdown-menu-right",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "aria-labelledby": "navbarDropdown",
+      "options": [
+        {
+          "className": "dropdown-item",
+          "to": "#",
+          "text": "À PROPOS DE NOUS"
+        },
+        {
+          "className": "dropdown-item",
+          "to": "#",
+          "text": "NOUS CONTACTER"
+        }
+      ]
+    },
+
+    {
+      "name": "menuDropDownLang",
+      "type": "iconDropdown",
+      "liClassName": "py-4 col-1 d-md-block ml-3 text-center d-flex d-lg-none",
+      "renderType": "landingPage",
+      "iconPrefix": "fas",
+      "iconName": "globe",
+      "dropDownType": "fontAwesome",
+      "selectType": "languageMobile",
+      "dropdownClassName": "dropdown-menu dropdown-menu-right",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "aria-labelledby": "navbarDropdown",
+      "call": "lang"
+    },
+
+    {
+      "name": "menuDropDownLang",
+      "type": "iconDropdown",
+      "liClassName": "py-4 col-1  ml-3 text-center d-flex d-none d-sm-block d-md-none d-lg-none",
+      "renderType": "application",
+      "iconPrefix": "fas",
+      "iconName": "globe",
+      "dropDownType": "fontAwesome",
+      "selectType": "languageMobile",
+      "dropdownClassName": "dropdown-menu dropdown-menu-right",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "aria-labelledby": "navbarDropdown"
+    },
+
+    {
+      "name": "emailIcon",
+      "type": "image",
+      "liClassName": "emailIcon col-sm-6 py-4 col-1 text-center d-lg-block d-none d-lg-flex ",
+      "renderType": "application",
+
+      "to": "#",
+      "title": "Go to Home page.",
+      "className": "wydeLogo",
+      "filename": "header_email_icon.png",
+      "alt": "email icon"
+    },
+
+    {
+      "name": "profileDropdown",
+      "type": "iconDropdown",
+      "liClassName": "userIcon py-4 col-1 d-lg-block text-center d-none d-lg-flex ",
+      "renderType": "application",
+
+      "iconPrefix": "fa",
+      "iconName": "user-circle",
+      "dropDownType": "fontAwesome",
+      "className": "dropdown-toggle header_user_icon",
+      "to": "/",
+      "id": "navbarDropdown",
+      "role": "button",
+      "data-toggle": "dropdown",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "filename": "header_user_lee.png",
+      "alt": "Allstate Benefits",
+      "dropdownClassName": "dropdown-menu dropdown-menu-right mt-n3",
+      "aria-labelledby": "navbarDropdown",
+      "options": [
+        {
+          "className": "dropdown-item",
+          "to": "#",
+          "text": "Profile"
+        },
+        {
+          "className": "dropdown-item",
+          "to": "#",
+          "text": "Preferences"
+        },
+        {
+          "className": "dropdown-item",
+          "to": "#",
+          "text": "Help"
+        }
+      ]
+    }
+  ],
+  "actionCall": {
+    "getlogOut": {
+      "apiconfig": {
+        "url": "/logOffEx"
+      }
+    }
+  },
+
+  "modals": [
+    {
+      "modalId": "userLogout",
+      "modalTitle": "SignOut",
+      "modalDialog": "modalDialog",
+      "modalBody": "modalBodyMessage",
+      "elements": [
+        [
+          {
+            "type": "button",
+            "name": "editDetailsButton",
+            "label": "Yes",
+            "className": "editDetailsButton",
+            "config": {
+              "type": "redirect",
+              "redirectURL": "/"
+            },
+            "data-dismiss": "modal",
+            "placement": "col-12 offset-md-3 col-md-3 mt-3"
+          },
+
+          {
+            "type": "button",
+            "name": "logoutNoButton",
+            "label": "No",
+            "className": "editDetailsButton",
+            "config": {},
+            "data-dismiss": "modal",
+            "placement": "col-12 col-md-3 mt-3"
+          }
+        ]
+      ],
+      "footerElements": [],
+      "confirmationMessage": "The quote has been accepted successfully.",
+      "confirmationImage": {
+        "imgLink": "icon_success.png",
+        "imgAlt": "Divisions"
+      },
+      "errorMessage": "Are you sure you want to sign out ?"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "navBarLinks": [
+    {
+      "navLink": "HOME",
+      "dropdownMenu": [],
+      "to": "/client/home"
+    },
+    {
+      "navLink": "CONTRACT",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Contract Details",
+          "to": "/client/contractDetails",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Certificate Administration",
+          "to": "/client/home",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Request Contract Amendment",
+              "placement": "d-none d-md-flex",
+              "to": "/client/home"
+            },
+            {
+              "subLinkContent": "Request Contract Termination",
+              "placement": "d-none d-md-flex",
+              "to": "/client/home"
+            },
+ {
+              "subLinkContent": "Amendment to the contract",
+              "placement": "d-none d-md-flex",
+              "to": "/client/contractEndorsement"
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "dropdownLink": "Upload Endorsement documents",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        }
+      ]
+    },
+    {
+      "navLink": "BILLING AND PAYMENTS",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Billing and Payments History",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Accounts",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        }, 
+        {
+          "id": "3",
+          "dropdownLink": "Make A Payments",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "4",
+          "dropdownLink": "Manage Automatic Payments",
+          "to": "/client/home",
+          "dropdownSubLinks": [
+            {
+              "subLinkContent": "Set Up Automatic Payments",
+              "placement": "d-none d-md-flex",
+              "to": "/client/home"
+            },
+            {
+              "subLinkContent": "View Payment Settings",
+              "placement": "d-none d-md-flex",
+              "to": "/client/home"
+            },
+            {
+              "subLinkContent": "Change Payment Settings",
+              "placement": "d-none d-md-flex",
+              "to": "/client/home"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "navLink": "CLAIMS",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Claim Declaration",
+          "to": "/client/claimDeclaration",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "File A Claim",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "3",
+          "dropdownLink": "Claim History",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "4",
+          "dropdownLink": "Death Notification",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "5",
+          "dropdownLink": "Upload Claim Documents",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        }
+      ]
+    },
+    {
+      "navLink": "QUOTES",
+      "dropdownMenu": [
+        {
+          "id": "1",
+          "dropdownLink": "Request A Quote",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        },
+        {
+          "id": "2",
+          "dropdownLink": "Search For A Quote",
+          "to": "/client/home",
+          "dropdownSubLinks": []
+        }
+      ]
+    }
+  ],
+  "navItemState": [
+    { "name": "CONTRACT", "isExpanded": false },
+    { "name": "BILLING AND PAYMENTS", "isExpanded": false },
+    { "name": "CLAIMS", "isExpanded": false },
+    { "name": "QUOTES", "isExpanded": false }
+  ],
+  "headerNavItem": [{ "name": "HOME" }]
+}

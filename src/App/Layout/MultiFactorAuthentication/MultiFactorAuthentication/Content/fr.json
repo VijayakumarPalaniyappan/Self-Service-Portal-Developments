@@ -1,0 +1,186 @@
+{
+  "Client": {
+    "title": "Bienvenue sur le Self Care emprunteur Wynsure",
+    "subtitle": "Consultez vos données et profitez de vos services",
+    "panelTitle": "Connexion client",
+    "authPreUrl": "/actorForLoggedUser",
+    "authReqElement": "buid",
+    "authUrl": "/personWithHistory",
+    "redirectUrl": "/client/home",
+    "banner": {
+      "desktop": "hero_img_broker_desktop.png",
+      "tablet": "hero_img_broker_tablet.png",
+      "mobile": "hero_img_broker_mobile.png"
+    },
+    "icon": "icon_broker_desktop.png",
+    "helpLinks": [
+      {
+        "to": "brokerLogin",
+        "text": "Identifiant oublié?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Mot de passe oublié?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Problème de connexion?"
+      }
+    ],
+    "inputPlaceHolder": "Nom d'utilisateur",
+    "passwordPlaceHolder": "Mot de passe",
+    "buttonLable": "Connexion",
+    "rememberMeLable": "Souviens-toi de moi",
+    "loginError": "Nom d'utilisateur ou mot de passe client invalide"
+  },
+  "Broker": {
+    "title": "Bienvenue sur Wynsure Broker Portal",
+    "subtitle": "Afficher le livre des affaires, les relevés de commissions et l'état de la demande.",
+    "panelTitle": "Connexion Broker",
+    "authUrl": "/userBrokerEntitiy",
+    "redirectUrl": "/broker/companyProfile",
+    "banner": {
+      "desktop": "hero_img_broker_desktop.png",
+      "tablet": "hero_img_broker_tablet.png",
+      "mobile": "hero_img_broker_mobile.png"
+    },
+    "icon": "icon_broker_desktop.png",
+    "helpLinks": [
+      {
+        "to": "brokerLogin",
+        "text": "Identifiant oublié?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Mot de passe oublié?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Problème de connexion?"
+      }
+    ],
+    "inputPlaceHolder": "Nom d'utilisateur",
+    "passwordPlaceHolder": "Mot de passe",
+    "buttonLable": "Connexion",
+    "rememberMeLable": "Souviens-toi de moi",
+    "loginError": "Nom d'utilisateur ou mot de passe du courtier invalide"
+  },
+  "Employer": {
+    "title": "Bienvenue sur le portail des employeurs Wynsure",
+    "subtitle": "Inscrire les employés, afficher la facturation, accéder aux régimes d'avantages sociaux et aux rapports.",
+    "panelTitle": "Connexion Employeur",
+    "authUrl": "/userLegalEntitiy",
+    "redirectUrl": "/employer/home",
+    "banner": {
+      "desktop": "hero_img_employer_desktop.png",
+      "tablet": "hero_img_employer_tablet.png",
+      "mobile": "hero_img_employer_mobile.png"
+    },
+    "icon": "icon_employer_desktop.png",
+    "helpLinks": [
+      {
+        "to": "brokerLogin",
+        "text": "Identifiant oublié?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Mot de passe oublié?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Problème de connexion?"
+      }
+    ],
+    "inputPlaceHolder": "Nom d'utilisateur",
+    "passwordPlaceHolder": "Mot de passe",
+    "buttonLable": "Connexion",
+    "rememberMeLable": "Souviens-toi de moi",
+    "onLoginAPICalls": [
+      {
+        "apiconfig": {
+          "url": "/gbpForLegalEntity"
+        },
+        "APIfn": "getAPIResponse",
+        "objectName": "gbpForLegalEntity",
+        "saveInRedux": true
+      }
+    ],
+    "loginError": "Nom d'utilisateur ou mot de passe de l'employeur invalide"
+  },
+  "Customer": {
+    "title": "Bienvenue sur le portail des employés de Wynsure",
+    "subtitle": "Afficher le récapitulatif des avantages, gérer les réclamations et maintenir votre profil personnel.",
+    "panelTitle": "Connexion Employé",
+    "authPreUrl": "/actorForLoggedUser",
+    "authReqElement": "buid",
+    "authUrl": "/personWithHistory",
+    "redirectUrl": "customer/home",
+    "banner": {
+      "desktop": "hero_img_employee_desktop.png",
+      "tablet": "hero_img_employee_tablet.png",
+      "mobile": "hero_img_employee_mobile.png"
+    },
+    "icon": "icon_employee_desktop.png",
+    "helpLinks": [
+      {
+        "to": "brokerLogin",
+        "text": "Identifiant oublié?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Mot de passe oublié?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Problème de connexion?"
+      }
+    ],
+    "inputPlaceHolder": "Nom d'utilisateur",
+    "passwordPlaceHolder": "Mot de passe",
+    "buttonLable": "Connexion",
+    "rememberMeLable": "Souviens-toi de moi",
+    "loginError": "Nom d'utilisateur ou mot de passe de l'employé invalide"
+  },
+  "Configurator": {
+    "title": "Bienvenue sur le portail des configurateur Wynsure",
+    "subtitle": "Configurer le portail avec des besoins individuels pour le client.",
+    "panelTitle": "Connexion Configurateur",
+    "authUrl": "/userLegalEntitiy",
+    "redirectUrl": "configurator/home",
+    "banner": {
+      "desktop": "hero_img_employer_desktop.png",
+      "tablet": "hero_img_employer_tablet.png",
+      "mobile": "hero_img_employer_mobile.png"
+    },
+    "icon": "icon_employer_desktop.png",
+    "helpLinks": [
+      {
+        "to": "brokerLogin",
+        "text": "Identifiant oublié?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Mot de passe oublié?"
+      },
+      {
+        "to": "brokerLogin",
+        "text": "Problème de connexion?"
+      }
+    ],
+    "inputPlaceHolder": "Nom d'utilisateur",
+    "passwordPlaceHolder": "Mot de passe",
+    "buttonLable": "Connexion",
+    "rememberMeLable": "Souviens-toi de moi",
+    "onLoginAPICalls": [
+      {
+        "apiconfig": {
+          "url": "/gbpForLegalEntity"
+        },
+        "APIfn": "getAPIResponse",
+        "objectName": "gbpForLegalEntity",
+        "saveInRedux": true
+      }
+    ],
+    "loginError": "Nom d'utilisateur ou mot de passe de l'Configurateur invalide"
+  }
+}

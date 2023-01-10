@@ -1,0 +1,8 @@
+{
+  "data" :{
+    "datasets" :[
+    {"backgroundColor"  :[ "#58c2d5", "#9c799b", "#67a28a" ]}],
+
+    "labels" :["Required Participation","Actual Participation","Current Participation" ]
+  }
+}

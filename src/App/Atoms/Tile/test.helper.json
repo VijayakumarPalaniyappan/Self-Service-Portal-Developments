@@ -1,0 +1,28 @@
+{
+  "style":{
+    "backgroundColor": "#ef5a88",
+    "borderRadius": "4px",
+    "color": "#ffffff",
+    "fontFamily": "Roboto",
+    "fontSize": "14px",
+    "fontStretch": "normal",
+    "fontWeight": "500",
+    "padding": "5px 19px 6px"
+  },
+  "config":{
+    "displayName": "InvoiceStatusConstants",  
+    "style":{
+      "backgroundColor": "#ef5a88",
+      "borderRadius": "4px",
+      "color": "#ffffff",
+      "fontFamily": "Roboto",
+      "fontSize": "14px",
+      "fontStretch": "normal",
+      "fontWeight": "500",
+      "padding": "5px 19px 6px"
+    }
+  },
+  "className": "wydeLogo",
+  "image" : "Wyde_Logo_desktop.png",
+  "value" :"test"
+}

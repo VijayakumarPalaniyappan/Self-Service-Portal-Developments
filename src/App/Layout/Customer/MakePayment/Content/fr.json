@@ -1,0 +1,46 @@
+{
+  "forms": {
+    "MakePayment": {
+      "displayName": "Effectuer un paiement",
+      "skipAndGo": false,
+      "submitText": "Appliquer le paiement >"
+    }
+  },
+ 
+
+  "layout": {
+    "showNavigation": false,
+    "formClassName": " col-lg-9 py-5",
+    "formType": "stepForm",
+    "formLayoutType": "MakePayment",
+    "confirmation": {
+      "submissionTextBefore": "",
+      "submissionTextAfter": "",
+      "confirmationMessage": "Nous avons enregistré votre Paiement.",
+      "confirmationMessageTwo": "",
+      "redirectMessage": "Back to Domicile.",
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/customer/home"
+    },
+
+ 
+    "cancelRedirect": "/customer/home",
+    "formSubmit": {
+      "url": "/makePayment",
+      "failurePath" : "data?.result?.[0].$error",
+      "successPath"  : "data?.['_Result']"
+    },
+    "displayErrorModel" : true,
+         "sectionHeader": {
+      "breadcrumbs": [
+    { "to": "", "text": "Billing and Payments" },
+    { "to": "/invoicesAndPaymentsHistory", "text": "Factures et paiements" }
+  ],
+      "title": "Effectuer un paiement",
+      "current": "Effectuer un paiement"
+    }
+  }
+}

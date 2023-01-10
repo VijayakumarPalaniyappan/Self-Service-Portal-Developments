@@ -1,0 +1,5 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Tests for rendering SelectList Component should pass shallow snapshot test 1`] = `ShallowWrapper {}`;
+
+exports[`Tests for rendering w/o formik values should pass shallow snapshot test 1`] = `ShallowWrapper {}`;
