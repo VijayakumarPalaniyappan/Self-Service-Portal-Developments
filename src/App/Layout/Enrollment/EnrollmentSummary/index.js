@@ -1,55 +1,63 @@
-import React, { Suspense, useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import FormGenerator from '../../../Cells/Form/FormGenerator';
-import SectionHeader from '../../../Molecules/SectionHeader';
-import Button from 'react-bootstrap/Button';
-import Collapse from 'react-bootstrap/Collapse';
-import { CollapseList } from '../../../Atoms';
+import React, { useState } from 'react'
+import { useSelector } from 'react-redux'
+import { Banner, Table } from '../../../Atoms';
+import Collapse from '../../../Atoms/Collapse';
+import classes from './styles.module.css';
 
-const EnrollmentSummary = (props) => {
+function EnrollmentSummary() {
     const { currentLanguage } = useSelector((storeState) => storeState.language);
-    const [open, setOpen] = useState(false);
-    const [content, SetContent] = useState({});
-    const [layoutData, setLayoutData] = useState({});
-    const dataFromRedux = useSelector((storeState) => storeState?.auth?.loggedUserEntity?.data);
-
-    useEffect(() => {
-        setLayoutData({ ...dataFromRedux });
-    }, [dataFromRedux]);
-
-    useEffect(() => {
-        /* use effect to get AddEmployee layout content dependent on language*/
-        SetContent(() => require(`./Content/${currentLanguage}.json`));
-    }, [currentLanguage]);
+    const content = require(`./Content/${currentLanguage}.json`);
 
     return (
-        <div>
-            <Suspense fallback={<div>Loading...</div>}>
-                <div className="formWrapper">
-                    <FormGenerator
-                        {...props}
-                        layoutData={layoutData}
-                        content={content}
-                    />
-                    <CollapseList />
+        <>
+            <Banner>
+                <div className={classes.header}>{content.title}</div>
+                <div className={classes.card}>
+                    <div>
+                        {content.models.map((model, i) => (
+                            <div key={i}>
+                                <div className={classes.title}>
+                                    {model.title}
+                                </div>
+                                <div className={classes.collapses}>
+                                    {model.collapses.map((collapse, index) => {
+                                        return <Collapse
+                                            className={classes.collapses}
+                                            key={index}
+                                            title={collapse.title}
+                                            isAccordionImageLeftSide={true}
+                                            downArrow="arrow-down.svg"
+                                            upArrow="sm-arrow-up.svg">
+                                            {/* {content} */}
+                                            {collapse.tables.map((table) => {
+                                                let tableExpandedRow = table.multiConfig.tableExpandedRow.map((expandedRow) => {
+                                                    return (
+                                                        <div key={expandedRow.id}>
+                                                            <h6>{expandedRow.value}</h6>
+                                                            <p>firstName:John Barret</p>
+                                                            <p>PERCENTAGEOFALLOCATION: 50%</p>
+                                                        </div>
+                                                    )
+                                                })
+                                                return <Table
+                                                    key={table.tableId}
+                                                    classNameWrapper={classes.collapses}
+                                                    headers={table.multiConfig.tableHeader}
+                                                    body={table.multiConfig.tableRow}
+                                                    tableExpandedRow={tableExpandedRow}
+                                                    isExpandedRows={true}
+                                                />
+                                            })}
+                                        </Collapse>
+                                    })}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
                 </div>
-            </Suspense>
-            <Button
-                onClick={() => setOpen(!open)}
-                aria-controls="example-collapse-text"
-                aria-expanded={open}
-            >
-                click
-            </Button>
-            <Collapse in={open}>
-                <div id="example-collapse-text">
-                    Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus
-                    terry richardson ad squid. Nihil anim keffiyeh helvetica, craft beer
-                    labore wes anderson cred nesciunt sapiente ea proident.
-                </div>
-            </Collapse>
-        </div>
-    );
+            </Banner>
+        </>
+    )
 }
 
-export default EnrollmentSummary;
+export default EnrollmentSummary

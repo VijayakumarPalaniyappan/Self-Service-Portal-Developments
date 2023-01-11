@@ -5,9 +5,10 @@ import { Banner, Linker } from '../../Atoms';
 import { Styles } from './Styles'
 import { useDispatch, useSelector } from 'react-redux';
 import { RETRIEVE_USER } from '../../../Store/Slices/ForgotUser';
+import { Link } from 'react-router-dom';
 
 const LandingPage = () => {
-    /* useEffect to get Landing PAge layout content dependent on language */
+  /* useEffect to get Landing PAge layout content dependent on language */
   const { currentLanguage } = useSelector((storeState) => storeState.language);
   const content = require(`./Content/${currentLanguage}.json`);
   const dispatch = useDispatch();
@@ -16,7 +17,7 @@ const LandingPage = () => {
 
   return (
     <>
-    <Styles />
+      <Styles />
       <Banner
         desktop="hero_img_landing_desktop.png"
         tablet="hero_img_landing_tablet.png"
@@ -31,14 +32,14 @@ const LandingPage = () => {
                   <h3 className="subTitle mb-4">{content.title.subTitle}</h3>
                 </div>
               </div>
+              
               <div className="row">
                 {content.panels.map((panel) => {
                   return (
                     <div
                       key={panel.title}
-                      className={`landingPanel col-12 col-xl-4 col-lg-4 col-md-4 my-2 ${
-                        panel.config && panel.config.className ? panel.config.className : ''
-                      }`}
+                      className={`landingPanel col-12 col-xl-4 col-lg-4 col-md-4 my-2 ${panel.config && panel.config.className ? panel.config.className : ''
+                        }`}
                     >
                       <Panel {...panel}>
                         <div className="w-100 d-flex flex-column align-items-center">
@@ -54,6 +55,9 @@ const LandingPage = () => {
                     </div>
                   );
                 })}
+                <Link to="/EnrollmentSummary" >
+                EnrollmentSummary
+              </Link>
               </div>
             </div>
           </div>

@@ -1,0 +1,100 @@
+.header {
+    top: 89px;
+    left: 0px;
+    height: 91px;
+    background: #F0FAFF 0% 0% no-repeat padding-box;
+    opacity: 1;
+    font: normal normal normal 24px/33px MMC Display;
+    letter-spacing: 0px;
+    color: #202020;
+}
+
+.card {
+    top: 1378px;
+    left: 48px;
+    background: #FBFBFB 0% 0% no-repeat padding-box;
+    border: 1px solid #DADADA;
+    border-radius: 4px;
+    opacity: 1;
+}
+
+.title {
+    top: 1394px;
+    left: 68px;
+    text-align: left;
+    font: normal normal medium 20px/27px Noto Sans;
+    letter-spacing: 0px;
+    color: #3B3B3B;
+    opacity: 1;
+    font-weight: bold;
+}
+
+.collapses {
+    top: 1437px;
+    left: 28px;
+    opacity: 1;
+    padding: 10px;
+    margin: 10px;
+}
+
+.collapsesTitle {
+    top: 1469px;
+    left: 98px;
+    text-align: left;
+    font: normal normal bold 16px/22px Noto Sans;
+    letter-spacing: 0px;
+    color: #565656;
+    opacity: 1;
+    font-weight: bold;
+}
+
+.collapsPanal {
+    padding: 8px !important;
+    margin: 10px;
+}
+
+.collapsPanalHeader {
+    display: flex;
+}
+
+.toggleCollaps {
+    filter: invert(0.5) sepia(1) saturate(5) hue-rotate(175deg);
+    width: fit-content;
+}
+
+.collapsPanalContent {
+    margin: 20px 0px 5px 0px;
+}
+
+.table {
+    width: 100%;
+    background: #FFFFFF 0% 0% no-repeat padding-box;
+    border: 1px solid #DADADA;
+    border-radius: 4px 4px 0px 0px;
+    opacity: 1;
+    padding: 10px;
+    margin: 15px;
+}
+
+.tableHeaderStyle {
+    color: #FFFFFF;
+    background: #0065AC 0% 0% no-repeat padding-box;
+    opacity: 1;
+    padding: 10px;
+}
+
+.tableRowStyle {
+    padding: 10px;
+    opacity: 1;
+}
+
+.tableRowCell {
+    padding: 10px;
+    margin: 10px;
+    text-align: left;
+}
+
+.collapsPanalHeaderIcon {
+    float: right;
+    z-index: 1;
+}

@@ -1,58 +1,186 @@
 {
-  "forms": {
-    "EnrollmentSummary": {
-      "displayName": "Enrollment Summary",
-      "title": "Enrollment Summary",
-      "titleImage": "img_bank_info.png",
-      "skipAndGo": true,
-      "skipAddInitial": true
-    }
-  },
-
-  "statusIcons": {
-    "complete": "check",
-    "visited": "minus",
-    "current": "chevron-left",
-    "locked": "lock"
-  },
-
-  "layout": {
-    "showNavigation": true,
-    "formClassName": " col-lg-9",
-    "formType": "stepForm",
-    "errorColor": "#F44336",
-    "formLayoutType": "EnrollmentSummary",
-    "errorColor": "#F44336",
-    "confirmation": {
-      "submissionTextBefore": "View ",
-      "submissionTextAfter": " details",
-      "confirmationMessage": "The employee record has been created.",
-      "formReference": ["PersonalInfo"],
-      "confirmationImage": {
-        "imgLink": "confirmation_image.png",
-        "imgAlt": "Divisions"
-      },
-      "redirectURL": ""
-    },
-    "stepButtonLabels": {
-      "goBack": "Back",
-      "next": "Continue",
-      "submit": "Continue",
-      "cancel": "Cancel"
-    },
-    "stepButtonClasses": {
-      "goBack": " col-12 offset-lg-5 offset-md-4 col-lg-2 col-md-2 py-2",
-      "cancel": "hideElement",
-      "next": " col-12 col-lg-2 col-md-2 py-2"
-    },
- 
-    "cancelRedirect": "/employer/searchForAnEmployee",
-    "formSubmit": {
-      "url": "/createEmployee",
-      "failurePath": "data?.result?.[0].$error",
-      "successPath": "data?.['_Result']"
-    },
-  
-    "displayErrorModel": true
-  }
+    "title": "Enrollment Summary",
+    "models": [
+        {
+            "title": "Beneficiary Information",
+            "collapses": [
+                {
+                    "title": "Critical Illness Insurance",
+                    "body": [
+                        {
+                            "title": "PRIMARY BENEFICIARY"
+                        }
+                    ],
+                    "tables": [
+                        {
+                            "tableId": "5",
+                            "isMultiple": true,
+                            "hasActions": true,
+                            "dataKey": "dependentsInfo",
+                            "actionsHeader": "Actions",
+                            "mobileActionsHeader": "",
+                            "editKey": "editDependentValidations",
+                            "editModal": "addDependent",
+                            "tableData": "dependentsTable",
+                            "actionsStyle": {
+                                "backgroundColor": "#0065AC",
+                                "color": "#FFFFFF"
+                            },
+                            "multiConfig": {
+                                "maxAdds": 3,
+                                "tableHeaderStyle": {
+                                    "backgroundColor": "#0065AC"
+                                },
+                                "tableHeader": [
+                                    {
+                                        "value": "PRIMARY BENEFICIARY",
+                                        "id": "PRIMARYBENEFICIARY",
+                                        "config": {
+                                            "className": "col-4",
+                                            "style": {
+                                                "backgroundColor": "#0065AC",
+                                                "color": "#FFFFFF"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "value": "PERCENTAGE OF ALLOCATION",
+                                        "id": "PERCENTAGEOFALLOCATION",
+                                        "config": {
+                                            "className": "col-4 text-right",
+                                            "style": {
+                                                "backgroundColor": "#0065AC",
+                                                "color": "#FFFFFF"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "tableRow": [
+                                    [
+                                        {
+                                            "value": "John Barret",
+                                            "valueType": "expression",
+                                            "id": "PRIMARYBENEFICIARY"
+                                        },
+                                        {
+                                            "value": "50%",
+                                            "valueType": "expression",
+                                            "id": "PERCENTAGEOFALLOCATION",
+                                            "className": "text-right"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "value": "Bruce Barret",
+                                            "valueType": "expression",
+                                            "id": "PRIMARYBENEFICIARY"
+                                        },
+                                        {
+                                            "value": "75%",
+                                            "valueType": "expression",
+                                            "id": "PERCENTAGEOFALLOCATION",
+                                            "className": "text-right"
+                                        }
+                                    ]
+                                ],
+                                "tableExpandedRow": [
+                                    {
+                                        "value": "tableExpandedRow 1",
+                                        "id": "PRIMARYBENEFICIARY"
+                                    },
+                                    {
+                                        "value": "tableExpandedRow 2",
+                                        "id": "PERCENTAGEOFALLOCATION"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "tableId": "10",
+                            "isMultiple": true,
+                            "hasActions": true,
+                            "dataKey": "dependentsInfo",
+                            "actionsHeader": "Actions",
+                            "mobileActionsHeader": "",
+                            "editKey": "editDependentValidations",
+                            "editModal": "addDependent",
+                            "tableData": "dependentsTable",
+                            "actionsStyle": {
+                                "backgroundColor": "#0065AC",
+                                "color": "#FFFFFF"
+                            },
+                            "multiConfig": {
+                                "maxAdds": 3,
+                                "tableHeaderStyle": {
+                                    "backgroundColor": "#0065AC"
+                                },
+                                "tableHeader": [
+                                    {
+                                        "value": "CONTINGENT BENEFICIARY",
+                                        "id": "CONTINGENTBENEFICIARY",
+                                        "config": {
+                                            "className": "col-4",
+                                            "style": {
+                                                "backgroundColor": "#0065AC",
+                                                "color": "#FFFFFF"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "value": "PERCENTAGE OF ALLOCATION",
+                                        "id": "PERCENTAGEOFALLOCATION",
+                                        "config": {
+                                            "className": "col-4 text-right",
+                                            "style": {
+                                                "backgroundColor": "#0065AC",
+                                                "color": "#FFFFFF"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "tableRow": [
+                                    [
+                                        {
+                                            "value": "John Barret",
+                                            "valueType": "expression",
+                                            "id": "PRIMARYBENEFICIARY"
+                                        },
+                                        {
+                                            "value": "50%",
+                                            "valueType": "expression",
+                                            "id": "PERCENTAGEOFALLOCATION",
+                                            "className": "text-right"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "value": "Bruce Barret",
+                                            "valueType": "expression",
+                                            "id": "PRIMARYBENEFICIARY"
+                                        },
+                                        {
+                                            "value": "75%",
+                                            "valueType": "expression",
+                                            "id": "PERCENTAGEOFALLOCATION",
+                                            "className": "text-right"
+                                        }
+                                    ]
+                                ],
+                                "tableExpandedRow": [
+                                    {
+                                        "value": "tableExpandedRow 1",
+                                        "id": "PRIMARYBENEFICIARY"
+                                    },
+                                    {
+                                        "value": "tableExpandedRow 2",
+                                        "id": "PERCENTAGEOFALLOCATION"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
 }

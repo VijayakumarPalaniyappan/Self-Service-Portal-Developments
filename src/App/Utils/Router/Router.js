@@ -25,14 +25,17 @@ import {
 } from './UserRoutes/index';
 import PrivateRouteStaticPages from './PrivateRouteStaticPages';
 import MultiFactorAuthenticationRoutes from './UserRoutes/MultiFactorAuthenticationRoutes';
+import EnrollmentSummary from '../../Layout/Enrollment/EnrollmentSummary';
 
 export const Router = () => (
-    <BrowserRouter basename={process.env.PUBLIC_URL}> 
+  <BrowserRouter basename={process.env.PUBLIC_URL}>
 
     {/* <Header /> */}
     <div className="main-wrapper">
       <Switch>
         <Route exact path="/" component={LandingPage} />
+        <Route exact path="/EnrollmentSummary" component={EnrollmentSummary} />
+
         {/* <Route exact path="/*" component={LandingPage} /> */}
         <Route exact path="/test" component={ExampleForm} />
         {EmployeeRoutes.map((entry, index) => {
@@ -65,16 +68,16 @@ export const Router = () => (
         {UserRegistrationRoutes.map((entry, index) => {
           return <PrivateRouteNoLogin hideHeader={false} key={index} exact {...entry} />;
         })}
-           {MultiFactorAuthenticationRoutes.map((entry, index) => {
+        {MultiFactorAuthenticationRoutes.map((entry, index) => {
           return <PrivateRouteNoLogin hideHeader={false} key={index} exact {...entry} />;
         })}
         {FooterRoutes.map((entry, index) => {
-          return <PrivateRouteStaticPages   key={index} exact {...entry} />;
+          return <PrivateRouteStaticPages key={index} exact {...entry} />;
         })}
-         {UserInformationRoutes.map((entry, index) => {
+        {UserInformationRoutes.map((entry, index) => {
           return <PrivateRouteNoLogin hideHeader={false} key={index} exact {...entry} />;
         })}
-         {UserPasswordRoutes.map((entry, index) => {
+        {UserPasswordRoutes.map((entry, index) => {
           return <PrivateRouteNoLogin hideHeader={false} key={index} exact {...entry} />;
         })}
         {/* <Route path="*" component={LandingPage} /> */}

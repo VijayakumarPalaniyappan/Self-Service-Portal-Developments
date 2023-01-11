@@ -110,4 +110,8 @@ export const Styles = createGlobalStyle`
   border-radius: 5px;
   background: #ebebeb;
 }
+
+.tableExpandImg{
+  margin: 10px;
+}
 `;
