@@ -16,6 +16,7 @@ import { reduxConstants } from '../../../../Common/Constants/index';
 
 import { callLoggedUserEntity } from '../../../../Store/Slices/Auth/loggedUserEntity';
 import { cumsum } from 'd3';
+import { SHOW_LOADER } from '../../../../Store/Slices/Loader';
 
 function FormSelector(props) {
   let history = useHistory();
@@ -33,8 +34,8 @@ function FormSelector(props) {
     formik,
     data,
     content,
-    deleteRecord = () => {},
-    editRecord = () => {},
+    deleteRecord = () => { },
+    editRecord = () => { },
   } = props;
   const { stepKeys, isStepFormSubmitted, apiError, loadingCheck } = contentData || {};
   const isFirst = currentStep === 0;
@@ -62,11 +63,11 @@ function FormSelector(props) {
     formReferenceLinkText,
   } = confirmation || {};
 
-  const { layoutData, currentForm, formElements} = props;
+  const { layoutData, currentForm, formElements } = props;
   // const { contentData } = props;
 
   useEffect(() => {
-    $('#errorModal').on('shown.bs.modal', function () {});
+    $('#errorModal').on('shown.bs.modal', function () { });
   }, []);
   useEffect(() => {
     $('#errorModal').modal('show');
@@ -101,6 +102,13 @@ function FormSelector(props) {
     }
   }, [layoutData, currentForm, formElements]);
 
+  useEffect(() => {
+    // if (props.contentData.formsList.EmployeeProfile) {
+    dispatch(SHOW_LOADER(true));
+    // }
+  }, [
+    props.contentData.formsList
+  ]);
 
   // useEffect(() => {
   //   if (currentForm && formElements.length > 0) {
@@ -120,7 +128,7 @@ function FormSelector(props) {
       let curStep = formListNames.indexOf(itemKey);
       /* element, isMultiple and multiConfig information are collected from forms which is specific for page */
       let elements = currentForm ? currentForm.elements : null;
-     
+
       let treeCard = currentForm ? (currentForm.treedata ? true : false) : false;
       let isMultiple = currentForm ? currentForm.isMultiple : false;
       let multiConfig = currentForm && currentForm.isMultiple ? currentForm.multiConfig : {};
@@ -150,8 +158,8 @@ function FormSelector(props) {
       //Readonly field value
       if (elements) {
         serviceHelper.setReadOnlyValueMapping(elements, formik);
-      }  
-   
+      }
+
       SetContentData((prevContentData) => {
         if (
           content &&
@@ -276,6 +284,17 @@ function FormSelector(props) {
     props.result,
     props.elements,
   ]);
+
+  useEffect(() => {
+    // if (props.contentData.formsList.EmployeeProfile) {
+    setTimeout(() => {
+      dispatch(SHOW_LOADER(false));
+    }, 3000);
+    // }
+    return () => {
+      clearTimeout()
+    }
+  }, [props.contentData.formsList.EmployeeProfile]);
 
   let errorModelElements = [[]];
   let showErrorModel = false;
@@ -413,7 +432,7 @@ function FormSelector(props) {
             lastName={lastName}
             name={name}
             selectedTheme={selectedTheme}
-            // formReferenceLink={formReferenceLink}
+          // formReferenceLink={formReferenceLink}
           ></SuccessMessagePage>
           // <div>
           //   <div className="confirmationContainer">
