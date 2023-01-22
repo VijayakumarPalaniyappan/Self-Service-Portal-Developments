@@ -1,0 +1,46 @@
+import React from 'react'
+import { useSelector } from 'react-redux'
+import { Banner, Table, Button } from '../../../../Atoms';
+import classes from './styles.module.css';
+
+const EmployeeProfile = (props) => {
+    const { currentLanguage } = useSelector((storeState) => storeState.language);
+    const content = require(`./Content/${currentLanguage}.json`);
+
+    return (
+        <div>
+            <>
+                <Banner>
+                    <div className={classes.card}>
+                        <div className={classes.title}>
+                            {content.title}
+                            <Button className="px-2 py-1 panel-button offset-md-9 mr-4">Edit</Button>
+                        </div>
+                        <div>
+                            {content.tables.map((table) => {
+                                let tableExpandedRow = table.multiConfig.tableExpandedRow.map((expandedRow) => {
+                                    return (
+                                        <div key={expandedRow.id}>
+                                            <h6>{expandedRow.value}</h6>
+                                            <p>firstName:John Barret</p>
+                                            <p>PERCENTAGEOFALLOCATION: 50%</p>
+                                        </div>
+                                    )
+                                })
+                                return < Table
+                                    className={classes.table}
+                                    key={table.tableId}
+                                    headers={table.multiConfig.tableHeader}
+                                    body={table.multiConfig.tableRow}
+                                    tableExpandedRow={tableExpandedRow}
+                                />
+                            })}
+                        </div>
+                    </div>
+                </Banner>
+            </>
+        </div>
+    );
+}
+
+export default EmployeeProfile;

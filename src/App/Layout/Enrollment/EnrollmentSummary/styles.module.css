@@ -1,0 +1,44 @@
+.header {
+    top: 89px;
+    left: 0px;
+    height: 40px;
+    background: #F0FAFF 0% 0% no-repeat padding-box;
+    opacity: 1;
+    font-family: NotoSansRegular;
+    font-size: 1.575rem;
+    font-weight: bold;
+    letter-spacing: 0px;
+    color: #202020;
+    padding-left: 50px;
+}
+
+.card {
+    width: 71%;
+    top: 878px;
+    left: 48px;
+    background: #FFFFFF 0% 0% no-repeat padding-box;
+    border: 0px solid #5b5959;
+    border-radius: 4px;
+    opacity: 1;
+    padding-left: 10%;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.tableAlignment {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.title {
+    top: 1394px;
+    left: 68px;
+    text-align: left;
+    font-family: NotoSansRegular;
+    font-size: 1.075rem;
+    letter-spacing: 0px;
+    color: #3B3B3B;
+    opacity: 1;
+    font-weight: bold;
+    padding-left: 60px;
+}

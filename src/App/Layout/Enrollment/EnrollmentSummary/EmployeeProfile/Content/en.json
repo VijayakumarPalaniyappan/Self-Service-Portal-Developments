@@ -1,0 +1,145 @@
+{
+    "title": "Employee Profile",
+    "titleImage": "img_bank_info.png",
+    "elements": [
+        [
+            {
+                "name": "closeButton",
+                "type": "button",
+                "placement": "col-md-1",
+                "className": "closeButton mr-4",
+                "label": "Close"
+            }
+        ]
+    ],
+    "tables": [
+        {
+            "tableId": "5",
+            "isMultiple": true,
+            "hasActions": true,
+            "mobileActionsHeader": "",
+            "actionsStyle": {
+                "backgroundColor": "#0065AC",
+                "color": "#FFFFFF"
+            },
+            "multiConfig": {
+                "maxAdds": 5,
+                "tableHeaderStyle": {
+                    "backgroundColor": "#0065AC"
+                },
+                "tableHeader": [
+                    {
+                        "value": "NAME",
+                        "id": "empName",
+                        "config": {
+                            "className": "col-3",
+                            "style": {
+                                "backgroundColor": "#0065AC",
+                                "color": "#FFFFFF"
+                            }
+                        }
+                    },
+                    {
+                        "value": "ADDRESS",
+                        "id": "empAddress",
+                        "config": {
+                            "className": "col-3 text-left",
+                            "style": {
+                                "backgroundColor": "#0065AC",
+                                "color": "#FFFFFF"
+                            }
+                        }
+                    },
+                    {
+                        "value": "PHONE NUMBER",
+                        "id": "empPhone",
+                        "config": {
+                            "className": "col-2 text-left",
+                            "style": {
+                                "backgroundColor": "#0065AC",
+                                "color": "#FFFFFF"
+                            }
+                        }
+                    },
+                    {
+                        "value": "EMAIL",
+                        "id": "empEmail",
+                        "config": {
+                            "className": "col-2 text-left",
+                            "style": {
+                                "backgroundColor": "#0065AC",
+                                "color": "#FFFFFF"
+                            }
+                        }
+                    },
+                    {
+                        "value": "PREFERRED CONTACT METHOD",
+                        "id": "empContact",
+                        "config": {
+                            "className": "col-2 text-left",
+                            "style": {
+                                "backgroundColor": "#0065AC",
+                                "color": "#FFFFFF"
+                            }
+                        }
+                    }
+                ],
+                "tableRow": [
+                    [
+                        {
+                            "value": "Ann Barret",
+                            "valueType": "expression",
+                            "id": "empName"
+                        },
+                        {
+                            "value": "1001 Timberlane Road Denver CO 80014",
+                            "valueType": "expression",
+                            "id": "empAddress",
+                            "className": "text-left"
+                        },
+                        {
+                            "value": "(617)989-0104",
+                            "valueType": "expression",
+                            "id": "empPhone",
+                            "className": "text-left"
+                        },
+                        {
+                            "value": "annbarret@gmail.com",
+                            "valueType": "expression",
+                            "id": "empEmail",
+                            "className": "text-left"
+                        },
+                        {
+                            "value": "Email",
+                            "valueType": "expression",
+                            "id": "empContact",
+                            "className": "text-left"
+                        }
+                    ]
+                ],
+                "tableExpandedRow": [
+                    {
+                        "value": "tableExpandedRow 1",
+                        "id": "empName"
+                    },
+                    {
+                        "value": "tableExpandedRow 2",
+                        "id": "empAddress"
+                    },
+                    {
+                        "value": "tableExpandedRow 3",
+                        "id": "empPhone"
+                    },
+                    {
+                        "value": "tableExpandedRow 4",
+                        "id": "empEmail"
+                    },
+                    {
+                        "value": "tableExpandedRow 5",
+                        "id": "empContact"
+                    }
+                ]
+            }
+        }
+    ]
+}

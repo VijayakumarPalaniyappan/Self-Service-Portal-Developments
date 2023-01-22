@@ -1,0 +1,114 @@
+{
+    "title": "Dependent Information",
+    "titleImage": "img_bank_info.png",
+    "tables": [
+        {
+            "tableId": "5",
+            "isMultiple": true,
+            "hasActions": true,
+            "mobileActionsHeader": "",
+            "tableData": "dependentsTable",
+            "actionsStyle": {
+                "backgroundColor": "#0065AC",
+                "color": "#FFFFFF"
+            },
+            "multiConfig": {
+                "maxAdds": 6,
+                "tableHeaderStyle": {
+                    "backgroundColor": "#0065AC"
+                },
+                "tableHeader": [
+                    {
+                        "value": "NAME",
+                        "id": "dependName",
+                        "config": {
+                            "className": "col-3",
+                            "style": {
+                                "backgroundColor": "#0065AC",
+                                "color": "#FFFFFF"
+                            }
+                        }
+                    },
+                    {
+                        "value": "RELATIONSHIP",
+                        "id": "dependRelation",
+                        "config": {
+                            "className": "col-3 text-left",
+                            "style": {
+                                "backgroundColor": "#0065AC",
+                                "color": "#FFFFFF"
+                            }
+                        }
+                    },
+                    {
+                        "value": "GENDER",
+                        "id": "dependGender",
+                        "config": {
+                            "className": "col-3 text-left",
+                            "style": {
+                                "backgroundColor": "#0065AC",
+                                "color": "#FFFFFF"
+                            }
+                        }
+                    },
+                    {
+                        "value": "DATE OF BIRTH",
+                        "id": "dependDOB",
+                        "config": {
+                            "className": "col-3 text-left",
+                            "style": {
+                                "backgroundColor": "#0065AC",
+                                "color": "#FFFFFF"
+                            }
+                        }
+                    }
+                ],
+                "tableRow": [
+                    [
+                        {
+                            "value": "John Barret",
+                            "valueType": "expression",
+                            "id": "dependName"
+                        },
+                        {
+                            "value": "Spouse",
+                            "valueType": "expression",
+                            "id": "dependRelation",
+                            "className": "text-left"
+                        },
+                        {
+                            "value": "Male",
+                            "valueType": "expression",
+                            "id": "dependGender",
+                            "className": "text-left"
+                        },
+                        {
+                            "value": "08/20/1976",
+                            "valueType": "expression",
+                            "id": "dependDOB",
+                            "className": "text-left"
+                        }
+                    ]
+                ],
+                "tableExpandedRow": [
+                    {
+                        "value": "tableExpandedRow 1",
+                        "id": "dependName"
+                    },
+                    {
+                        "value": "tableExpandedRow 2",
+                        "id": "dependRelation"
+                    },
+                    {
+                        "value": "tableExpandedRow 2",
+                        "id": "dependGender"
+                    },
+                    {
+                        "value": "tableExpandedRow 2",
+                        "id": "dependDOB"
+                    }
+                ]
+            }
+        }
+    ]
+}
