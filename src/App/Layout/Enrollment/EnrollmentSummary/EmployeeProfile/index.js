@@ -12,9 +12,9 @@ const EmployeeProfile = (props) => {
             <>
                 <Banner>
                     <div className={classes.card}>
-                        <div className={classes.title}>
-                            {content.title}
-                            <Button className="px-2 py-1 panel-button offset-md-9 mr-4">Edit</Button>
+                        <div className={classes.cardHeader}>
+                            <div className={classes.title}>{content.title}</div>
+                            <Button className="px-2 py-1 panel-button offset-md-9">Edit</Button>
                         </div>
                         <div>
                             {content.tables.map((table) => {

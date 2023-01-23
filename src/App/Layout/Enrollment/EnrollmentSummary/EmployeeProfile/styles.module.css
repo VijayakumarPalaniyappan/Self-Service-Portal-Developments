@@ -4,14 +4,14 @@
     height: 91px;
     background: #F0FAFF 0% 0% no-repeat padding-box;
     opacity: 1;
-    font-family: NotoSansRegular;
+    font: normal normal normal 24px/33px MMC Display;
     letter-spacing: 0px;
     color: #202020;
 }
 
 .card {
-    top: 1378px;
-    left: 48px;
+    /* top: 1378px;
+    left: 48px; */
     background: #FBFBFB 0% 0% no-repeat padding-box;
     border: 1px solid #DADADA;
     border-radius: 4px;
@@ -21,6 +21,7 @@
 .title {
     top: 1394px;
     left: 68px;
+    width: 100%;
     text-align: left;
     font-family: NotoSansRegular;
     font-size: 0.975rem;
@@ -33,7 +34,7 @@
 }
 
 .table {
-    width: 48%;
+    width: 96%;
     background: #FFFFFF 0% 0% no-repeat padding-box;
     border: 0px solid #DADADA;
     border-radius: 4px 4px 0px 0px;
@@ -60,4 +61,9 @@
     padding: 10px;
     margin: 10px;
     text-align: left;
+}
+
+.cardHeader{
+    padding: 15px;
+    display: flex;
 }
