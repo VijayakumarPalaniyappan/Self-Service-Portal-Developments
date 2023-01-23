@@ -84,28 +84,34 @@ const Button = (props) => {
     continueBtnSpecial,
     registerOrRetrieve,
     modalButton,
+    contentDataForm,
+    shouldShowOnYes,
     ...rest
   } = props;
-if(name ==='DependentInformation.save') console.log(disabled)
+// if(name ==='DependentInformation.save') console.log(disabled)
   let { disabledSubmitBtn, codeIsEntered, disableRegisterationProcess } = useSelector(
     (storeState) => storeState.disableButton
   );
- 
-  let {
-    email,
-    phone,
-    editEmail,
-    editPhone,
-    emailError,
-    hideVerifyButton,
-    hideVerifyEmailButton,
-  } = useSelector((storeState) => storeState.registeration);
+  const { hideRow, isYesradioSelected } = useSelector(
+    (storeState) => storeState.registerationError
+  );
+  const radioSelectedValue = useSelector(
+    (storeState) => storeState?.employeeProfile?.radioSelectedValue
+  );
+
+  const {  policyRadioClicked } = useSelector((storeState) => storeState.registerationError);
+  const { questionsAnsweredForAll ,waiveInsureCoverage} = useSelector((storeState) => storeState.insuredInfo);
+
+  let { hideContinueBtn, hideBackBtn } = useSelector((storeState) => storeState.stepForm);
+
+  let { email, phone, editEmail, editPhone, emailError, hideVerifyButton, hideVerifyEmailButton } =
+    useSelector((storeState) => storeState.registeration);
   const [hideEditButton, setHideEditButton] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
   let { isAPICallInProgress } = useSelector((storeState) => storeState.entities.response);
   const { registerationError } = useSelector((storeState) => storeState);
   useEffect(() => {
-    ( name === 'UserAccountVerifyEmail.editEmail' ||
+    (name === 'UserAccountVerifyEmail.editEmail' ||
       name === 'MultiFactorAuthentication.editPhone') &&
       setHideEditButton(emailError);
   }, [emailError, buttonName]);
@@ -113,16 +119,46 @@ if(name ==='DependentInformation.save') console.log(disabled)
 
   const error = () => toast.error('Please enter security code.');
   let disabledVerifyBtn;
+  let label;
+  let disabledNewBtn;
 
+  if (radioSelectedValue == 'Waive' && name == 'CoverageSelection.continueTableCoverageButton') {
+    label = 'Continue to Next product';
+    // disabledNewBtn = false;
+  }
+  let additionalClasses;
 
- // registerationError.hasError && registerationError.errorCount >= 3 && showAlert() 
+  if (radioSelectedValue == 'Waive') {
+  }
+
+  // let additionalClasses = (hideElement|| (shouldShowOnYes && !isYesradioDisclosureSelected)) ? 'hideElement' : classNameWrapper;
+
+  if (
+    name == 'CoverageSelection.nextProductButton' &&
+    !shouldShowOnYes &&
+    isYesradioSelected &&
+    (radioSelectedValue != 'Waive' || radioSelectedValue != -1)
+  ) {
+    additionalClasses = ' ';
+  }
+
+  //Disable the button
+  //   useEffect(() => {
+  //   if((radioSelectedValue != 'Waive' && radioSelectedValue !=-1) && name =='continueTableCoverageButton'){
+  //     console.log("@@@@@@@@@@@@@")
+  //     disabled =true
+
+  //   }
+  // },[isYesradioSelected])
+
+  // registerationError.hasError && registerationError.errorCount >= 3 && showAlert()
 
   const handleClick = (event) => {
     if (props.parentButtonAction) {
       props.parentButtonAction(event, props.element);
     }
     event.stopPropagation();
-    //registerationError.hasError && registerationError.errorCount >= 3 && showAlert() 
+    //registerationError.hasError && registerationError.errorCount >= 3 && showAlert()
 
     /** clear store state on logout */
     if (id === 'logoutNoButton') {
@@ -144,13 +180,12 @@ if(name ==='DependentInformation.save') console.log(disabled)
     }
     if (modalName) {
       if (modalPopUp) {
-      
         setShowLoader(true);
         {
           showLoader && <Loader loading={showLoader} />;
         }
         $(`#${modalName}`).modal('toggle');
-        if(props && props.formik) {
+        if (props && props.formik) {
           props.formik.resetForm();
         }
         // props.formik &&
@@ -159,10 +194,10 @@ if(name ==='DependentInformation.save') console.log(disabled)
         //       ...props.formik.values[formName],
         //       [`${modalName}Validations`]: true,
         //     },
-            // edit: false,
-            // ...props.formik.values,
-          // }
-          // );
+        // edit: false,
+        // ...props.formik.values,
+        // }
+        // );
       } else {
         if (props.formik && props.formik.values && props.formik.values.hasOwnProperty('edit'))
           delete props.formik.values.edit;
@@ -253,14 +288,17 @@ if(name ==='DependentInformation.save') console.log(disabled)
       dispatch(HIDE_ERROR_MESSAGE(true));
       dispatch(HIDE_COL(true));
     }
-    name === 'UserAccountVerifyEmail.verifyEmail' && email && !emailError && dispatch(EMAIL_BE_READ_ONLY(true));
+    name === 'UserAccountVerifyEmail.verifyEmail' &&
+      email &&
+      !emailError &&
+      dispatch(EMAIL_BE_READ_ONLY(true));
     name === 'MultiFactorAuthentication.sendCodeBtn' && phone && dispatch(PHONE_BE_READ_ONLY(true));
     name === 'MFAForgotPassword.continueButton' && dispatch(EMAIL_BE_READ_ONLY(false));
     if (name === 'UserAccountVerifyEmail.verifyEmail' && emailError) dispatch(EMAIL_ERROR(true));
     disabledVerifyBtn = emailError;
-    if (name === 'DependentInformation.save' )     dispatch(HIDE_ROW(false))
+    if (name === 'DependentInformation.save') dispatch(HIDE_ROW(false));
 
-    if (name === 'DependentInformation.addDependent') dispatch(HIDE_ROW(false))
+    if (name === 'DependentInformation.addDependent') dispatch(HIDE_ROW(false));
 
     // disabledVerifyBtn = disableVerifyEmailButton && name === 'UserAccountVerifyEmail.verifyEmail';
     onClick && onClick(event);
@@ -321,16 +359,21 @@ if(name ==='DependentInformation.save') console.log(disabled)
     name === 'MultiFactorAuthentication.submitButton' && disabledSubmitBtn;
   const disabledContinueButton =
     (name === 'registerationBtn' || name === 'continueBtn') && disableRegisterationProcess;
-  const shouldDisableButton =
+    const shouldDisableButton =
     disabledVerifyBtn ||
     disabledSubmitButton ||
     disabledContinueButton ||
-    ((name === 'registerationBtn' || name === 'continueBtn') && disabled);
+    (name==='CoverageSelection.continueProductButton' && 
+    ! (waiveInsureCoverage || questionsAnsweredForAll))||
+   (name==='CoverageSelection.continueTableCoverageButton' &&  !((policyRadioClicked===true ||policyRadioClicked==false) ||radioSelectedValue === 'Waive' ||  !radioSelectedValue==-1) )||
+   ((name === 'registerationBtn' || name === 'continueBtn' ) && disabled) ;
 
   let addClasses;
   let adClasses;
 
-  let additionalClasses;
+  if (name == 'CoverageSelection.continueTableCoverageButton' && radioSelectedValue) {
+    additionalClasses = 'hideElement ';
+  }
   if (
     name !== 'UserAccountVerifyEmail.editEmail' &&
     name !== 'MultiFactorAuthentication.editPhone' &&
@@ -361,6 +404,7 @@ if(name ==='DependentInformation.save') console.log(disabled)
   return showContent.includes(id) || showContent.length === 0 ? (
     <>
       <Styles />
+      {/* <div className={((shouldShowOnYes && !isYesradioSelected) || (radioSelectedValue!='Waive' || radioSelectedValue != -1) )? 'hideElement ' + additionalClasses : 'floatingLabel  '+ additionalClasses} hidden={hidden}> */}
       <button
         {...buttonId}
         style={!shouldDisableButton ? (config && config.style) || {} : disablesStyle}
@@ -381,6 +425,7 @@ if(name ==='DependentInformation.save') console.log(disabled)
             ? loading || disabled
             : loading ||
               disabled ||
+              disabledNewBtn ||
               disabledVerifyBtn ||
               disabledSubmitButton ||
               disabledContinueButton
@@ -400,8 +445,9 @@ if(name ==='DependentInformation.save') console.log(disabled)
         {(buttonForEmail || buttonForPhone) && (
           <img src={imgSrc} className={'img-fluid '} alt="img" />
         )}
-        {content || children}
+        {label ? label : content || children}
       </button>
+      {/* </div> */}
       {/* {
           showLoader && <Loader loading={showLoader} />
         } */}
@@ -433,5 +479,3 @@ Button.defaultProps = {
 };
 
 export default Button;
-
-

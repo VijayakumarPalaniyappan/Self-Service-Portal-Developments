@@ -28,6 +28,7 @@ const ReadOnly = (props) => {
     hideLabel,
     hideElement,
     hidden,
+    shouldShowOnYes,
     image,
     readOnlyClassWrapper,
     imageClassWrapper,
@@ -39,6 +40,9 @@ const ReadOnly = (props) => {
     styleClass,
     editable,
     divClassName,
+    style,
+    showContent,
+    displayContent = {},
   } = props;
 
   let imageHidden = '';
@@ -224,9 +228,13 @@ const ReadOnly = (props) => {
   let additionalClasses = hideElement
     ? 'hideElement'
     : (image && readOnlyClassWrapper ? `row ` + readOnlyClassWrapper : `row `) || ``;
-  return (
-    (element && element.insideSpan && <span> {`${element.content}${displayValue} `} </span>) || (
-      <div className={additionalClasses}>
+    const radioSelectedValue = useSelector((storeState) => storeState?.employeeProfile?.radioSelectedValue)
+  const contentToShow = displayContent && displayContent[formName] || [];
+  return contentToShow.includes(id) || contentToShow.length === 0 ? (
+    (element && element.insideSpan &&   <span style={style && !element.nameAndRelation ? '' : style}>
+    {!element.nameAndRelation ? `${element.content}${displayValue} ` : `${element.nameAndRelation}${displayValue} `}
+    </span>)  || (
+      <div className={(shouldShowOnYes && (radioSelectedValue=='Waive' || radioSelectedValue == -1) )? 'hideElement ' : additionalClasses} style={style} hidden={hidden}>
         <div className={` ${imageClassWrapper || ``}`}>
           {image && (
             <Image
@@ -269,14 +277,15 @@ const ReadOnly = (props) => {
               <div class="row">
                 {/* <div className=""> */}
                 {/* <div className={`${element.contentClassName || `label-content col-12`}`}> */}
-                {/* <div className={`${element.contentClassName || `label-content col-12`}`}> */}
-                <div
+                <div className={`${element.contentClassName || `label-content col-12`}`}>
+                {/* <div
                   className={`${
                     element.contentClassName && element.imageClassWrapper
                       ? `ro-label-value ` + element.contentClassName
                       : element.contentClassName || `label-content col-12 ` +'' + element.paddingTop
-                  }`}
-                >
+                    } ${element && element.labelClassName ? element.labelClassName : ""}
+                  } `}
+                > */}
                   {finalDisplayValue}
                   {element && element?.imageToggle && (
                     // <div className={`${element.imageClassName || `label-content`}`}>
@@ -351,7 +360,7 @@ const ReadOnly = (props) => {
         </div>
       </div>
     )
-  );
+  ) : null;
 };
 ReadOnly.propTypes = {
   id: PropTypes.string,

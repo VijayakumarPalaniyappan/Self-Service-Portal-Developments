@@ -82,10 +82,13 @@ const useFormProgress = (props) => {
     }
   };
 
-  const goBack = (skipSteps = []) => {
+  const goBack = (skipSteps = []) => {  
     /* function to go previous step */
 
+
     setCurrentStep((prevCurrentStep) => {
+     
+    
       let step = prevCurrentStep - 1;
       setVisitedStep(step);
       if (skipSteps && skipSteps.length > 0 && skipSteps.includes(step)) step = step - 1;
@@ -105,6 +108,7 @@ const useFormProgress = (props) => {
 
   const checkStatus = (step, stepKeys) => {
     /* function to check status  */
+  
     if (step == stepKeys[currentStep]) {
       return 'current';
     } else if (stepKeys?.indexOf(step) < currentStep || completedSteps.indexOf(step) != -1) {

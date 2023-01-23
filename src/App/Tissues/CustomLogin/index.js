@@ -47,6 +47,8 @@ const Customlogin = (props) => {
     passwordPlaceHolder: '',
     buttonLable: '',
     rememberMeLable: '',
+    titleColor: '',
+    msgColor: '',
   });
   const [showLoader, setShowLoader] = useState(false);
   const [userAuthenticated, setUserAuthenticated] = useState(false);
@@ -56,14 +58,55 @@ const Customlogin = (props) => {
   const [invalidEmailClass, setinvalidEmailClass] = useState('');
   const [invalidLogin, setinvalidLogin] = useState('');
   const [recaptchaError, setRecaptchaError] = useState(false);
+  const [logo, setLogo] = useState("")
   const recaptchaErrorMessage = 'Something went wrong during login, try again';
-
+  
   const recaptchaRef = React.useRef({});
+  const { clientId } = useSelector((storeState) => storeState.auth.userAuth);
 
   useEffect(() => {
-    setContent(props.content[props.type]);
+    const getLoingConfig = async () => {
+      try {
+        const { data: result } = await http.get(`${appConfig.SSP_MID_URL}/loginConfiguration/${clientId}`);
+        let contentData = props.content[props.type]
+
+        if (contentData) {
+          if (result.welcomeTitle) {
+            contentData["welcomeTitle"] = result.welcomeTitle
+          }
+          if (result.welcomeMsg) {
+            contentData["welcomeMessage"] = result.welcomeMsg
+          }
+          if (result.titleColor) {
+            contentData["titleColor"] = result.titleColor
+          }
+          if (result.msgColor) {
+            contentData["msgColor"] = result.msgColor
+          }          
+        }
+
+        setContent(contentData)
+
+      } catch (e) {
+        setContent(props.content[props.type]);
+      }
+    }
+    getLoingConfig()
   }, [props.content]);
 
+  useEffect(() => {
+    const getLogo = async () => {
+      try {
+
+        const { data: result } = await http.get(`${appConfig.SSP_MID_URL}/loginConfiguration/logo/${clientId}`);
+        setLogo(result)
+
+      } catch (e) {
+        console.log(e)
+      }
+    }
+    getLogo()
+  }, [])
 
   const handleChange = (event) => {
     setFormData({
@@ -185,6 +228,8 @@ const Customlogin = (props) => {
     welcomeTitle,
     banner = {},
     icon,
+    titleColor,
+    msgColor
   } = content || {};
 
   useEffect(() => {
@@ -222,11 +267,11 @@ const Customlogin = (props) => {
           <div className="row overlay-content px-3 mx-5 pt-3 ">
 
             <div className="col-12">
-              <div className="bannerTitle">{welcomeTitle}</div>
+              <div style={{"color": titleColor? titleColor: "#0065ac"}} className="bannerTitle">{welcomeTitle}</div>
             </div>
             <div className="col-12 ">
 
-              <p className="bannerBody">{welcomeMessage}</p>
+              <p style={{"color": msgColor? msgColor: "#202020"}} className="bannerBody">{welcomeMessage}</p>
             </div>
           </div>
           {/* <Panel
@@ -252,7 +297,7 @@ const Customlogin = (props) => {
                 <div className="row text-center ">
                   <div className="col-12 ">
                     <img
-                      src={require(`../../../Assets/Images/logo_acme.svg`).default}
+                       src={logo? logo: require(`../../../Assets/Images/logo_acme.svg`).default}
                       alt=""
                       className="img-responsive pt-3 "
                       id="client-logo"

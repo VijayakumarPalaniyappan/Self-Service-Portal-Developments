@@ -1,11 +1,13 @@
 import React from 'react';
 import { Button } from '../../../Atoms';
 import Modal from '../../../Molecules/Modal/index';
+import { isEmpty } from 'lodash';
 
 function MultiSectionForm(props) {
   const { contentData, handleSubmit, currentStep, content,formik,currentForm } = props;
   const { formData, steps, stepKeys } = contentData;
-  
+
+  const hasErrors = !isEmpty(formik.errors[currentForm]);
   return (
     <React.Fragment>
       <div className="row">
@@ -20,6 +22,7 @@ function MultiSectionForm(props) {
               className="w-100"
               rounded
               type={'submit'}
+              disabled={hasErrors}
               onClick={(e) => {
                 // formData = { ...formData, "": "" }
                 e.preventDefault();

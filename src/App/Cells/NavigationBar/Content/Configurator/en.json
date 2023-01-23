@@ -30,6 +30,21 @@
       "navLink": "DEPENDENT CONFIGURATION",
       "dropdownMenu": [],
       "to": "/configurator/dependentConfig"
+    }    ,
+    {
+      "navLink": "LOGIN CONFIGURATION",
+      "dropdownMenu": [],
+      "to": "/configurator/loginConfig"
+    },
+    {
+      "navLink": "REGISTER CONFIGURATION",
+      "dropdownMenu": [],
+      "to": "/configurator/registerConfig"
+    },
+    {
+      "navLink": "WELCOME CONFIGURATION",
+      "dropdownMenu": [],
+      "to": "/configurator/welcomeConfig"
     }
   ],
   "navItemState": [],

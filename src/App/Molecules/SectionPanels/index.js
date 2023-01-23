@@ -7,10 +7,12 @@ import Elementor from '../../Cells/Form/Elementor';
 import toast, { Toaster } from 'react-hot-toast';
 import { forEach, get, truncate } from 'lodash';
 import FormatHelper from '../../Utils/Helper/FormatHelper';
+import { Button, Linker } from '../../Atoms';
 
 const formatHelper = new FormatHelper();
 const SectionItem = (props) => {
   const {
+    contentData,
     constantsList,
     content,
     elements = [],
@@ -36,6 +38,8 @@ const SectionItem = (props) => {
               key={elementIndex}
             >
               <Elementor
+          
+            
                 key={elements[index][elementIndex]?.name}
                 element={elements[index][elementIndex]}
                 constantsList={constantsList}
@@ -61,7 +65,7 @@ const SectionItem = (props) => {
 };
 
 const SectionMain = (props) => {
-  const { sections, content, panels } = props;
+  const { sections, content, panels} = props;
   return sections.map((section) => {
     const groupName = get(section, 'groupName', '');
 
@@ -70,6 +74,7 @@ const SectionMain = (props) => {
       <div className={`row py-2 ${panelClass}`}>
         <div className="col-12">
           <SectionItems
+      
             section={section}
             content={content}
             groupStartKey={groupName ? section['groupStart'] : section['noGroupStart']}
@@ -94,6 +99,7 @@ const SectionItems = (props) => {
     groupStartKey,
     content,
     section,
+    contentData,
     panels,
   } = props;
   const dualColumn = section?.dualColumn || {};
@@ -121,7 +127,6 @@ const SectionItems = (props) => {
     }
     return value;
   };
-
   for (let index = groupStartKey; index <= groupEndKey; index++) {
     // Validation to skip the render part for specific group
     if (noRenderGroup.includes(index)) continue;
@@ -155,6 +160,7 @@ const SectionItems = (props) => {
                                 >
                                   {groupElement.type && (
                                     <Elementor
+                                
                                       key={groupElement?.name}
                                       element={groupElement}
                                       constantsList={constantsList}
@@ -288,6 +294,7 @@ const SectionPanels = (props) => {
     updateFormData,
   } = props;
 
+
   const sections = get(sectionPanels, 'sections', []);
   const panels = get(sectionPanels, 'panel', []);
   const { stepKeys } = contentData;
@@ -306,7 +313,16 @@ const SectionPanels = (props) => {
     <>
       <Styles />
       <div className=" col-12">
-        <SectionMain content={content} panels={panels} sections={sections} {...props} />
+        <SectionMain content={content}  panels={panels} sections={sections} {...props} />
+        {/* <Button
+                isRegisteration={false}
+               
+                className="w-100"
+               
+                outline
+     
+                onClick={() => {}}>Back</Button> */}
+
       </div>
     </>
   );

@@ -32,6 +32,7 @@ import { STORE_CITY, STORE_LINE1, STORE_LINE2, STORE_ZIP_CODE } from '../../../S
 const Input = (props) => {
   const {
     id,
+    nId,
     name,
     label,
     value,
@@ -62,8 +63,9 @@ const Input = (props) => {
     style,
     imageAfter,
     elementsAfter,
+    shouldShowOnYes,
+    disableFutureDates = false,
   } = props;
-
   const dispatch = useDispatch();
   let {
     email,
@@ -78,12 +80,12 @@ const Input = (props) => {
     elementHasError,
     elementToCheck,
   } = useSelector((storeState) => storeState.registeration);
-  const { hideRow } = useSelector((storeState) => storeState.registerationError);
+  const { hideRow,isYesradioSelected} = useSelector((storeState) => storeState.registerationError);
   const {
     hideEl,
-    dependentAddress
+    dependentAddress,
+    hideFields,
   } = useSelector((storeState) => storeState.hideShowRow);
-  console.log(dependentAddress)
   let tempVal;
   tempVal = codeValue || value;
 
@@ -280,7 +282,6 @@ const Input = (props) => {
   };
 
   const handleBlur = (event) => {
-    console.log('inside blur')
     event.preventDefault();
 //  if (name==="DependentInformation.dependentFirstName" ) formik.setFieldTouched('DependentInformation.dependentFirstName');
 // if (name==="DependentInformation.dependentFirstName" ) formik.handleBlur(event);
@@ -328,14 +329,21 @@ const Input = (props) => {
     } catch (e) {
       imgSrc = '';
     }
-
+    const radioSelectedValue = useSelector(
+      (storeState) => storeState?.employeeProfile?.radioSelectedValue
+    );
+  const maxDate = disableFutureDates ? new Date().toISOString().slice(0, 10) : '';
   return (
     <>
-
+    {/* (shouldShowOnYes && (radioSelectedValue=='Waive' || radioSelectedValue == -1) ) */}
+  {/* <div className={(shouldShowOnYes && !isYesradioSelected) ? 'hideElement ' : 'floatingLabel  ' + additionalClasses } hidden={hidden}> */}
+  {/* <div className={((shouldShowOnYes && !isYesradioSelected) || (radioSelectedValue=='Waive' || radioSelectedValue == -1) )? 'hideElement ' + additionalClasses : 'floatingLabel  '+ additionalClasses} hidden={hidden}> */}
+  {/* <div className={((shouldShowOnYes && !isYesradioSelected) || (radioSelectedValue=='Waive' || radioSelectedValue == -1) )? 'hideElement ' : ''} hidden={hidden}> */}
+  <div className={shouldShowOnYes? (( !isYesradioSelected) || ((radioSelectedValue=='Waive' || radioSelectedValue == -1) ))?'hideElement ' + additionalClasses :'floatingLabel '+ additionalClasses: '' } hidden={hidden}>
        {hideEl &&
       (
         (id === 'DependentInformation.dependentAddressLine1' && dependentAddress.line1)||
-        (id === 'DependentInformation.dependentAddressLine2'  && dependentAddress.line2)||
+        (id === 'DependentInformation.dependentAddressLine2') ||
         (id === 'DependentInformation.dependentCity'  && dependentAddress.city) ||
         (id === 'DependentInformation.dependentZipCode'  && dependentAddress.zipCode)
         ) ? (
@@ -386,6 +394,7 @@ const Input = (props) => {
               name={name || id}
               onChange={handleChange}
               type={type}
+              max={maxDate}
               onBlur={handleBlur}
               value={!shouldClearOnReset ? formattedPhoneNumber || value : inputVal}
               required={required || requiredValidation}
@@ -522,6 +531,7 @@ const Input = (props) => {
         {/* {props.type === 'password' && <Icon icon={['far', 'calendar-alt']} className="calendarIcon" />} */}
       </div>
       )}
+      </div>
     </>
   );
 };

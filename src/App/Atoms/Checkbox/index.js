@@ -7,7 +7,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import PropTypes from 'prop-types';
 import { useEffect } from 'react';
 import './styles.css';
-import { HIDE_ROW } from '../../../Store/Slices/HideShowRow';
+import { HIDE_ROW, HIDE_FIELDS } from '../../../Store/Slices/HideShowRow';
+import { getValues } from '../../Utils/Helper/ValidationHelper';
+import { SET_WAIVE_COVERAGE } from '../../../Store/Slices/InsuredInfo';
+import {
+  HIDE_CONTINUE_BUTTON,
+  HIDE_BACK_BUTTON,
+} from '../../../Store/Slices/StepForm';
 
 const Checkbox = (props) => {
   const {
@@ -25,10 +31,11 @@ const Checkbox = (props) => {
     classNameWrapper,
     disabled,
     additionalCheck,
+    elementStyle={},
+    isForInsuredWaive=false,
+    hideElement,
     ...rest
   } = props;
-
-  let required = element?.validation?.string?.required || element?.validation?.string?.validationRequiredOnTrue;
 
   const dispatch = useDispatch();
   const [productSelected, setProductSelected] = useState([]);
@@ -41,29 +48,60 @@ const Checkbox = (props) => {
   const checkboxValuesFromRedux = useSelector(
     (storeState) => storeState?.process?.enrollmentUIProcess[0]
   );
+//   useEffect(() => {
+//   if (
+//     name === 'CoverageSelection.hideDescription' 
+   
+//   ) {
+//     if(value == true){
+//       // dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: true }));
+//       dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
+
+//     }
+//   }
+// }, [name === 'CoverageSelection.hideDescription' ]);
+
+  //To get linear values 
+  const linearValue = useSelector(
+    (storeState) =>
+      storeState?.entities?.response?.onLoadResponseList?.Linear?.linearNonLinear?.linearValue);
+  let linearCheckValue;
+  linearCheckValue = getValues(linearValue);
+  if (linearCheckValue) {
+    dispatch(DISABLE_PRODUCT_SELECTION({ disabled: false }));
+  } 
+ 
 
   var checkboxeList = [];
   useEffect(() => {
-    if(additionalCheck){
-    const myTimeout = setTimeout(() => {
-      checkboxeList = document.querySelectorAll('input[type="checkbox"]');
-      for (var i = 0; i < checkboxeList?.length; i++) {
-        if (checkboxeList[i].id == '') {
-          continue;
-        }
-        let reduxValue = false;
-
-        for (let j = 0; j < checkboxValuesFromRedux?.length; j++) {
-          const reduxKey = checkboxValuesFromRedux[j];
-          if (checkboxeList[i].id == Object.keys(reduxKey)[0]) {
-            reduxValue = reduxKey[checkboxeList[i].id];
-            break;
-          }
-        }
-        checkboxeList[i].checked = reduxValue;
+    if (linearCheckValue){
+      dispatch(SELECTED_PRODUCT_LIST(productList));
+    }
+    if (additionalCheck) {
+      //New missed code
+      if (linearCheckValue){
+        dispatch(SELECTED_PRODUCT_LIST(productList));
       }
-    }, 100);
-  }
+      const myTimeout = setTimeout(() => {
+        checkboxeList = document.querySelectorAll('input[type="checkbox"]');
+        for (var i = 0; i < checkboxeList?.length; i++) {
+          if (checkboxeList[i].id == '') {
+            continue;
+          }
+          let reduxValue = false;
+
+          for (let j = 0; j < checkboxValuesFromRedux?.length; j++) {
+            const reduxKey = checkboxValuesFromRedux[j];
+            if (checkboxeList[i].id == Object.keys(reduxKey)[0]) {
+              reduxValue = reduxKey[checkboxeList[i].id];
+              break;
+            }
+          }
+          // checkboxeList[i].checked = reduxValue;
+          checkboxeList[i].checked = linearCheckValue ? true : reduxValue;
+        }
+      }, 100);
+    }
   }, []);
 
   //To get the index to delete the object
@@ -88,10 +126,11 @@ const Checkbox = (props) => {
     }
     return null;
   };
- let isChecked;
+  let isChecked;
   //Handle change function
   const handleChange = async (event) => {
     onChange && onChange(event);
+    if(!isForInsuredWaive){
     if (event.target.id == 'selectAllproducts') {
       var checkboxes = document.querySelectorAll('input[type="checkbox"]');
       const checkboxArray = [];
@@ -186,8 +225,18 @@ const Checkbox = (props) => {
       }
     }
     isChecked = event.target.checked;
-    if (name === "DependentInformation.liveInSameAddress" )
-    dispatch(HIDE_ROW(isChecked))
+    // if (name === "DependentInformation.liveInSameAddress" ) {
+    //   if ( element && element.populateValue && element.populateValue.hiddenValues) {
+    //     if ( isChecked ) {
+    //       dispatch(HIDE_FIELDS(element.populateValue.hiddenValues));
+    //     } else {
+    //       dispatch(HIDE_FIELDS([]));
+    //     }
+    //   }
+    //   dispatch(HIDE_ROW(isChecked))
+    // }
+  }
+  else dispatch(SET_WAIVE_COVERAGE());
   };
 
   const styles = {
@@ -197,112 +246,107 @@ const Checkbox = (props) => {
     border: '0.0625rem solid #ccc',
     backgroundColor: '#fff',
   };
-
+  let additionalClasses = hideElement ? 'hideElement' : ``;
   return (
-    <div>
- {additionalCheck &&   <div className={'checkboxContainer ' + classNameWrapper} hidden={hidden}>
-      {/* {value === true ||value == true|| checked === true || checked == "checked"? ( */}
-      {value === true || checked === true ? (
-        <input
-          name={name || id}
-          id={id}
-          visibility={visibility}
-          hidden={hidden}
-          type="checkbox"
-          // checked="checked"
-          checked={checked} //product selection will work
-          // checked={ additionalCheck ? {checked}:"checked" }
-          // onClick={setAllCheckboxes(name, value)}
-          onChange={handleChange}
-          className={'regularCheckbox' + className}
-          style={styles}
-          disabled={disabled}
-          {...rest}
-        />
-      ) : (
-        <input
-          name={name || id}
-          id={id}
-          type="checkbox"
-          // checked={ (additionalCheck&& value==undefined) ? {checked}:"" }
-          // checked=""
-          checked={checked} //product selection will work
-          onChange={handleChange}
+    <div style={elementStyle || ''} className= {additionalClasses ? additionalClasses:''}>
+      {additionalCheck && (
+        <div className={additionalClasses ? additionalClasses :'checkboxContainer ' + classNameWrapper} hidden={hidden}>
+          {/* {value === true ||value == true|| checked === true || checked == "checked"? ( */}
+          {value === true || checked === true ? (
+            <input
+              name={name || id}
+              id={id}
+              visibility={visibility}
+              hidden={hidden}
+              type="checkbox"
+              // checked="checked"
+              checked={checked} //product selection will work
+              // checked={ additionalCheck ? {checked}:"checked" }
+              // onClick={setAllCheckboxes(name, value)}
+              onChange={handleChange}
+              className={'regularCheckbox' + className}
+              style={styles}
+              disabled={linearCheckValue == true ? true :  disabled }
+              {...rest}
+            />
+          ) : (
+            <input
+              name={name || id}
+              id={id}
+              type="checkbox"
+              checked={checked} //product selection will work
+              onChange={handleChange}
+              disabled={linearCheckValue == true ? true : disabled}
+              // onClick={setAllCheckboxes(name, value)}
+              className={'regularCheckbox' + className}
+              style={styles}
+              {...rest}
+            />
+          )}
 
-          disabled={disabled}
-          // onClick={setAllCheckboxes(name, value)}
-          className={'regularCheckbox' + className}
-          style={styles}
-          {...rest}
-        />
+          <label
+            className={
+              value
+                ? 'checkboxLabel form-check-label checked text-wrap'
+                : 'form-check-label checkboxLabel text-wrap'
+            }
+            htmlFor={name || id}
+          >
+            {label}
+          </label>
+        </div>
       )}
 
-      <label
-        className={
-          value
-            ? 'checkboxLabel form-check-label checked text-wrap'
-            : 'form-check-label checkboxLabel text-wrap'
-        }
-        htmlFor={name || id}
-      >
-        {label}
-      </label>
+      {!additionalCheck && (
+        <div className={additionalClasses ? additionalClasses :'checkboxContainer ' + classNameWrapper} hidden={hidden}>
+          {/* {value === true ||value == true|| checked === true || checked == "checked"? ( */}
+          {value === true || checked === true ? (
+            <input
+              name={name || id}
+              id={id}
+              visibility={visibility}
+              hidden={hidden}
+              type="checkbox"
+              checked="checked"
+              // checked={checked} //product selection will work
+              // checked={ additionalCheck ? {checked}:"checked" }
+              // onClick={setAllCheckboxes(name, value)}
+              onChange={handleChange}
+              className={'regularCheckbox' + className}
+              style={styles}
+              disabled={disabled}
+              {...rest}
+            />
+          ) : (
+            <input
+              name={name || id}
+              id={id}
+              type="checkbox"
+              // checked={ (additionalCheck&& value==undefined) ? {checked}:"" }
+              checked=""
+              // checked={checked} //product selection will work
+              onChange={handleChange}
+              disabled={disabled}
+              // onClick={setAllCheckboxes(name, value)}
+              className={'regularCheckbox' + className}
+              style={styles}
+              {...rest}
+            />
+          )}
+
+          <label
+            className={
+              value
+                ? 'checkboxLabel form-check-label checked text-wrap'
+                : 'form-check-label checkboxLabel text-wrap'
+            }
+            htmlFor={name || id}
+          >
+            {label}
+          </label>
+        </div>
+      )}
     </div>
-}
-
-
-{!additionalCheck &&<div className={'checkboxContainer ' + classNameWrapper} hidden={hidden}>
- {required && <span>*</span>}
-{/* {value === true ||value == true|| checked === true || checked == "checked"? ( */}
-{value === true || checked === true ? (
-  <input
-    name={name || id}
-    id={id}
-    visibility={visibility}
-    hidden={hidden}
-    type="checkbox"
-    checked="checked"
-    // checked={checked} //product selection will work
-    // checked={ additionalCheck ? {checked}:"checked" }
-    // onClick={setAllCheckboxes(name, value)}
-    onChange={handleChange}
-    className={'regularCheckbox' + className}
-    style={styles}
-    disabled={disabled}
-    {...rest}
-  />
-) : (
-  <input
-    name={name || id}
-    id={id}
-    type="checkbox"
-    // checked={ (additionalCheck&& value==undefined) ? {checked}:"" }
-    checked=""
-    // checked={checked} //product selection will work
-    onChange={handleChange}
-    disabled={disabled}
-    // onClick={setAllCheckboxes(name, value)}
-    className={'regularCheckbox' + className}
-    style={styles}
-    {...rest}
-  />
-)}
-
-<label
-  className={
-    value
-      ? 'checkboxLabel form-check-label checked text-wrap'
-      : 'form-check-label checkboxLabel text-wrap'
-  }
-  htmlFor={name || id}
->
-  {label}
-</label>
-</div>
-}
-</div>
-
-
   );
 };
 Checkbox.propTypes = {
@@ -323,4 +367,3 @@ Checkbox.defaultProps = {
 };
 
 export default Checkbox;
-

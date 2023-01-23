@@ -132,7 +132,6 @@ class ServiceHelper {
                   }
                 });
               key = innerElement?.update?.formikPath + '.' + formikFieldName;
-         
             }
             if (
               innerElement &&
@@ -175,10 +174,7 @@ class ServiceHelper {
               }
             }
 
-         
             formik.setFieldValue(key, value);
-     
-          
           });
         }
       });
@@ -231,6 +227,9 @@ class ServiceHelper {
   }
   //Check configuration whether to show/hide element
   hideElement(element, formik, formName, counter, isMultiple, valuesArray = []) {
+    if(element.label =="Continue to Next Product" && formik?.values?.CoverageSelection?.hideDescription == true &&formik?.values?.CoverageSelection?.hideOptions1 == true && formik?.values?.CoverageSelection?.hideTableCoverage == true ){
+      return
+    }
     /* To apply element display property in single and multi form*/
     let hideElementFlag = false;
     if (isMultiple && element?.displayConfig?.field) {
@@ -241,6 +240,7 @@ class ServiceHelper {
         hideElementFlag = true;
       }
     } else if (element?.displayConfig?.field) {
+    
       //check for displayconfig
       if (
         (formik && formik.values[formName][element?.displayConfig?.field]) ===
@@ -256,9 +256,9 @@ class ServiceHelper {
       ) {
         hideElementFlag = element.displayConfig.show;
       }
-    }else if(element?.hideElement){
+    } else if (element?.hideElement) {
       hideElementFlag = true;
-   }
+    }
 
     return hideElementFlag;
   }
@@ -520,28 +520,27 @@ class ServiceHelper {
         resp = response;
         respArray.push(response.data);
         return response;
-      }).catch (err => {
-        console.error(err)
+      })
+      .catch((err) => {
+        console.error(err);
       });
-      return resp;
+    return resp;
   }
 
   async apiCall(formik = {}, props, element, currentReduxState, setResponsePayload) {
     let respArray = [];
-    const apiCallLength = (element && element.apiCallURL && element.apiCallURL.length) || 0;
-    for (let eleInd = 0; eleInd < apiCallLength; eleInd++) {
+    for (let eleInd = 0; eleInd < element?.apiCallURL?.length; eleInd++) {
       const urlProp = element?.apiCallURL[eleInd];
       try {
         await this.sendRequest(urlProp, formik, currentReduxState, respArray);
         // const response = await this.sendRequest(urlProp, formik, currentReduxState, respArray);
 
-        if (eleInd == apiCallLength - 1) {
+        if (eleInd == element?.apiCallURL.length - 1) {
           // setResponsePayload(respArray);
-        // const response = await this.sendRequest(urlProp, formik, currentReduxState, respArray);
-        // }else if ( response && response.status && response.status === 200) {
+          // const response = await this.sendRequest(urlProp, formik, currentReduxState, respArray);
+          // }else if ( response && response.status && response.status === 200) {
           setResponsePayload(respArray);
         }
-
       } catch (error) {
         console.log('API error: ', error);
       }
@@ -569,8 +568,7 @@ class ServiceHelper {
           // appConfig.SSP_MID_URL + (formikValue ? element.apiCallURL[0] : element.apiCallURL[1]),
           // appConfig.SSP_MID_URL + (formikValue ? element.apiCallURL[0] : element.apiCallURL[1]),
           // appConfig.SSP_MID_URL + (formikValue ? element.apiCallURL[1] : element.apiCallURL[0]),
-          appConfig.SSP_MID_URL + (element.apiCallURL[0]),
-
+          appConfig.SSP_MID_URL + element.apiCallURL[0],
 
           {
             data: formik.values,
@@ -580,7 +578,7 @@ class ServiceHelper {
           }
         )
         .then((resp) => {
-          if ( storePayload ) {
+          if (storePayload) {
             setResponsePayload(resp);
           }
           let value = '';
@@ -606,20 +604,53 @@ class ServiceHelper {
     let formikKeyValues = element.populateValue.from;
     formikKeyElements.forEach((key, index) => {
       // const value = formik.values[element.populateValue.formName][formikKeyValues[index]];
-    const value = formik.values[element.populateValue.formName][formikKeyValues[index]] || formikInRedux[formikKeyValues[index]];
-    if (checked == 'true') {
-      if (value)
-        formik.setFieldValue(key, value );
-      else
-        formik.setFieldValue(key,  tempFormik.values[element.populateValue.formName][formikKeyValues[index]] );
-    } 
-    else  if (checked == 'false'){
-      formik.setFieldValue(key, '');
+      const value =
+        formik.values[element.populateValue.formName][formikKeyValues[index]] ||
+        formikInRedux[formikKeyValues[index]];
+      if (checked == 'true') {
+        if (value) formik.setFieldValue(key, value);
+        else
+          formik.setFieldValue(
+            key,
+            tempFormik.values[element.populateValue.formName][formikKeyValues[index]]
+          );
+      } else if (checked == 'false') {
+        formik.setFieldValue(key, '');
       }
     });
-    
-    return formik.values[element.populateValue.formName] ||formikInRedux
 
+    return formik.values[element.populateValue.formName] || formikInRedux;
+  }
+
+  //Code to make the checkbox true/false based on checing in configuration
+
+  updatingCheckBox(element, formik, formName, props, checked, formikInRedux) {
+    let formikKeyValues = element.populateCheckBoxValue.from;
+    if (checked == 'false') {
+      let key = formName + '.' + 'validationChecking';
+      let value = "true";
+      formik.setFieldValue(key, value);
+    } else {
+      for (let i = 0; i < formikKeyValues.length; i++) {
+        const value = formik.values[element.populateCheckBoxValue.formName][formikKeyValues[i]];
+        if (element.name != formikKeyValues[i]) {
+          if (value == false) {
+            let key = formName + '.' + 'validationChecking';
+            let value = "true";
+            formik.setFieldValue(key, value);
+            break;
+          } else {
+            let key = formName + '.' + 'validationChecking';
+            let value = "";
+            formik.setFieldValue(key, value);
+          }
+        } else {
+          let key = formName + '.' + 'validationChecking';
+          let value = "";
+          formik.setFieldValue(key, value);
+        }
+      }
+    }
   }
 
   //Check configuration whether to show/hide element

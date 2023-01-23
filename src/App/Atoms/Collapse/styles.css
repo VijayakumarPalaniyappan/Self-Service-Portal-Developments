@@ -8,8 +8,8 @@
     flex-direction: row;
     justify-content: space-between;
     cursor: pointer;
-    padding: 0.75rem 0rem;
-    border-bottom: 0.06rem solid #00000033;
+    /* padding: 0.75rem 0rem;
+    border-bottom: 0.06rem solid #00000033; */
   }
 
   .dropdown-item:last-child .accordion-title {
@@ -106,4 +106,9 @@
   }
   .accordion-content-item-title {
     font-weight: 600;
+  }
+  
+  .accordion-image-container-left-side {
+    float: left;
+    position: absolute;
   }

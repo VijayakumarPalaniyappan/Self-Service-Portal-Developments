@@ -10,6 +10,7 @@ const slice = createSlice({
   name: 'userAuth',
   initialState: {
     data: {},
+    clientId: 'C0000000001',
     loading: false,
     lastFetch: null,
     userType: "",

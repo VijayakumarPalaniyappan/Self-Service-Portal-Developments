@@ -47,19 +47,25 @@
       "viewConentOnly": "true",
       "skipAndGo": false
     },
-   
     "CoverageSelection": {
       "displayName": "Coverage Selection",
-      "title": "Coverage Selection",
-      "titleImage": "img_employment_info.png",
+      "title": "",
+      "viewConentOnly": "true",
       "skipAndGo": false
     },
+
+    "Coverage": {
+      "displayName": "Coverage",
+      "title": "Coverage",
+      "skipAndGo": false
+    },
+   
+
     "EnrollmentSummary": {
       "displayName": "Enrollment Summary",
       "title": "Enrollment Summary",
       "titleImage": "img_bank_info.png",
-      "skipAndGo": true,
-      "skipAddInitial": true
+      "skipAndGo": false
     }
   },
 
@@ -71,6 +77,7 @@
   },
 
   "layout": {
+    "titleImageRight":true,
     "showNavigation": true,
     "formClassName": " col-lg-9",
     "formType": "stepForm",
@@ -107,6 +114,18 @@
       "successPath": "data?.['_Result']"
     },
   
-    "displayErrorModel": true
+    "displayErrorModel": true,
+    "onLoadApiCall": [
+    {
+      "apiconfig": {
+        "url": "/getLinearOrNonLinear",
+        "APIfn": "getAPIResponse",
+        "objectName": "Linear",
+        "saveInRedux": true,
+        "reduxToRequestObjPath": "",
+        "reduxUiReadPath": ""
+      }
+    }
+  ]
   }
 }

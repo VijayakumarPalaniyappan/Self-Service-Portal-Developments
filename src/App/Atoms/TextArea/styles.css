@@ -44,3 +44,32 @@
 .elementDisabled {
   background-color: #f3f3f3 !important;
 }
+
+/* .displayContent{
+  white-space: pre-line;
+  background-color: #999;
+
+} */
+
+textarea {
+  /* color: red; */
+  /* background-color: blue; */
+  background-color:  #F4F4F4 !important;
+  border: 1px solid #DADADA !important;
+  padding: 2rem !important;
+  overflow-y: none !important;
+  overflow-x: none !important;
+    }
+
+    #section1{
+      overflow-y: auto !important;
+      overflow-x: auto !important;
+      background-color:  #F4F4F4 !important;
+
+    }
+
+    .divScroll {
+      overflow:scroll;
+      height:400px;
+      width:600px;
+      }

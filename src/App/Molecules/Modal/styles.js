@@ -149,4 +149,10 @@ export const Styles = createGlobalStyle`
     margin-top: 2rem;
   }
 }
+@media only screen and (max-width: 400px) {
+ 
+  .qleModalDialog{
+    max-width:22.5rem !important;
+  }
+}
 `;

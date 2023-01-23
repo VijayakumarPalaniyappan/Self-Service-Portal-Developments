@@ -55,7 +55,11 @@ import ImageText from './ImageText';
 import StickyNote from './StickyNote';
 import ListItem from './ListItem';
 import Video from './Video';
-import CollapseList from './CollapseList';
+import Collapse from './Collapse';
+import Line from './Line';
+import Section from './Section';
+import DependentCollapse from './DependentCollapse';
+import FileUpload from './FileUpload';
 
 
 import TextReadOnlyLabel from './TextReadOnlyLabel';
@@ -118,5 +122,9 @@ export {
  
   TextReadOnlyLabel,
   Video,
-  CollapseList
+  Collapse,
+  Line,
+  Section,
+  DependentCollapse,
+  FileUpload
 };

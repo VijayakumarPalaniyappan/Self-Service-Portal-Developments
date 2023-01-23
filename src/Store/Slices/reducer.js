@@ -12,6 +12,8 @@ import startTimerReducer from './StartTimer';
 import disableButtonReducer from './DisableButton'
 import employeeProfileReducer from './EmployeeProfile';
 import hideShowRowReducer from './HideShowRow';
+import stepFormReducer from './StepForm'
+import insuredInfoReducer from './InsuredInfo'
 
 export default combineReducers({
   entities: entitiesReducer,
@@ -28,5 +30,7 @@ export default combineReducers({
   disableButton: disableButtonReducer,
   employeeProfile: employeeProfileReducer,
   hideShowRow: hideShowRowReducer,
+  stepForm: stepFormReducer,
+  insuredInfo: insuredInfoReducer
 
 });

@@ -47,7 +47,7 @@ const CollapseContent = (props) => {
 
 const Collapse = (props) => {
   const {
-    onClick,
+    onClick = () => { },
     title,
     subOptions = [],
     className,
@@ -56,7 +56,8 @@ const Collapse = (props) => {
     content = [],
     filename,
     upArrow,
-    downArrow
+    downArrow,
+    isAccordionImageLeftSide = false
   } = props;
   const [isActive, setIsActive] = useState(false);
   const openClasses = isActive ? 'dropdown-item-open' : '';
@@ -86,8 +87,9 @@ const Collapse = (props) => {
       <div
         className="accordion-title"
         onClick={ () => {
-          if ( subOptions.length > 0 ) setIsActive(!isActive);
-          if ( content.length > 0 ) setIsActive(!isActive);
+          if (subOptions.length > 0) setIsActive(!isActive);
+          if (content.length > 0) setIsActive(!isActive);
+          if (props.children) setIsActive(!isActive);
           /** display modal */
           (!(subOptions.length > 0 ) && !(( content.length > 0 ))) ? 
           onClick() : 
@@ -111,26 +113,23 @@ const Collapse = (props) => {
           )}
           <div className={textClasses} >{title}</div>
         </div>
-        {subOptions.length > 0 || content.length > 0 ? (
-          // <div>{isActive ? '-' : '+'}</div>
-          <div>{isActive ? 
-           
-            <img
-              src={upArrowSrc}
-              className=""
-             alt="upArrowSrc" 
-            /> :
-            <img
-            src={downArrowSrc}
-            className=""
-           alt="notfound" 
-          />
-         
-           
-            }
-            </div>
-
-        ) : null}
+        <div className={`${isAccordionImageLeftSide ? 'accordion-image-container-left-side' : ''}`}>
+          {subOptions.length > 0 || content.length > 0 || props.children ? (
+            // <div>{isActive ? '-' : '+'}</div>
+            isActive ?
+              <img
+                src={upArrowSrc}
+                className=""
+                alt="upArrowSrc"
+              /> :
+              <img
+                src={downArrowSrc}
+                className=""
+                alt="notfound"
+              />
+            
+          ) : null}
+        </div>        
       </div>
       {isActive && subOptions.length > 0 && (
       <div className="accordion-options px-1">
@@ -146,6 +145,11 @@ const Collapse = (props) => {
           <CollapseContent
             content={content}
           />
+        </div>
+      )}
+      {isActive && props.children && (
+        <div>
+          {props.children}
         </div>
       )}
     </div>

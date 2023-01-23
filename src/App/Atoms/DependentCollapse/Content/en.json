@@ -1,0 +1,14 @@
+{
+  "layout": {
+    "answerBarStyle": {
+      "barColors": { "defaultColor": "#DADADA", "progressColor": "#57C67A" },
+      "width": " 25%",
+      "height": "0.25rem",
+      "messageHeight": "1rem",
+      "progressClasses": {
+        "rowWrapper": "row progress-bg ml-0 mr-0",
+        "colWrapper": "col-12 progress mt-1 mb-0 mr-0 pr-0"
+      }
+    }
+  }
+}

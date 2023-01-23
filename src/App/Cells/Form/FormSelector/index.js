@@ -35,6 +35,8 @@ function FormSelector(props) {
     content,
     deleteRecord = () => {},
     editRecord = () => {},
+    showContent = [],
+    displayContent = {},
   } = props;
   const { stepKeys, isStepFormSubmitted, apiError, loadingCheck } = contentData || {};
   const isFirst = currentStep === 0;
@@ -212,6 +214,8 @@ function FormSelector(props) {
                   modals={modals}
                   deleteRecord={deleteRecord}
                   editRecord={editRecord}
+                  showContent={showContent}
+                  displayContent={displayContent}
                 />,
               ],
             };
@@ -256,6 +260,8 @@ function FormSelector(props) {
                 modals={modals}
                 deleteRecord={deleteRecord}
                 editRecord={editRecord}
+                showContent={showContent}
+                displayContent={displayContent}
               />,
             ],
           };

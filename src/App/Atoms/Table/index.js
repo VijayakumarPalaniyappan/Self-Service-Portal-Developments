@@ -5,14 +5,15 @@ import { Styles } from './styles';
 import moment from 'moment';
 import Checkbox from '../Checkbox';
 import Button from '../Button';
+import RadioButton from '../RadioButton';
+import { RADIO_SELECTED_VALUE } from '../../../Store/Slices/EmployeeProfile';
 
 const Table = (props) => {
-  const { body = [], headers } = props;
+  const { body = [], headers, hasWaiveCoverage, setOptionSelected ,optionSelected,hideElement} = props;
   let [sortedClicked, setSortedClicked] = useState(false);
   let [rowElements, setRowElements] = useState();
   let [prevIndex, setPrevIndex] = useState(-1);
   let [selectedRows, setSelectedRows] = useState([]);
-
   function sortIndex(index) {
     if (index !== prevIndex) {
       body.sort(function (cellA, cellB) {
@@ -136,12 +137,22 @@ const Table = (props) => {
       );
     }
   });
-
   useEffect(() => {
     let tableData;
     let elements = body.map((row, rowIndex) => {
       /* function to form table */
+      // hasWaiveCoverage &&
+      //   (row = [
+      //     { className: '', value: '', valueType: 'radioButton', format: '' },
+      //     { className: '', value: 'Employee Only', valueType: 'text', format: '' },
+      //     { className: '', value: 'Low', valueType: 'text', format: '' },
+      //     { className: '', value: '24 Hour', valueType: 'text', format: '' },
+      //     { className: 'col-lg-4 ml-5', value: '$3.48', valueType: 'text', format: '' },
+      //   ]);
+      let key = 1;
+      let rowClass;
       const cellElements = row.map((cellContent, cellIndex) => {
+        if (cellContent.value === 'Low' || cellContent.value === 'High') rowClass = 'coverage-data';
         // Formats the date value
         if (cellContent.valueType === 'date' && cellContent.value) {
           let date = new Date(cellContent.value + 'T00:00:00');
@@ -152,7 +163,7 @@ const Table = (props) => {
           tableData = (
             <Checkbox
               id={rowIndex + ':' + cellIndex}
-              key = {cellIndex}
+              key={cellIndex}
               onChange={(e) => handleRowCheck(e, cellContent.value)}
               value={cellContent.value}
               label={cellContent.label}
@@ -173,7 +184,6 @@ const Table = (props) => {
         } else {
           tableData = cellContent.value;
         }
-
         return (
           <td
             className={`table-data-no-wrap ${cellContent.className}`}
@@ -184,18 +194,48 @@ const Table = (props) => {
           </td>
         );
       });
-      return <tr key={rowIndex}>{cellElements}</tr>;
+      // return <tr key={rowIndex}>{cellElements}</tr>;
+      return (
+        <tr className={rowClass} key={rowIndex}>
+          {cellElements}
+        </tr>
+      );
     });
     setRowElements(elements);
   }, [body, sortedClicked]);
   const { tableHeaderStyle = {} } = props;
+  let additionalClasses = hideElement
+  ? 'hideElement'
+  :  ``;
   return (
-    <div className={`table-responsive scrollbar ${props.classNameWrapper}`}>
-      <table className={`table atomTable ${props.className}`}>
+    <div className={additionalClasses ? additionalClasses :`table-responsive scrollbar ${props.classNameWrapper} `}>
+      {/* <table className={`table atomTable ${props.className}`}> */}
+      <table
+        className={
+          hasWaiveCoverage
+            ? `table atomCoverageTable ${props.className}`
+            : `table atomTable ${props.className}`
+        }
+      >
         <thead>
           <tr style={tableHeaderStyle}>{headerElements}</tr>
         </thead>
         <tbody>{rowElements}</tbody>
+        {hasWaiveCoverage && (
+          <tr>
+            <td className="atomCoverageTableRadio" colSpan={5} align="center">
+              <div className="atomCoverageTableRadio">
+                <input
+                  className=""
+                  type="radio"
+                  onChange={() => setOptionSelected('Waive')}
+                  checked={optionSelected == 'Waive'}
+                />
+                <span className="ml-3">Waive Coverage</span>
+              </div>
+            </td>
+          </tr>
+        )}
       </table>
     </div>
   );

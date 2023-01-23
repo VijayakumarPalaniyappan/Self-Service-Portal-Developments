@@ -3,7 +3,7 @@
     "EmployeeValidation": {
       "displayName": "Employee Validation",
       "needCustomizedApiCall1": true,
-      "onNextApiCall": [
+      "onNextApiCallNotNeeded": [
         {
           "apiconfig": {
             "url": "/sign-up/employee-data",
@@ -19,7 +19,7 @@
   
     "UserAccountVerifyEmail": {
       "displayName": "verify Email",
-      "onNextApiCall": [
+      "onNextApiCallNotNeeded": [
         {
           "apiconfig": {
             "url": "/sign-up/set-password",
@@ -34,7 +34,7 @@
     },
     "MultiFactorAuthentication": {
       "displayName": "Multi Factor Authentication",
-      "onNextApiCall": [
+      "onNextApiCallNotNeeded": [
         {
           "apiconfig": {
             "url": "/sign-up/set-preferred-channel",
@@ -122,12 +122,12 @@
     "formHeader": "32px",
     "displayErrorModel": true,
     "formSubmit": {
-      "url": "/sign-up/set-preferred-channel",
+      "urlNotNeeded": "/sign-up/set-preferred-channel",
       "failurePath": "data?.result?.[0].$error",
       "successPath": "data?.['_Result']"
     },
 
-      "onSubmitApiCall": [
+      "onSubmitApiCallNotNeeded": [
       {
         "apiconfig": {
           "url": "/sign-up/set-preferred-channel",

@@ -117,5 +117,87 @@ class  StrengthMeterHelper {
       if (type === "Weak")   return "#FF0054";
       return "#DADADA";
     };
+
+
+   
+
+  getAnswerBarColor = (verifiedList, content) => {
+      let contentAnswerBarStyle = content?.layout?.answerBarStyle;
+      let defaultColor = contentAnswerBarStyle?.barColors?.defaultColor;
+      let progressColor    = contentAnswerBarStyle?.barColors?.progressColor;
+
+      // let weakColor    = contentPasswordBarStyle?.barColors?.weakColor;
+      // let mediumColor  = contentPasswordBarStyle?.barColors?.mediumColor;
+      // let strongColor  = contentPasswordBarStyle?.barColors?.strongColor;
+      let width        = contentAnswerBarStyle?.width;
+      let height       = contentAnswerBarStyle?.height
+      let answerBarStyle ={
+          barColors : {
+              firstBarColor  : defaultColor,
+              secondBarColor : defaultColor,
+              thirdBarColor  : defaultColor,
+              fourthBarColor : defaultColor
+          },
+          width : width, 
+          height: height
+      }
+      switch (verifiedList) {
+        case 0 :
+          {
+            answerBarStyle.barColors.firstBarColor  = defaultColor;
+            answerBarStyle.barColors.secondBarColor = defaultColor;
+            answerBarStyle.barColors.thirdBarColor  = defaultColor;
+            answerBarStyle.barColors.fourthBarColor = defaultColor;
+            answerBarStyle.width = width;
+            answerBarStyle.height = height;
+            break;
+          }
+        case 1 :
+          {
+            answerBarStyle.barColors.firstBarColor  = progressColor;
+            answerBarStyle.barColors.secondBarColor = defaultColor;
+            answerBarStyle.barColors.thirdBarColor  = defaultColor;
+            answerBarStyle.barColors.fourthBarColor = defaultColor;
+            answerBarStyle.width = width;
+            answerBarStyle.height = height;
+            break;
+          }
+        case 2 :
+          {
+            answerBarStyle.barColors.firstBarColor  = progressColor;
+            answerBarStyle.barColors.secondBarColor = progressColor;
+            answerBarStyle.barColors.thirdBarColor  = defaultColor;
+            answerBarStyle.barColors.fourthBarColor = defaultColor;
+            break;
+          }
+       
+        case 3:
+          {
+            answerBarStyle.barColors.firstBarColor  = progressColor;
+            answerBarStyle.barColors.secondBarColor = progressColor;
+            answerBarStyle.barColors.thirdBarColor  = progressColor;
+            answerBarStyle.barColors.fourthBarColor = defaultColor;
+            break;
+          }
+      
+        case 4: 
+          {
+            answerBarStyle.barColors.firstBarColor  = progressColor;
+            answerBarStyle.barColors.secondBarColor = progressColor;
+            answerBarStyle.barColors.thirdBarColor  = progressColor;
+            answerBarStyle.barColors.fourthBarColor = progressColor;
+            break;
+          }
+        default:
+          {
+            answerBarStyle.barColors.firstBarColor  = defaultColor;
+            answerBarStyle.barColors.secondBarColor = defaultColor;
+            answerBarStyle.barColors.thirdBarColor  = defaultColor;
+            answerBarStyle.barColors.fourthBarColor = defaultColor;
+          }
+      };
+      return answerBarStyle;
+  };
+
 }
 export default StrengthMeterHelper;

@@ -6,6 +6,8 @@ import ToolTip from '../ToolTip';
 import $ from 'jquery';
 import Tippy from '@tippyjs/react';
 import {  useSelector } from 'react-redux';
+import { useState, useEffect } from 'react';
+import Loader from '../../Atoms/Loader';
 
 const Image = (props) => {
   const {
@@ -22,14 +24,31 @@ const Image = (props) => {
     toolTip,
     formSideHeaderWithImage,
     name,
+    modalPopUp,
+    modalName,
+    pdfURL,
     hideElement,
     ...rest
   } = props;
 
-  let { codeIsEntered} = useSelector((storeState) => storeState.disableButton);
+ 
 
+  let { codeIsEntered} = useSelector((storeState) => storeState.disableButton);
+  const [showLoader, setShowLoader] = useState(true);
   const handleClick = (event) => {
+    if (modalName) {
+   
+      if (modalPopUp) {
+      
+        setShowLoader(true);
+        {
+          showLoader && <Loader loading={showLoader} />;
+        }
+        $(`#${modalName}`).modal('toggle');
+      }
+    }
     event.stopPropagation();
+   (name=="download") && window.open(pdfURL, '_blank');
     onClick && onClick(event);
   };
   let imgSrc;
@@ -47,7 +66,6 @@ const Image = (props) => {
   $(function () {
     $('[data-toggle="tooltip"]').tooltip();
   });
-
   return (
     // <div
     //   className={
@@ -60,8 +78,14 @@ const Image = (props) => {
  <div
       className={
         (hideDefaultClass ? '' : 
-                          (name !== 'verifyEmail' &&  name !== 'verifyPhone')? 
+       
+        (name == 'video')? 
+        'd-flex flex-column  ' : 
+        (name == 'carrierLogo')? 
+        'd-flex flex-column justify-content-center align-items-end ' : 
+                          (name !== 'verifyEmail' &&  name !== 'verifyPhone' )? 
                           'd-flex flex-column justify-content-center align-items-center ' : 
+                        
                           
                           'flex-column justify-content-center align-items-center ') +
                           classNameWrapper + additionalClasses + verifyIconClasses

@@ -17,3 +17,13 @@ export const getKeyValuePairs = (elements) => {
     }
     return { nameValuePairs, nameValidationPairs };
   };
+//To determine linear or nonlinear
+  export const getValues = (linearValue) => {
+    let linear;
+    if (linearValue == 'Linear') {
+      linear = true;
+    } else if (linearValue == 'Non-Linear') {
+      linear = false;
+    }
+    return  linear ;
+  };

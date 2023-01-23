@@ -124,7 +124,25 @@ function add(obj) {
       console.log(arrError.length)
 return arrError.length
 }
+let manageLogiConfigFormData = (payloadObj) => {
+  let loginInformation = payloadObj?.values?.LoginInformation || {}
+  let formData = new FormData();
 
+  if (payloadObj?.additionalInfo?.clientId) {
+    formData.append("clientId", payloadObj.additionalInfo.clientId);
+  }
+
+  formData.append("titleColor", loginInformation.titleColorByClient);
+  formData.append("welcomeMsg", loginInformation.welcomeMsgByClient);
+  formData.append("msgColor", loginInformation.msgColorByClient);
+  formData.append("welcomeTitle", loginInformation.welcomeTitleByClient);
+
+  if (payloadObj.values.fileByClient && payloadObj.values.fileByClient.length) {
+    formData.append("file", payloadObj.values.fileByClient[0], payloadObj.values.fileByClient[0].name);
+  }
+
+  return formData;
+}
 // add('ted');
 // console.log(arr);
 // const solution = products.map((product)=>{
@@ -133,7 +151,6 @@ return arrError.length
 //Api call result on form submit
 //function to make api call to node server to get options based on config
 const getAPIResponse = async (payloadObj, layout, currentAPI, localState) => {
-  console.log(payloadObj)
   let { url = '' } = (layout && layout.apiconfig && layout.apiconfig) || {};
   let payloadDependency = {};
 
@@ -141,8 +158,19 @@ const getAPIResponse = async (payloadObj, layout, currentAPI, localState) => {
     url = (currentAPI.apiconfig && currentAPI.apiconfig.url) || '';
   }
   try {
-    // const { data: result } = "success"
-    const { data: result } = await http.post(appConfig.SSP_MID_URL + `${url}`, payloadObj);
+    let result
+    
+    if (currentAPI?.apiconfig?.isLoginConfiguration) {
+      result = await http.post(appConfig.SSP_MID_URL + `${url}`, manageLogiConfigFormData(payloadObj), {
+        headers: {
+          'content-type': 'multipart/form-data'
+        }
+      });
+    }else {
+      result = await http.post(appConfig.SSP_MID_URL + `${url}`, payloadObj);
+    }
+    result=result.data
+
     if (currentAPI?.apiconfig?.localStateDependency) {
       for (let i = 0; i < currentAPI?.apiconfig?.localStateDependency?.length; i++) {
         const currentDependency = currentAPI.apiconfig.localStateDependency[i];
@@ -162,7 +190,7 @@ const getAPIResponse = async (payloadObj, layout, currentAPI, localState) => {
     
   // let errObject = payloadObj['values']; //["EmployeeValidation"]
    //console.log(errObject)
-   if(payloadObj.values.EmployeeValidation){
+   if(payloadObj?.values?.EmployeeValidation){
   //  let errorCount = add(payloadObj['values']["EmployeeValidation"] )
   let errorCount = add(payloadObj.values.EmployeeValidation )
 
@@ -170,8 +198,7 @@ const getAPIResponse = async (payloadObj, layout, currentAPI, localState) => {
  
    if (errorCount) data= {...data , ...{errorCount: errorCount}}
    }
-console.log("data")
-console.log(data)
+
 
     return data;
   }

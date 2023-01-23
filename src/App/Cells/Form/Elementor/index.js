@@ -25,8 +25,16 @@ import $ from 'jquery';
 import { dataValidation } from '../../../Utils/Validator/DatabaseValidator';
 import defaultTheme from '../../../../Theming/Themes/defaultTheme';
 import Video from '../../../Atoms/Video';
-import CollapseList from '../../../Atoms/CollapseList';
-import {STORE_DEPENDENT_ADDRESS} from '../../../../Store/Slices/HideShowRow'
+import useFormProgress from '../FormGenerator/UseFormProgress';
+import { HIDE_CONTINUE_BUTTON, HIDE_BACK_BUTTON } from '../../../../Store/Slices/StepForm';
+import DependentCollapse from '../../../Atoms/DependentCollapse';
+// import {  useSelector } from 'react-redux';
+// const { contentData, handleSubmit, currentStep, formik } = props;
+// const { formData, goForward, goBack, cancel, steps, stepKeys } = contentData;
+// import Collapse from '../../../Atoms/Collapse';
+
+
+import {STORE_DEPENDENT_ADDRESS, HIDE_ROW} from '../../../../Store/Slices/HideShowRow'
 import {
   APIRequestParallel,
   APIRequestSequential,
@@ -81,7 +89,10 @@ import {
   ImageText,
   StickyNote,
   TextReadOnlyLabel,
-  ListItem
+  ListItem,
+  Line,
+  Section,
+  FileUpload
 } from '../../../Atoms';
 
 import InputColor from '../../../Atoms/InputColor';
@@ -105,15 +116,27 @@ const Elementor = (props) => {
     innerFormName,
     showContent = [],
     contentData,
-    currentStep,
+  
     editRecord = () => {},
     deleteRecord = () => {},
+    displayContent = {},
   } = props;
 
+
+ 
+
+  // const [currentStep, setCurrentStep] = useState(0);
+const [visitedStep, setVisitedStep] = useState(0);
+const [completedSteps, setCompletedSteps] = useState([]);
+
+const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfile?.radioSelectedValue);
+  
   const reduxFunctions = {
     "UPDATE_DEPENDENT_LIST": UPDATE_DEPENDENT_LIST,
     "STORE_IN_REDUX": STORE_IN_REDUX
   };
+
+  const radioSelectedValue = useSelector((storeState) => storeState?.employeeProfile?.radioSelectedValue);
 
   const [isEdit, setEdit] = useState(false);
   let { counter } = props;
@@ -448,7 +471,6 @@ const Elementor = (props) => {
     }
 
     const keyDate = new Date().getTime();
-
     switch (element.type) {
       case 'charter':
         return (
@@ -521,18 +543,21 @@ const Elementor = (props) => {
             hidden={element.hidden}
             name={element.name}
             hideLabel={element.hideLabel}
-            id={formName}
+            id={element.id}
             url={element.url}
             path={element.path}
             config={element.config}
             containerClassName={element.containerClassName}
             imageAdditionalClass={element.imageAdditionalClass}
+            shouldShowOnYes={element.shouldShowOnYes}
             readOnlyClassWrapper={element.readOnlyClassWrapper}
             imageClassWrapper={element.imageClassWrapper}
             modalPopUp={element.modalPopUp}
             modalName={element.modalName}
             editable={element.editable}
             style={element.style}
+            showContent={showContent}
+            displayContent={displayContent}
             {...props}
           >
             {' '}
@@ -713,9 +738,12 @@ const Elementor = (props) => {
             label={element.label}
             element={element}
             name={elementId}
-            disabled={disabled}
+            hideElement={serviceHelper.hideElement(element, formik, formName)}
+
+            disabled={disabled?disabled :element.disabled}
             rows={element.rows}
-            value={elementValue}
+            // value={elementValue}
+            value={element.value ? element.value : elementValue ? elementValue : props.value}
             requiredValidation={isRequiredValidation}
             onChange={(e) => {
               if (formik && formik.handleChange) {
@@ -731,6 +759,39 @@ const Elementor = (props) => {
             }}
             hidden={element.hidden}
           ></TextArea>
+        );
+
+        case 'section':
+        return (
+          <Section
+            {...props}
+            key={elementId}
+            id={elementId}
+            type={element.type}
+            label={element.label}
+            element={element}
+            name={elementId}
+            hideElement={serviceHelper.hideElement(element, formik, formName)}
+
+            disabled={disabled?disabled :element.disabled}
+            rows={element.rows}
+            // value={elementValue}
+            value={element.value ? element.value : elementValue ? elementValue : props.value}
+            requiredValidation={isRequiredValidation}
+            onChange={(e) => {
+              if (formik && formik.handleChange) {
+                formik.handleChange(e);
+              }
+              handleChange(e);
+            }}
+            onBlur={(e) => {
+              handleBlur(e, element, formik);
+              if (formik && formik.handleBlur) {
+                formik.handleBlur(e);
+              }
+            }}
+            hidden={element.hidden}
+          ></Section>
         );
       case 'ViewListCard':
         return (
@@ -942,6 +1003,7 @@ const Elementor = (props) => {
           <RadioButtonGroup
             key={keyDate}
             id={element.name}
+            element={element}
             radioLabel={element.label}
             style={element.style}
             required={
@@ -965,6 +1027,7 @@ const Elementor = (props) => {
             onBlur={formik && formik.handleBlur}
             requiredValidation={isRequiredValidation}
             inputs={element.inputs}
+            shouldShowOnYes={element.shouldShowOnYes}
             isRadio={element.isRadio}
             hideElement={serviceHelper.hideElement(element, formik, formName)}
             radioAdditionalClasses={element.radioAdditionalClasses}
@@ -993,7 +1056,7 @@ const Elementor = (props) => {
             outline={element.outline}
             data-dismiss={element['data-dismiss']}
             name={elementId}
-            disabled={element.buttonType && hasErrors}
+            disabled={element.buttonType && hasErrors || element.disabled}
             modalName={element.modalName}
             formik={formik}
             formName={formName}
@@ -1001,13 +1064,59 @@ const Elementor = (props) => {
             link={element.link}
             shouldCallTimer={element.shouldCallTimer}
             timer={element.timer}
+            backButton={true}
+            
             iconButton={element.iconButton}
             buttonPurpose={element.buttonPurpose}
             onClickApiCall={element.onClickApiCall}
             shouldHideOnEdit={element.shouldHideOnEdit}
+            shouldSetAnswersRadio={element.shouldSetAnswersRadio}
             onClick={() => {
+              if(element.name == "backProductButton"){
+             
+              dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
+                    dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
+           
+                let skipSteps
+                props.contentData.goBack()
+              }
+
+              if(element.name == "continueFormButton"){
+             
+                  dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
+                  dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
+                  props.contentData.goForward( 3,
+                    props.content,
+                    formik.dirty,
+                    formik.errors,
+                    formik.setTouched,
+                    formik.touched,
+                    formik.formValues,
+                    props.skipSteps)
+                }
+
+                if(element.name == "continueTableCoverageButton" && radioSelectedValue =="Waive"){
+                 
+                
+                    dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
+                    dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
+                    props.contentData.goForward( 3,
+                      props.content,
+                      formik.dirty,
+                      formik.errors,
+                      formik.setTouched,
+                      formik.touched,
+                      formik.formValues,
+                      props.skipSteps)
+                  }
+
+              let disableConfig
+                  if((radioSelectedValue =="Waive" ||radioSelectedValue ==-1) && element.name =='continueTableCoverageButton'){
+disableConfig =true;
+                  }
+
               //To toggle elements on button click
-              if (element?.displayConfig) {
+              if ((!disableConfig) && element?.displayConfig) {
                 serviceHelper.showToggleElements(formik, props, element);
               }
               //To make api call
@@ -1122,17 +1231,33 @@ const Elementor = (props) => {
               key={formName[element.name]}
               id={formName[element.name] || element.name}
               label={element.label}
+              disabled={element.disabled}
+              hideElement={serviceHelper.hideElement(element, formik, formName)}
+              element={element}
               visibility={element.visibility}
               hidden={element.hidden}
               name={elementId}
+              elementStyle={element.style}
+              isForInsuredWaive={element.isForInsuredWaive}
+              classNameWrapper={element.classNameWrapper}
               additionalCheck ={element.additionalCheck}
               value={elementValue != '' ? elementValue : false}
-              required = {element.required}
               onChange={(e) => {
                 if (formik) {
                   e.currentTarget.value = e.currentTarget.checked;
+                  const isChecked = e.currentTarget.checked;
   
                   formik.handleChange(e);
+                  if (element.populateCheckBoxValue) {
+                    serviceHelper.updatingCheckBox(
+                      element,
+                      formik,
+                      formName,
+                      props,
+                      e.currentTarget.value,
+                      formikFromRedux
+                    );
+                  }
                   if (element.populateValue) {
                     let tempAddress = serviceHelper.populateValues(
                       element,
@@ -1142,8 +1267,37 @@ const Elementor = (props) => {
                       e.currentTarget.value,
                       formikFromRedux
                     );
-                    tempAddress && tempAddress.line1 &&  tempAddress.line2 && tempAddress.zipCode  && tempAddress.city && tempAddress.state && 
-                    dispatch(STORE_DEPENDENT_ADDRESS(tempAddress));
+                    const newAddress = {
+                      line1: tempAddress.line1,
+                      line2: tempAddress.line2,
+                      zipCode: tempAddress.zipCode,
+                      city: tempAddress.city,
+                      state: tempAddress.state,
+                      country: tempAddress.country
+                    }
+                    const hasAddress = tempAddress && tempAddress.line1 && tempAddress.zipCode  && tempAddress.city && tempAddress.state && tempAddress.country ? true : false;
+                    const hasTempAddress = formikFromRedux && formikFromRedux.line1 && formikFromRedux.zipCode  && formikFromRedux.city && formikFromRedux.state && formikFromRedux.country ? true : false;
+                    // if (name === "DependentInformation.liveInSameAddress" ) {
+                    //   if ( element && element.populateValue && element.populateValue.hiddenValues) {
+                    //     if ( isChecked ) {
+                    //       dispatch(HIDE_FIELDS(element.populateValue.hiddenValues));
+                    //     } else {
+                    //       dispatch(HIDE_FIELDS([]));
+                    //     }
+                    //   }
+                    //   dispatch(HIDE_ROW(isChecked))
+                    // }
+                    if ( isChecked ) {
+                      if ( hasAddress || hasTempAddress ) {
+                        const newDependentAddress = hasAddress ? newAddress : hasTempAddress ? formikFromRedux : {};
+                        dispatch(HIDE_ROW(isChecked))
+                        dispatch(STORE_DEPENDENT_ADDRESS(newDependentAddress));
+                      }
+                      
+                    } else {
+                      dispatch(HIDE_ROW(false))
+                      dispatch(STORE_DEPENDENT_ADDRESS({}));
+                    }
                   }
                 }
                 handleChange(e);
@@ -1172,13 +1326,90 @@ const Elementor = (props) => {
                     counter
                   );
                 }
-                //serviceHelper.handleChange(props, formName, isMultiple);
-                handleChange(e);
-              }} */
-              onBlur={formik && formik.handleBlur}
-            />
-          );
-          case 'image':
+              }
+              handleChange(e);
+            }}
+            /*   onChange={(e) => {
+              if (element && element.defaultCheck && formik) {
+                let newobj = formik.values[formName];
+                newobj.forEach((obj) => {
+                  obj[element.name] = '';
+                });
+                formik.setValues({
+                  ...formik.values,
+                  [formName]: [...newobj],
+                });
+              }
+              e.currentTarget.value = e.currentTarget.checked;
+              if (formik) {
+                formik.handleChange(e);
+              }
+              if (element.resetMappingDataConfig && e.currentTarget.value === 'true') {
+                serviceHelper.clearFormDataMapping(
+                  elements,
+                  element.resetMappingDataConfig,
+                  formik,
+                  formName,
+                  counter
+                );
+              }
+              //serviceHelper.handleChange(props, formName, isMultiple);
+              handleChange(e);
+            }} */
+            onBlur={formik && formik.handleBlur}
+          />
+        );
+
+              //Created this componenent for line
+      case 'line':
+        return (
+          <Line
+            {...props}
+            style={element.config && element.config.style}
+            image={element.image}
+            hideElement={serviceHelper.hideElement(element, formik, formName)}
+            value={element.valueArray}
+            valueIn={element.valueIn}
+            title={element.title}
+            className={element.className}
+            config={element.config}
+            hidden={element.hidden}
+            iconClass={element.iconClass}
+            headerClass={element.headerClass}
+            listClass={element.listClass}
+            olClass={element.olClass}
+            id={element.id}
+            showContent={showContent}
+          >
+            {' '}
+          </Line>
+        );
+
+
+
+
+
+        case 'collapse':
+        return (
+          <Collapse
+          className={element.className}
+          key={element.name}
+          title={element.title}
+          onClick={element.click}
+          subOptions={element.options}
+          link={element.link}
+          notMenu={element.notMenu}
+          modalName={element.modalName}
+          pdfURL={element.pdfURL}
+          hideElement={serviceHelper.hideElement(element, formik, formName)}
+          upArrow={element.upArrow}
+          downArrow={element.downArrow}
+          content={element.content || []}
+          panelLinks={element.panelLinks}
+        />
+        )
+
+      case 'image':
         return (
           <Image
             key={element.filename}
@@ -1194,6 +1425,8 @@ const Elementor = (props) => {
             formSideHeaderWithImage={element.formSideHeader}
             toolTip={element.toolTip}
             name={element.name}
+            modalName={element.modalName}
+            pdfURL={element.pdfURL}
             hideElement={serviceHelper.hideElement(element, formik, formName)}
             onClick={() => {
               history.push(element.to);
@@ -1430,7 +1663,10 @@ const Elementor = (props) => {
             hideElement={serviceHelper.hideElement(element, formik, formName)}
             value={element.valueArray}
             valueIn={element.valueIn}
+            shouldShowOnYes={element. shouldShowOnYes}
             title={element.title}
+            color={element.color}
+            borderColor={element.borderColor}
             secondTitle={element.secondTitle}
             thirdTitle={element.thirdTitle}
             className={element.className}
@@ -1515,6 +1751,8 @@ const Elementor = (props) => {
             contentData.formsList[formName] &&
             contentData.formsList[formName].tables) ||
           [];
+      
+
         let tableProps = {};
         tables.forEach((table) => {
           if (table && table.tableId === element.tableId) {
@@ -1524,6 +1762,7 @@ const Elementor = (props) => {
         return (
           <TableWrapper
             name={formName}
+            hideElement={serviceHelper.hideElement(element, formik, formName)}
             updateFormData={updateFormData}
             allFormData={formik.values[formName]}
             elements={[]}
@@ -1661,18 +1900,46 @@ const Elementor = (props) => {
           />
 
         );
-      case 'collapselist':
-        return (
-          <CollapseList />
-        );
 
+         //Created this componenent for dependentCollapse
+case 'dependentCollapse':
+  return (
+    <DependentCollapse
+      {...props}        
+      name={element.name}
+      id={element.id}
+      hideElement={serviceHelper.hideElement(element, formik, formName)}
+      dependents={element.dependents}
+      value={element.value}
+      questions={element.questions}
+      dependentInfo={element.dependentInfo}
+    >
+      {' '}
+    </DependentCollapse>
+  );
+
+        case 'fileUpload':
+          return (
+            <FileUpload
+              {...props}
+              element={element}
+              filename={element.filename}
+              alt={element.alt}
+              className={element.className}
+              name={element.name}
+              onChange={(e) => {
+                formik.setFieldValue(element.name, e.currentTarget.files);
+              }}
+            ></FileUpload>
+          );
       default:
-        console.log(elementValue)
+        const disableFutureDates = (element && element.disableFutureDates) || false; 
         return (
           <Input
             {...props}
             key={elementId}
             id={elementId}
+            nId={element.id}
             type={element.type}
             format={element.format}
             hidden={element.hidden}
@@ -1698,14 +1965,13 @@ const Elementor = (props) => {
             style={element.style}
             payload={element.payload}
             specialIconLayout={element.specialIconLayout}
-
+            disableFutureDates={disableFutureDates}
             // image={element.image}
             // imageContent={element.imageContent}
             imageAfter={element.imageAfter}
             buttonAfter={element.buttonAfter}
             elementsAfter={element.elementsAfter}
             shouldShowOnYes={element.shouldShowOnYes}
-
             onChange={(e) => {
               if (formik && formik.handleChange) {
                 // setTempValue(e.target.value);

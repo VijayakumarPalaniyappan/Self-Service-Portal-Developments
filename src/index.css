@@ -52,6 +52,16 @@ body {
   src: url(./Assets/Fonts/Noto\ Sans/NotoSans-Italic.ttf);
 }
 
+@font-face {
+  font-family: MMCDisplayBold;
+  src: url(./Assets/Fonts/MMC\ Display/MMCDisplay_Bd.ttf);
+}
+
+@font-face {
+  font-family: MMCDisplayRegular;
+  src: url(./Assets/Fonts/MMC\ Display/MMCDisplay_Rg.ttf);
+}
+
 /* @font-face {
   font-family: "Noto Sans";
   src: local("Noto Sans"),

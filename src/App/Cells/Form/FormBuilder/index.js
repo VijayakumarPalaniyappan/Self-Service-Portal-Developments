@@ -38,6 +38,8 @@ export const FormBuilder = (props) => {
     hasSections,
     deleteRecord = () => {},
     editRecord = () => {},
+    showContent = [],
+    displayContent = {},
   } = props;
 
 
@@ -51,10 +53,13 @@ export const FormBuilder = (props) => {
     title = content.forms[formName].title;
     titleImage = content.forms[formName].titleImage;
   } 
+  let titleImageRight;
+  if (props.layout) {
+    titleImageRight= content.layout.titleImageRight
+  }
   const { tableRow, maxAdds, tableHeader } = multiConfig || {};
   let [displayType, setDisplayMode] = useState('');
   let { data: constantsList } = useSelector((storeState) => storeState.entities.constants);
-
   // let [hideColumn, setHideColumn] = useState(false);
 
   // let shouldHideCol = hideCol ? 'hideElement' : '';
@@ -146,7 +151,11 @@ export const FormBuilder = (props) => {
     });
   };
   return (
-    <div className={`${formName + " row"} ${props.cardBorder || ''}`}>
+    // <div className={`${formName + " row"} ${props.cardBorder || ''}`}>
+    // <div className={`${formName + " row"} ${props.cardBorder || ''}`}>
+
+    <div className={`${formName + "col-12"} ${props.cardBorder || ''}`}>
+    {/* // <div className={formName==='CoverageSelection'?"col-md-12":`${formName + " row"} ${props.cardBorder || ''}`}> */}
       <div className="d-flex align-items-start">
         <Image className={`card-header-image align-self-end`} filename={titleImage} />
         <div className="align-self-end">
@@ -248,6 +257,8 @@ export const FormBuilder = (props) => {
                           element={element}
                           handleChange={handleChange}
                           key={element.name}
+                          showContent={showContent}
+                          displayContent={displayContent}
                           {...props}
                         />
                         {props.formik.errors[formName] &&
@@ -347,6 +358,7 @@ export const FormBuilder = (props) => {
             tableHeaders={tableHeader}
             tableRowMapper={tableRowMapper}
             updateFormData={updateFormData}
+            showContent={showContent}
             {...props}
           />
         )}

@@ -1,4 +1,5 @@
 import React, { Suspense, useEffect, useState } from 'react';
+import moment from 'moment';
 import appConfig from '../../../../appConfig';
 import http from '../../../../Common/Services/HttpService';
 import $ from 'jquery';
@@ -17,15 +18,17 @@ import {
 } from '../../../../Store/Slices/Entities/response/index';
 import { reduxConstants } from '../../../../Common/Constants/index';
 import Loader from '../../../Atoms/Loader';
-import { UPDATE_DEPENDENT_INFORMATION, UPDATE_DEPENDENT_LIST } from '../../../../Store/Slices/EmployeeProfile';
-import { get } from 'lodash';
+import { UPDATE_DEPENDENT_INFORMATION, UPDATE_DEPENDENT_LIST, GET_DEPENDENT_LIST, UPDATE_DEPENDENT_LIST_REMOVE } from '../../../../Store/Slices/EmployeeProfile';
+import { get, uniq } from 'lodash';
+import { current } from '@reduxjs/toolkit';
 
 const EmployeeProfile = (props) => {
   const { currentLanguage } = useSelector((storeState) => storeState.language);
   const [content, SetContent] = useState({});
   const [layoutData, setLayoutData] = useState({});
   const [showLoader, setShowLoader] = useState(false);
-
+  const [displayContent, setDisplayContent] =useState({'DependentInformation': [] });
+  const [modalTitle, setModalTitle] = useState('');
   const dispatch = useDispatch();
 
   //get value from redux subscribe response
@@ -52,18 +55,51 @@ const EmployeeProfile = (props) => {
     (storeState) => storeState?.entities?.response?.onLoadResponseList
   );
 
-  const [dependentsTable, setDependentsTable] = useState([]);
+  const contractBuid = useSelector(
+    (storeState) =>
+      storeState?.entities?.response?.onLoadResponseList?.SearchGBPForLegalEntity?._Result[0]?.contract?.buid
+    // (storeState) => storeState?.auth?.loggedUserEntity?.data?.person?.personDetails?._Result[2]
+  );
 
+
+  const [dependentsTable, setDependentsTable] = useState([]);
+  const [dependentsCoverageTable, setDependentsCoverageTable] = useState([]);
   const loginuserName = useSelector((storeState) => storeState?.auth?.userAuth?.data?.user_name);
 
   const dataFromRedux = useSelector((storeState) => storeState?.auth?.loggedUserEntity?.data);
   const storeFromRedux = useSelector((storeState) => storeState); 
   const dependentsList = useSelector((storeState) => storeState?.employeeProfile?.dependentsList);
   const dependentsInfo = useSelector((storeState) => storeState?.employeeProfile?.dependentsInfo);
-
+  const dependentAdded = useSelector((storeState) => storeState?.employeeProfile?.dependentAdded);
+  const dependentsCoverageList = useSelector((storeState) => storeState?.employeeProfile?.dependentsCoverageList);
   const getListOfEligibleProducts = useSelector(
     (storeState) => storeState?.entities?.response?.onLoadResponseList?.getListOfEligibleProducts
   );
+
+  const getDependentList = async () => {
+  const resp = await http
+  .post(appConfig.SSP_MID_URL + '/getProcess', {
+    currentReduxState: storeFromRedux
+  }
+  ).then((resp) => {
+    const insuredsList = (resp && resp.data && resp.data._Result && resp.data._Result.contract && resp.data._Result.contract.insureds) || [];
+    if ( insuredsList.length ) {
+      dispatch(GET_DEPENDENT_LIST(insuredsList));
+    }
+});
+};
+
+  const SSNParser = (SSN) => {
+    let newSSN = SSN.replace(/\D/g, '');
+    newSSN = newSSN.replace(/^(\d{3})(\d{1,2})/, '$1-$2');
+    newSSN = newSSN.replace(/^(\d{3})-(\d{2})(.+)/, '$1-$2-$3');
+    newSSN = newSSN.substring(0, 11);
+    return newSSN;
+  };
+
+  useEffect(() => {
+    getDependentList();
+  }, []);
 
   const getDependentInfo = async (dependentBuid) => {
     const resp = await http
@@ -73,9 +109,13 @@ const EmployeeProfile = (props) => {
       }
     }
     ).then((resp) => {
+      const responseData = resp.data;
+      if ( responseData && responseData.personalInformation && responseData.personalInformation.ssn ) {
+        responseData.personalInformation.ssn = SSNParser(responseData.personalInformation.ssn);
+      }
     const data = {
       dependentBuid,
-      data: resp.data,
+      data: responseData,
     };
     dispatch(UPDATE_DEPENDENT_INFORMATION(data))
     });
@@ -93,6 +133,12 @@ const EmployeeProfile = (props) => {
   }, [dependentsList]);
 
   useEffect(() => {
+    if ( dependentsCoverageList && dependentsCoverageList.length > 0) {
+      setDependentsCoverageTable(dependentsCoverageList)
+    }
+  }, [dependentsCoverageList]);
+
+  useEffect(() => {
     // if ( Object.keys(dependentsInfo).length === dependentsList.length ) {
       const principalBuid = dataFromRedux && dataFromRedux.person && dataFromRedux.person.bUID;
       const tableData = [];
@@ -103,6 +149,7 @@ const EmployeeProfile = (props) => {
       const gender = {
         "gMale": "Male",
         "gFemale": "Female",
+        "gUndisclosed": "Undisclosed"
       };
       dependentsList && dependentsList.forEach((dependent) => {
         const dependentData = {};
@@ -122,8 +169,7 @@ const EmployeeProfile = (props) => {
           dependentData['dependentLastName'] = dependentsInfo[dependentBuid].personalInformation.lastName;
           dependentData['dependentRelationShip'] = relationship[dependent.insured.mainOwnerRelationshipToInsured];
           dependentData['dependentGender'] = gender[dependentsInfo[dependentBuid].personalInformation.gender];
-          dependentData['dependentDateOfBirth'] = dependentsInfo[dependentBuid].personalInformation.dateOfBirth;
-
+          dependentData['dependentDateOfBirth'] = moment(dependentsInfo[dependentBuid].personalInformation.dateOfBirth).format('MM-DD-YYYY');
           dependentData['data'] = {
             ...dependent,
             ...dependentsInfo[dependentBuid],
@@ -137,9 +183,32 @@ const EmployeeProfile = (props) => {
     // }
   }, [dependentsInfo, dependentsList]);
 
+  const parseContent = (formName) => {
+    const elementsToShow = [];
+    let currentContent = (displayContent && displayContent[formName]) || [];
+    if ( dependentsList.length > 1 ) {
+      currentContent = currentContent.filter(e => e !== 'dependentTitle');
+      currentContent.push('addedDependentMessage');
+    } else {
+      currentContent = currentContent.filter(e => e !== 'addedDependentMessage');
+      delete currentContent['addedDependentMessage'];
+      currentContent.push('dependentTitle');
+    }
+
+    if ( dependentAdded ) {
+      currentContent.push('addedDependentTitle');
+    } else {
+      currentContent = currentContent.filter(e => e !== 'addedDependentTitle');
+    }
+    const newContentObj = {};
+    newContentObj[formName] = uniq(currentContent);
+    setDisplayContent(newContentObj);
+  };
+
   useEffect(() => {
-    setLayoutData({ ...dataFromRedux, employeeInformation: dataFromReduxEmploymentInformation, dependentsList, dependentsInfo, dependentsTable });
-  }, [dataFromRedux, dataFromReduxEmploymentInformation, dependentsList, dependentsInfo, dependentsTable]);
+    parseContent('DependentInformation');
+    setLayoutData({ ...dataFromRedux, employeeInformation: dataFromReduxEmploymentInformation, dependentsList, dependentsInfo, dependentsTable, dependentsCoverageTable });
+  }, [dataFromRedux, dataFromReduxEmploymentInformation, dependentsList, dependentsInfo, dependentsTable, dependentsCoverageTable]);
 
   const userName = { loginName: loginuserName };
 
@@ -165,6 +234,7 @@ const EmployeeProfile = (props) => {
           APIRequestParallel(onLoadCalls, {
             additionalInformation: {
               getListOfEligibleProducts,
+              contractBuid
             },
           })
         );
@@ -215,6 +285,7 @@ const EmployeeProfile = (props) => {
     formik.setFieldValue(`${formName}.editDependentBUID`, mainId);
     if ( modalName ) {
       $(`#${modalName}`).modal('show');
+      setModalTitle("Edit Dependent");
     }
   };
 
@@ -222,8 +293,8 @@ const EmployeeProfile = (props) => {
     const resp = await http
     .post(appConfig.SSP_MID_URL + '/deleteInsured', { dependentBuid, storeFromRedux })
     .then((resp) => {
-    const data = get(resp, 'data._Result.contract.insureds', []);
-    dispatch(UPDATE_DEPENDENT_LIST(data));
+      const data = get(resp, 'data._Result.contract.insureds', []);
+      dispatch(UPDATE_DEPENDENT_LIST_REMOVE(data));
     });
   };
 
@@ -235,6 +306,7 @@ const EmployeeProfile = (props) => {
       "dependentRelationship": "SP"
     };
     $(`#${modalName}`).modal('hide');
+    setModalTitle('Add Dependent');
     // const dependentValues = formik && formik.values && formik.values[formName];
     // Object.keys(dependentValues).forEach(dependent => {
     //   const newKey = `${formName}.${dependent}`;
@@ -259,6 +331,9 @@ const EmployeeProfile = (props) => {
             deleteRecord={deleteRecord}
             editRecord={editRecord}
             onCloseModal={onCloseModal}
+            displayContent={displayContent}
+            modalTitle={modalTitle}
+            setModalTitle={setModalTitle}
           />
         </div>
       </Suspense>

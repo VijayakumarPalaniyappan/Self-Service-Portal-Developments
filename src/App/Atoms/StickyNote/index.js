@@ -1,6 +1,8 @@
 import React from 'react';
 import './styles.css';
 import Image from '../Image/';
+import { useDispatch, useSelector } from 'react-redux';
+import reducer from '../../../Store/Slices/reducer';
 /*This atom is created to display the information which contains a icon,title and list of items  */
 const StickyNote = (props) => {
   const {
@@ -21,18 +23,26 @@ const StickyNote = (props) => {
     olClass,
     notNumbered,
     MultipleTitleStyles,
+    shouldShowOnYes,
+    color,
+    borderColor,
     ...rest
   } = props;
+
+ 
   let listItem = '';
   let notes = [];
   // value.forEach(function (listItem, index) {
+    const { hideRow,isYesradioDisclosureSelected} = useSelector((storeState) => storeState.registerationError);
 
   //   notes.push(listItem);
   // });
-  let additionalClasses = hideElement ? 'hideElement' : classNameWrapper;
+  let additionalClasses = (hideElement|| (shouldShowOnYes && !isYesradioDisclosureSelected)) ? 'hideElement' : classNameWrapper;
   return (
     // <span className={'statusBadge py-1 px-2 ' + className} {...rest}>
-    <div className={!notNumbered ? 'sticky-note' + '  ' + additionalClasses :  'sticky-note mr-2  ' + additionalClasses  } hidden={hidden} >
+    // <div className={(shouldShowOnYes && !isYesradioSelected)? 'hideElement ' : ''} hidden={hidden}>
+
+    <div className={!notNumbered ? 'sticky-note' + '  ' + additionalClasses :  'sticky-note mr-2  ' + additionalClasses  } hidden={hidden}  style={{ 'background-color': color, fontSize: '0.75rem' , border: '1px solid ' + borderColor}} >
       {/** MFA */}
       {!notNumbered ? 
         <>

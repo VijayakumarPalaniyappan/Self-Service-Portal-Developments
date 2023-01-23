@@ -21,6 +21,7 @@ const Linker = (props) => {
     skipAction,
     stepKeys,
     goForward,
+    name,
     currentStep,
     formik,
     ...rest
@@ -34,18 +35,21 @@ const Linker = (props) => {
   // const { formData, goForward, goBack, cancel, steps, stepKeys } = contentData;
 
   const handleClick = (event) => {
+  
     if (props.parentButtonAction) {
+  
       props.parentButtonAction(event, props.element);
     }
     event.stopPropagation();
 
     if (props.callback) {
     }
-
     onClick && onClick(event);
 
     <Timer style={style} value="10" />;
   };
+
+
  
   let navigationCheck = navigation ? navigation : true;
   
@@ -54,7 +58,7 @@ const Linker = (props) => {
   const { formValues } = useSelector((storeState) => storeState.entities.response);
   return (
     // <div className={additionalClasses}>
-      <Link to={to} className={className} style={style} target={target} onClick={handleClick}>
+      <Link to={to} className={className} style={style} target={target} onClick={ handleClick }>
         {children}
       </Link>
     // </div>

@@ -239,3 +239,7 @@
 /* border-bottom: solid 1px #d1e0ec; */
 /* border-right: solid 1px #d1e0ec; */
 /* }  */
+
+.addedLabelColor {
+  color: #00AC41 !important;
+}

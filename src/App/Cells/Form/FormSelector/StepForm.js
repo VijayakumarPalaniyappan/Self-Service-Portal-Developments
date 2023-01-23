@@ -16,7 +16,12 @@ import { isEmpty } from 'lodash';
 import $ from 'jquery';
 import { useHistory } from 'react-router-dom';
 import { SHOW_ALERT, LOCK_CONTINUE_BUTTON } from '../../../../Store/Slices/RegisterationError';
+
+import { GET_DATA} from '../../../../Store/Slices/StepForm';
 function StepForm(props) {
+
+ 
+
   /** Created to render Back To Login link for mobile device, it is hidden in registeration screen */
   let isUserInfo = props.content.isUserInfo;
   let isRegisteration = props.content.isRegisteration;
@@ -34,14 +39,24 @@ function StepForm(props) {
 
   const { contentData, handleSubmit, currentStep, formik } = props;
   const { formData, goForward, goBack, cancel, steps, stepKeys } = contentData;
+
   const dispatch = useDispatch();
+ 
   const customizeBackBtnWidth = props.content.customizeBackBtnWidth;
   const customizeContinueBtnWidth = props.content.customizeContinueBtnWidth;
-
+  const radioSelectedValue = useSelector((storeState) => storeState?.employeeProfile?.radioSelectedValue);
   const { formValues } = useSelector((storeState) => storeState.entities.response);
+
+
+  // if(props.currentForm == "CoverageSelection"){
+  //   dispatch(GET_DATA({ productData: contentData }));
+  
+  // }
+  
   function handleCancel() {
     cancel(props.content.layout.cancelRedirect);
   }
+
   function handleBack() {
     cancel(props.content.layout.backRedirect);
   }
@@ -53,6 +68,16 @@ function StepForm(props) {
   let {  disableProductSelection } = useSelector(
     (storeState) => storeState.disableButton
   );
+
+  let {  hideFormButtons } = useSelector(
+    (storeState) => storeState.stepForm
+  );
+
+  let { hideContinueBtn, hideBackBtn } = useSelector(
+    (storeState) => storeState.stepForm
+  );
+
+
 
   function innerFormElement(currentStep) {
     let path = props.content.forms[stepKeys[currentStep]].path;
@@ -74,13 +99,18 @@ function StepForm(props) {
     console.log('modal should popup');
   };
   let showFormButton = props?.formik?.values[stepKeys[currentStep]]?.hideOptions
+  let showFormButton1 = props?.formik?.values[stepKeys[currentStep]]?.hideOptions1
+  let showBackButton = props?.formik?.values[stepKeys[currentStep]]?.continueProductButton
+
   let height = isPassword || isUserID || isRegisteration || lifeEvent ? '60vh' : '';
   /** customize screen hight to 65vh if form for Registeration, reset password, or retrieve userID, Nisreen 2022 */
   //let heightt = isPassword || isUserID || isRegisteration ? '60vh' : '';
   return (
     <React.Fragment>
       <div className="row" style={{ minHeight: height }}>
-        <div className="col-12">
+        {/* /* Add below if needed */ }
+      {/* <div className="col-12 px-0"> */}
+        <div className="col-12 ">
           {(props.content.forms[stepKeys[currentStep]] &&
             props.content.forms[stepKeys[currentStep]].innerForm &&
             innerFormElement(currentStep)) ||
@@ -153,8 +183,8 @@ function StepForm(props) {
           </div>} */}
           {/* <div className="col-sm-12 col-md-3  col-lg-3 col-xl-2 py-2"></div> */}
 
-
-          {!showFormButton && <div
+      
+          {(!showFormButton ) && <div
             className={` ${props.content?.layout?.stepButtonClasses?.goBack ||
               `col-12 offset-lg-3 col-lg-2 col-md-4 py-2 `
               }`}
@@ -163,11 +193,12 @@ function StepForm(props) {
             {/* {!props.isFirst && ( */}
             {/* <Button className="w-100" outline onClick={() => goBack(props.skipSteps)}></Button> */}
             {/* Added handleback to navigate*/}
-            {(!props.isFirst || (props?.content?.layout?.showBackButton)) && (
+            {(!props.isFirst || (props?.content?.layout?.showBackButton) ) && (
               <Button
                 isRegisteration={props.content.isRegisteration}
                 backButton={true}
                 className="w-100"
+                hidden= {hideBackBtn}
                 outline
                 backBtnWidth={customizeBackBtnWidth}
                 onClick={() => props.content.layout.backRedirect ? handleBack() : goBack(props.skipSteps)}>
@@ -201,12 +232,15 @@ function StepForm(props) {
               }`}
           >
             {/* {(!props.isLast )&& ( */}
-            {!showFormButton &&
+
+           
+            {(!showFormButton || showFormButton1)&&
               <Button
                 name={isRegisteration ? 'registerationBtn' : 'continueBtn'}
                 modalName={lifeEventModal}
                 modalPopUp={lifeEventModalPopup}
                 disabled={(props.currentForm =="ProductSelection") ? disableProductSelection : hasErrors }
+                hidden= {hideContinueBtn}
                 className="w-100"
                 type={props.isLast ? 'submit' : 'button'}
                 continueBtnWidth={customizeContinueBtnWidth}
@@ -215,6 +249,7 @@ function StepForm(props) {
                   e.preventDefault();
                   lifeEvent && handleLifeEvent() 
                   if (props.isLast) {
+             
                     if (props.finalSubmitValue) {
                       formik.setValues({
                         ...formik.values,
@@ -241,6 +276,8 @@ function StepForm(props) {
                     props.content.forms &&
                     props.content.forms
                   ) {
+                    // dispatch(GET_DATA({ data: props }));
+                  
                     if (
                       props.content.forms[stepKeys[currentStep]] &&
                       (props.content.forms[stepKeys[currentStep]].onNextApiCall ||
@@ -299,6 +336,7 @@ function StepForm(props) {
                         callAPIRequestSequential();
                       }
                     } else {
+                   
                       let goNext = props.skipAction && props.skipAction(stepKeys[currentStep], {});
                       !goNext &&
                         goForward(
@@ -316,7 +354,7 @@ function StepForm(props) {
                 }
               }
               >
-                {props.isLast
+                  {props.isLast
                   ? props.content.layout.stepButtonLabels &&
                     props.content.layout.stepButtonLabels.submit
                     ? props.content.layout.stepButtonLabels.submit

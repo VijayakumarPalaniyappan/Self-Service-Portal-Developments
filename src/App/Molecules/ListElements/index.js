@@ -36,8 +36,8 @@ const ListElements = (props) => {
   const [loadElements, setLoadElements] = useState(false);
   const [title, setTitle] = useState('');
 
-  let k = listElements.elements[0][0];
-  let elementsArray = listElements.elements;
+  // let k = listElements.elements[0][0];
+  // let elementsArray = listElements.elements;
 
   //Get the count of displaying products
   const productList = useSelector(
@@ -89,7 +89,7 @@ const ListElements = (props) => {
   const getElements = () => {
     elements.forEach((element) => {
       finalElements.push(
-        <div key={element[0].name} className={'col-12'} hidden={element[0].hidden}>
+        <div key={element[0].name} className={'form-row col-12'} hidden={element[0].hidden}>
           <Elementor
             key={element[0].name}
             element={element[0]}
@@ -113,7 +113,7 @@ const ListElements = (props) => {
 
     //list Elements
     let productLength = productList?.length;
-
+if(listElements?.elements?.length>0){
     for (let i = 0; i < productLength; i++) {
       var elementNew = listElements?.elements[0][0];
       let coveredDependent = productArray[i]?.productSelection?.coveredDependents.includes(
@@ -146,6 +146,7 @@ const ListElements = (props) => {
       finalElements.push(
         <div key={elementNew.name + i} className={'col-12'} hidden={elementNew.hidden}>
           <Elementor
+       
             key={elementNew.name + i}
             element={elementNew}
             constantsList={constantsList}
@@ -155,6 +156,7 @@ const ListElements = (props) => {
       );
 
     }
+  }
     
     return finalElements;
   };

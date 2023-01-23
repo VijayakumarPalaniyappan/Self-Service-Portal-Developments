@@ -20,9 +20,9 @@ const Modal = (props) => {
     modalHeader,
     modalId,
     modalTitle = '',
+    productSelection,
     editable,
   } = props.modelData || {};
-
   const {
     onClose = () => {},
     formName = '',
@@ -66,7 +66,7 @@ const Modal = (props) => {
                   the video won't work
                 */
                 }
-                <button type="button" className="close" data-dismiss="modal" onClick={() => onClose(modalId, formName, formik)}>
+                <button type="button" className="close" data-dismiss="modal" onClick={() => productSelection? onCloseWindow(): onClose(modalId, formName, formik)}>
                   <img
                     src={require(`../../../Assets/Images/icon_close_new.png`).default}
                     alt=""

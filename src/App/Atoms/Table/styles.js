@@ -110,4 +110,30 @@ export const Styles = createGlobalStyle`
   border-radius: 5px;
   background: #ebebeb;
 }
+
+
+
+.atomCoverageTable  {
+  border-color: #DADADA;
+}
+
+.atomCoverageTable td:last-child {
+  border-bottom-right-radius: 0.25rem;
+  font-family: NotoSansSemiBold;
+  font-size: 0.875rem;
+  text-align: right;
+  border-color: #DADADA;
+}
+.atomCoverageTableRadio  {
+  border-bottom-right-radius: 0.25rem;
+  font-family: NotoSansRegular;
+  font-size: 0.875rem;
+  text-align: center;
+  background-color: #F4F4F4;
+  border-color: #DADADA;
+}
+.coverage-data  {
+  background-color: #F9F9F9;
+  border-color: #DADADA;
+}
 `;

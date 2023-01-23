@@ -12,6 +12,7 @@ import * as Validator from '../../../Utils/Validator';
 import { getKeyValuePairs } from '../../../Utils/Helper/ValidationHelper';
 import { validationConstants } from '../../../../Common/Constants/ValidationConstants';
 import { reduxConstants } from '../../../../Common/Constants/index';
+import $ from 'jquery';
 
 const CardGenerator = (props) => {
   const {
@@ -188,6 +189,14 @@ const CardGenerator = (props) => {
     // (storeState) => storeState?.auth?.loggedUserEntity?.data?.person?.personDetails?._Result[2]
   );
 
+  const contractBuid = useSelector(
+    (storeState) =>
+      storeState?.entities?.response?.onLoadResponseList?.SearchGBPForLegalEntity?._Result[0]?.contract?.buid
+        ?.bUID
+    // (storeState) => storeState?.auth?.loggedUserEntity?.data?.person?.personDetails?._Result[2]
+  );
+
+
   useEffect(() => {
     /* useEffect to decide whether add button has to display or not*/
     const callAPI = async () => {
@@ -208,6 +217,7 @@ const CardGenerator = (props) => {
                 employeebuid: buidtemp,
                 personBuid: personBuid,
                 legalEntityBuid: legalEntityBuid,
+                contractBuid:contractBuid
               },
             },
             { loggedUserEntity }

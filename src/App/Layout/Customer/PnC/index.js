@@ -40,7 +40,7 @@ const PnC = (props) => {
           current={
             content.layout && content.layout.sectionHeader && content.layout.sectionHeader.current
           }
-          sectionElements = {content.layout && content.layout.sectionHeader && content.layout.sectionHeader.elements || []}
+          secionElements = {content.layout && content.layout.sectionHeader && content.layout.sectionHeader.elements || []}
           stpClick = {false}
           
         />

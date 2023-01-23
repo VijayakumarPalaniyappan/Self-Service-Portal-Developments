@@ -3,12 +3,13 @@ import { createSlice } from '@reduxjs/toolkit';
 const slice = createSlice({
   name: 'hideShowRow',
   initialState: {
-    dependentAddress :[],
+    dependentAddress: {},
     hideEl: false,
     readOnlyDataLine1:'',
     readOnlyEditDataLine1: [],
     readOnlyDataLine2: [],
     readOnlyEditDataLine2: [],
+    hideFields: [],
     city: '',
     state:'',
     zipCode:'',
@@ -18,18 +19,19 @@ const slice = createSlice({
   },
   reducers: {
     STORE_DEPENDENT_ADDRESS: (hideShowRow, action) => {
-      console.log(action.payload)
-      hideShowRow.dependentAddress=  action.payload;
+      hideShowRow.dependentAddress =  action.payload;
       // hideShowRow.dependentAddress.value=  action.payload.value
 
     },
+    HIDE_FIELDS: (hideShowRow, action) => {
+      hideShowRow.hideFields = action.payload;
+    },
+
     HIDE_ROW: (hideShowRow, action) => {
       hideShowRow.hideEl=  action.payload
     },
 
     STORE_LINE1: (hideShowRow, action) => {
-      console.log(action.payload)
-      console.log('inside STORE_LINE1')
       return {
         ...hideShowRow,
         readOnlyDataLine1:  action.payload,
@@ -104,6 +106,6 @@ const slice = createSlice({
 });
 
 export const {STORE_DEPENDENT_ADDRESS, HIDE_ROW, STORE_LINE1, STORE_LINE2, CLEAR_ADDRESS, STORE_CITY, STORE_STATE, STORE_ZIP_CODE,
-               STORE_EDIT_ZIP_CODE,STORE_EDIT_STATE,  STORE_EDIT_CITY,STORE_EDIT_LINE1 ,STORE_EDIT_LINE2 } = slice.actions;
+               STORE_EDIT_ZIP_CODE,STORE_EDIT_STATE,  STORE_EDIT_CITY,STORE_EDIT_LINE1 ,STORE_EDIT_LINE2, HIDE_FIELDS } = slice.actions;
 
 export default slice.reducer;

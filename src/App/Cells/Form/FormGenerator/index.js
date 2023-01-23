@@ -19,10 +19,21 @@ import Image from '../../../Atoms/Image';
 import errorFile from '../../../../Assets/Images/iconError.svg';
 import ModalContainer from '../../../Molecules/ModalContainer';
 import { useHistory } from 'react-router-dom';
+import { HIDE_CONTINUE_BUTTON, HIDE_BACK_BUTTON } from '../../../../Store/Slices/StepForm';
+
+import { SHOW_ALERT, LOCK_CONTINUE_BUTTON } from '../../../../Store/Slices/RegisterationError';
 
 const FormGenerator = (props) => {
   //const count = useSelector((state) => state.counter.count);
-  const { layoutData = {}, deleteRecord = () => { }, editRecord = () => { }, onCloseModal = () => { } } = props;
+  const {
+    layoutData = {},
+    deleteRecord = () => {},
+    editRecord = () => {},
+    onCloseModal = () => {},
+    showContent = [],
+    displayContent = {},
+    modalTitle = '',
+  } = props;
   const { mulitpleFormValidation } = useSelector((storeState) => storeState.entities.response);
   let history = useHistory();
 
@@ -33,7 +44,7 @@ const FormGenerator = (props) => {
   const [skipAndGo, setSkipAndGo] = useState([]);
   let [skipSteps, setSkipSteps] = useState([]);
   const { isSubmitLoading } = useSelector((storeState) => storeState.entities.response);
-  const { data: userAuthData } = useSelector((storeState) => storeState.auth.userAuth);
+  const { data: userAuthData, clientId: selectedClientId } = useSelector((storeState) => storeState.auth.userAuth);
 
   // setTest(authData.data)
   const [currentStep, goForward, goBack, goBackStep, checkStatus, cancel] = useFormProgress();
@@ -58,12 +69,11 @@ const FormGenerator = (props) => {
     isSearchForm: false,
     innerFormContent: {},
     style: {},
-
   });
   const { loadingCheck } = contentData;
   const [maxLength, setMaxLength] = useState();
   const [data, setData] = useState();
-
+  // const [k, setk] = useState(false);
   useEffect(() => {
     setLayoutContent(props.content);
   }, [props.content]);
@@ -98,16 +108,6 @@ const FormGenerator = (props) => {
     };
     callForms();
   }, [content.forms]);
-
-
-
-
-
-
-
-
-
-
 
   const defaultTypeValues = { bool: false, string: '' };
   const getKeyValuePairs = (elements) => {
@@ -152,10 +152,12 @@ const FormGenerator = (props) => {
 
   const dataFromRedux = useSelector((storeState) => storeState?.auth?.loggedUserEntity?.data);
 
-
   //Client Id to send ad payload for getForms
-  let clientId = useSelector((storeState) => storeState?.auth?.loggedUserEntity?.data?.personDetails?._Result[0]?.legalEntity?.identifier?.internalClientId);
-
+  let clientId = useSelector(
+    (storeState) =>
+      storeState?.auth?.loggedUserEntity?.data?.personDetails?._Result[0]?.legalEntity?.identifier
+        ?.internalClientId
+  );
 
   const getForms = async (formName) => {
     /* function to get forms from node using formData */
@@ -183,7 +185,8 @@ const FormGenerator = (props) => {
               SetContentData,
               itemKey,
               props.currentLanguage,
-              '', clientId
+              '',
+              clientId
             )
           );
         }
@@ -254,7 +257,7 @@ const FormGenerator = (props) => {
                   }
                 }
               }
-            })
+            });
           });
         }
       }
@@ -269,7 +272,6 @@ const FormGenerator = (props) => {
   let [eee, SetEee] = useState({});
 
   useEffect(() => {
-
     /* use effect to form yupper and other formik name pair */
     const updateEee = () => {
       for (let itemKey in contentData.stepKeys) {
@@ -280,7 +282,6 @@ const FormGenerator = (props) => {
           ((content.forms && content.forms[currentStep] && content.forms[currentStep].innerForm) ||
             currentStep.includes('AddInsured'))
         ) {
-
           let lnyepper = {};
           let lnValuePair = {};
           let lnValidationPair = {};
@@ -297,21 +298,17 @@ const FormGenerator = (props) => {
 
             //loops through each element
             for (let indElement in tempValidations) {
-
               // loops through the validation type: string, number, date, array
               for (let validationType in tempValidations[indElement]) {
                 let indYupper = Yup[validationType]();
 
                 // loops through the validation function: required, min, max, regex
                 for (let indValidation in tempValidations[indElement][validationType]) {
-
                   if (validationType === 'string') {
                     if (indValidation === 'required') {
                       indYupper = indYupper[indValidation](
                         tempValidations[indElement][validationType][indValidation]
                       );
-
-
                     }
                     if (indValidation === 'validationRequired') {
                       indYupper = indYupper.when(
@@ -418,7 +415,6 @@ const FormGenerator = (props) => {
             };
           });
 
-
           SetEee((prevEeee) => {
             let nameValuePairs = { ...prevEeee.nameValuePairs };
             let nameValidationPairs = { ...prevEeee.nameValidationPairs };
@@ -446,7 +442,6 @@ const FormGenerator = (props) => {
             };
           });
         } else {
-
           let elements = contentData.formsList[currentStep]
             ? contentData.formsList[currentStep].elements
             : null;
@@ -471,7 +466,6 @@ const FormGenerator = (props) => {
 
           //loops through each element
           for (let indElement in tempValidations) {
-
             // loops through the validation type: string, number, date, array
             for (let validationType in tempValidations[indElement]) {
               let indYupper = Yup[validationType]();
@@ -481,12 +475,10 @@ const FormGenerator = (props) => {
                 // string validations
 
                 if (validationType === 'string') {
-
                   if (indValidation === 'required') {
                     indYupper = indYupper[indValidation](
                       tempValidations[indElement][validationType][indValidation]
                     );
-
                   }
                   if (indValidation === 'validationRequired') {
                     indYupper = indYupper.when(
@@ -518,14 +510,10 @@ const FormGenerator = (props) => {
                   //Check if passoword and confirm password matches
 
                   if (tempValidations[indElement][validationType][indValidation][0]) {
-
                   }
 
                   if (indValidation === 'oneOf') {
-
                   }
-
-
 
                   if (indValidation === 'matches') {
                     indYupper = indYupper[indValidation](
@@ -600,13 +588,10 @@ const FormGenerator = (props) => {
               multipleTempValidations = [...multipleTempValidations, { ...mulTempValidations }];
             }
 
-
             nameValuePairs = {
               ...nameValuePairs,
               [currentStep]: isMultiple ? [...multipleTempVal] : { ...tempVals },
             };
-
-
 
             nameValidationPairs = {
               ...nameValidationPairs,
@@ -667,15 +652,19 @@ const FormGenerator = (props) => {
       props.content.layout.onSubmitApiCall &&
       // Object.keys(loggedUserEntity).length > 0
       /** Updated by Nisreen according to new structure of loggedUserEntity object */
-      loggedUserEntity && loggedUserEntity.data &&
+      loggedUserEntity &&
+      loggedUserEntity.data &&
       Object.keys(loggedUserEntity.data).length > 0
-
     ) {
-
       let onSubmitCalls = props.content.layout.onSubmitApiCall;
 
+      let callParams = { values: values, loggedUserEntity};
+      if (onSubmitCalls.length && onSubmitCalls[0]?.apiconfig?.isLoginConfiguration) {
+        callParams['additionalInfo'] = {clientId: selectedClientId}
+      }
       let apiResponse = await dispatch(
-        APIRequestParallel(onSubmitCalls, { values: values, loggedUserEntity })
+     
+        APIRequestParallel(onSubmitCalls, callParams)
       );
 
       if (apiResponse.data.message) {
@@ -711,8 +700,6 @@ const FormGenerator = (props) => {
           isStepFormSubmitted: true,
         }));
 
-
-
         setData({
           ...SetContentData,
           loadingCheck: false,
@@ -720,7 +707,6 @@ const FormGenerator = (props) => {
         });
 
         if (apiResponse.data || apiResponse.data.error) {
-
           setData(apiResponse.data);
         }
       }
@@ -738,25 +724,11 @@ const FormGenerator = (props) => {
         SetContentData,
         apiUrl
       );
-      console.log('tempData', tempData);
       if (tempData && (tempData['_Result'] || tempData['result'] || tempData.message)) {
         setData(tempData);
       }
     }
   };
-
-  /* function to usen user submit form */
-  //   console.log(SetContentData)
-  //   let tempData = await formService.submitForm(
-  //     { values: values, loggedUserEntity: loggedUserEntity },
-  //     userAuthData.access_token,
-  //     SetContentData,
-  //     apiUrl
-  //   );
-  //   if (tempData && (tempData['_Result'] || tempData['result'] || tempData.message)) {
-  //     setData(tempData);
-  //   }
-  // };
 
   //make a check before this and add the values from redux before this
   const formik = useFormik({
@@ -777,12 +749,47 @@ const FormGenerator = (props) => {
   }, [mulitpleFormValidation]);
 
   // const currentForm = content && content.layout && content.layout.formLayoutType || '';
-  const currentForm = (contentData && contentData.stepKeys && contentData.stepKeys[currentStep]) || '';
-  const formElements = (contentData && contentData.formsList && contentData.formsList[currentForm] && contentData.formsList[currentForm].elements) || [];
-  const listElements = (contentData && contentData?.formsList && contentData?.formsList[currentForm] && contentData?.formsList[currentForm]?.listElements?.elements)
-  const modals = contentData && contentData.formsList && contentData.formsList[currentForm] && contentData.formsList[currentForm].modals || contentData && contentData.formsList && contentData.formsList[currentForm] && contentData.formsList[currentForm].listElements && contentData.formsList[currentForm].listElements.modals || [];
-
+  const currentForm =
+    (contentData && contentData.stepKeys && contentData.stepKeys[currentStep]) || '';
+  const formElements =
+    (contentData &&
+      contentData.formsList &&
+      contentData.formsList[currentForm] &&
+      contentData.formsList[currentForm].elements) ||
+    [];
+  const listElements = (contentData &&
+    contentData?.formsList &&
+    contentData?.formsList[currentForm] &&
+    contentData?.formsList[currentForm]?.listElements?.elements) || ['dependentTitle'];
+  const modals =
+    (contentData &&
+      contentData.formsList &&
+      contentData.formsList[currentForm] &&
+      contentData.formsList[currentForm].modals) ||
+    (contentData &&
+      contentData.formsList &&
+      contentData.formsList[currentForm] &&
+      contentData.formsList[currentForm].listElements &&
+      contentData.formsList[currentForm].listElements.modals) ||
+    [];
   const { values = {}, errors = {}, touched = {} } = formik;
+  
+  
+
+  if (formik?.values?.CoverageSelection?.hideTableCoverage==false && currentStep == 3) {
+    dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: true }));
+    dispatch(HIDE_BACK_BUTTON({ hideBackBtn: true }));
+  }
+
+ 
+
+  if (formik?.values?.CoverageSelection?.hideTableCoverage==true && currentStep == 3) {
+    dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: true }));
+    dispatch(HIDE_BACK_BUTTON({ hideBackBtn: true }));
+  }
+
+
+
 
   const formikValues = useMemo(() => {
     return values[currentForm];
@@ -797,14 +804,17 @@ const FormGenerator = (props) => {
   }, [touched && touched[currentForm]]);
 
   const ModalComponent = useMemo(() => {
-    return modals.length > 0 && (
-      <ModalContainer
-        modals={modals}
-        formName={currentForm}
-        content={content}
-        formik={formik}
-        onCloseModal={onCloseModal}
-      />
+    return (
+      modals.length > 0 && (
+        <ModalContainer
+          modals={modals}
+          formName={currentForm}
+          content={content}
+          formik={formik}
+          onCloseModal={onCloseModal}
+          modalTitle={modalTitle}
+        />
+      )
     );
   }, [modals.length, formikValues, formikErrors, formikTouched]);
 
@@ -820,8 +830,7 @@ const FormGenerator = (props) => {
   //   console.log(errorFound);
   // }
 
-
-  // useEffect(() => { 
+  // useEffect(() => {
   //   console.log('...........after logout ')
   //   /* use effect to get forms which contains element properties */
   //   const callForms = async () => {
@@ -829,7 +838,7 @@ const FormGenerator = (props) => {
   //   };
   //   callForms();
   // }, [authData.data.length]);
-  const filename = { errorFile }
+  const filename = { errorFile };
 
   let imgSrc;
   try {
@@ -840,20 +849,21 @@ const FormGenerator = (props) => {
   const showAlert = () => {
     return (
       <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        <button type="button" class="close" data-dismiss="alert" aria-label="Close" >
-          <span aria-hidden="true" style={{ color: "#002C77", fontSize: "0.875rem", fontFamily: "NotoSansMedium" }}>CLOSE</span>
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+          <span
+            aria-hidden="true"
+            style={{ color: '#002C77', fontSize: '0.875rem', fontFamily: 'NotoSansMedium' }}
+          >
+            CLOSE
+          </span>
         </button>
         {/* <Image filename={filename} alt='alt'/> */}
-        <img
-          src={imgSrc}
-          alt='alt'
-          className='img-fluid pr-2 '
-        />
-        You have exceeded the maximum number (3) of attempts. Please contact (800)-226-3000 for further assistance..
-
+        <img src={imgSrc} alt="alt" className="img-fluid pr-2 " />
+        You have exceeded the maximum number (3) of attempts. Please contact (800)-226-3000 for
+        further assistance..
       </div>
-    )
-  }
+    );
+  };
 
   return (
     <div className="container-fluid">
@@ -864,27 +874,26 @@ const FormGenerator = (props) => {
           </div>
         </div>
       )}
-      {!props.content.hideSectionHeader &&
-
-        <div className='row'>
-
-          <SectionHeader
-            title={content?.forms && content?.forms[currentForm]?.displayName}
-            style={content.style}
-            breadcrumbs={content.breadcrumbs}
-            filename={content.filename}
-            specialHeaderWidth={content.specialHeaderWidth}
-            className={content.className} />
-
-        </div>
+      {
+        !props.content.hideSectionHeader && (
+          <div className="row">
+            <SectionHeader
+              title={content?.forms && content?.forms[currentForm]?.displayName}
+              style={content.style}
+              breadcrumbs={content.breadcrumbs}
+              filename={content.filename}
+              specialHeaderWidth={content.specialHeaderWidth}
+              className={content.className}
+            />
+          </div>
+        )
         //removed px-md-5 in stepFormWrapper class for alignment issue in MFA
       }
       <div className="row">
-
-
         <div
-          className={` col-sm-9 col-md-12  ${layout.formType === 'searchForm' ? 'searchFormWrapper' : 'stepFormWrapper '
-            } ${layout.lifeEvent === true ? 'col-lg-12' : layout.formClassName || 'col-lg-9'}`}
+          className={` col-sm-9 col-md-12  ${
+            layout.formType === 'searchForm' ? 'searchFormWrapper' : 'stepFormWrapper '
+          } ${layout.lifeEvent === true ? 'col-lg-12' : layout.formClassName || 'col-lg-9'}`}
         >
           {
             <>
@@ -913,6 +922,8 @@ const FormGenerator = (props) => {
                   listElements={listElements}
                   deleteRecord={deleteRecord}
                   editRecord={editRecord}
+                  showContent={showContent}
+                  displayContent={displayContent}
                 />
               </form>
             </>
@@ -956,9 +967,7 @@ const FormGenerator = (props) => {
             content.layout &&
             content.layout.modals &&
             content.layout.modals.map((modal) => {
-              return (
-                <Modal {...props} modelData={modal} />
-              );
+              return <Modal {...props} modelData={modal} />;
             })}
         </div>
         {(layout.showNavigation &&
@@ -969,11 +978,11 @@ const FormGenerator = (props) => {
             <div
               className={
                 contentData.apiError ||
-                  !contentData.isStepFormSubmitted ||
-                  (contentData?.stepKeys?.length &&
-                    contentData.stepKeys[currentStep] &&
-                    contentData.innerFormContent &&
-                    contentData.innerFormContent[contentData.stepKeys[currentStep]])
+                !contentData.isStepFormSubmitted ||
+                (contentData?.stepKeys?.length &&
+                  contentData.stepKeys[currentStep] &&
+                  contentData.innerFormContent &&
+                  contentData.innerFormContent[contentData.stepKeys[currentStep]])
                   ? 'col-sm-3  col-lg-3 d-none d-lg-block col-lg-pull-3 pr-3 side-content  bs-vertical-wizard'
                   : 'd-none'
               }
