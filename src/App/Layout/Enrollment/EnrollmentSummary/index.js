@@ -4,6 +4,8 @@ import classes from './styles.module.css';
 import BeneficiaryInfo from './BeneficiaryInfo';
 import DependentInformation from './DependentInfomation';
 import EmployeeProfile from './EmployeeProfile';
+import CriticalIllness from './CriticalIllness';
+import AccidentInsurance from './AccidentInsurance';
 
 
 const EnrollmentSummary = (props) => {
@@ -15,6 +17,12 @@ const EnrollmentSummary = (props) => {
             <>
                 <div className={classes.header}>{content.title}</div>
                 <div className={classes.card}>
+                <div className={classes.tableAlignment}>
+                        <AccidentInsurance />
+                    </div>
+                    <div className={classes.tableAlignment}>
+                        <CriticalIllness />
+                    </div>
                     <div className={classes.tableAlignment}>
                         <EmployeeProfile />
                     </div>

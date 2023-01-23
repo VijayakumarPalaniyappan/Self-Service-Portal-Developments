@@ -14,7 +14,7 @@
     ],
     "tables": [
         {
-            "tableId": "5",
+            "tableId": "2",
             "isMultiple": true,
             "hasActions": true,
             "mobileActionsHeader": "",

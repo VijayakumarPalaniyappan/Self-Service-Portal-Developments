@@ -1,0 +1,108 @@
+{
+    "title": "Accident Insurance",
+    "titleImage": "img_bank_info.png",
+    "tables": [
+        {
+            "tableId": "AccidentInsurance",
+            "isMultiple": true,
+            "hasActions": true,
+            "mobileActionsHeader": "",
+            "tableData": "dependentsTable",
+            "actionsStyle": {
+                "backgroundColor": "#0065AC",
+                "color": "#FFFFFF"
+            },
+            "multiConfig": {
+                "maxAdds": 6,
+                "tableHeaderStyle": {
+                    "backgroundColor": "#0065AC"
+                },
+                "tableHeader": [
+                    {
+                        "value": "COVERAGE OPTION",
+                        "id": "COVERAGEOPTION",
+                        "config": {
+                            "className": "col-6",
+                            "style": {
+                                "backgroundColor": "#0065AC",
+                                "color": "#FFFFFF"
+                            }
+                        }
+                    },
+                    {
+                        "value": "COST PER PAY PERIOD",
+                        "id": "COSTPERPAYPERIOD",
+                        "config": {
+                            "className": "col-4 text-right",
+                            "style": {
+                                "backgroundColor": "#0065AC",
+                                "color": "#FFFFFF"
+                            }
+                        }
+                    },
+                    {
+                        "value": "ANNUAL COST",
+                        "id": "ANNUALCOST",
+                        "config": {
+                            "className": "col-4 text-right",
+                            "style": {
+                                "backgroundColor": "#0065AC",
+                                "color": "#FFFFFF"
+                            }
+                        }
+                    }
+                ],
+                "tableRow": [
+                    [
+                        {
+                            "value": "Employee + Spouse",
+                            "valueType": "expression",
+                            "id": "COVERAGEOPTION"
+                        },
+                        {
+                            "value": "$10.22",
+                            "valueType": "expression",
+                            "id": "COSTPERPAYPERIOD",
+                            "className": "text-right"
+                        },
+                        {
+                            "value": "$122.64",
+                            "valueType": "expression",
+                            "id": "ANNUALCOST",
+                            "className": "text-right"
+                        }
+                    ],
+                    [
+                        {
+                            "value": "Spouse + Bruce Barret",
+                            "valueType": "expression",
+                            "id": "COVERAGEOPTION"
+                        },
+                        {
+                            "value": "$12.05",
+                            "valueType": "expression",
+                            "id": "COSTPERPAYPERIOD",
+                            "className": "text-right"
+                        },
+                        {
+                            "value": "$144.60",
+                            "valueType": "expression",
+                            "id": "ANNUALCOST",
+                            "className": "text-right"
+                        }
+                    ]
+                ],
+                "tableExpandedRow": [
+                    {
+                        "value": "tableExpandedRow 1",
+                        "id": "PRIMARYBENEFICIARY"
+                    },
+                    {
+                        "value": "tableExpandedRow 2",
+                        "id": "PERCENTAGEOFALLOCATION"
+                    }
+                ]
+            }
+        }
+    ]
+}

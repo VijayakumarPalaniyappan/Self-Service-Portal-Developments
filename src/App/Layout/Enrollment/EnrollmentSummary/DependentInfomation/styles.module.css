@@ -10,8 +10,8 @@
 }
 
 .card {
-    top: 1378px;
-    left: 48px;
+    /* top: 1378px;
+    left: 48px; */
     background: #FBFBFB 0% 0% no-repeat padding-box;
     border: 1px solid #DADADA;
     border-radius: 4px;
@@ -21,6 +21,7 @@
 .title {
     top: 1394px;
     left: 68px;
+    width: 100%;
     text-align: left;
     font-family: NotoSansRegular;
     font-size: 0.975rem;
@@ -60,4 +61,9 @@
     padding: 10px;
     margin: 10px;
     text-align: left;
+}
+
+.cardHeader {
+    padding: 15px;
+    display: flex;
 }

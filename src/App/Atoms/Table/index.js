@@ -7,13 +7,59 @@ import Checkbox from '../Checkbox';
 import Button from '../Button';
 import RadioButton from '../RadioButton';
 import { RADIO_SELECTED_VALUE } from '../../../Store/Slices/EmployeeProfile';
-
+import Linker from '../Linker';
 const Table = (props) => {
-  const { body = [], headers, hasWaiveCoverage, setOptionSelected ,optionSelected,hideElement} = props;
+  const { body = [], headers, hasWaiveCoverage, setOptionSelected, optionSelected, hideElement } = props;
   let [sortedClicked, setSortedClicked] = useState(false);
   let [rowElements, setRowElements] = useState();
   let [prevIndex, setPrevIndex] = useState(-1);
   let [selectedRows, setSelectedRows] = useState([]);
+
+  const {
+    isExpandedRows = false,
+    tableExpandedRow = [],
+    upArrow = 'sm-arrow-up.svg',
+    downArrow = 'arrow-down.svg',
+    isViewRowDetails,
+  } = props;
+
+  // State variable to keep track of all the expanded rows
+  // By default, nothing expanded. Hence initialized with empty array.
+  const [expandedRows, setExpandedRows] = useState([]);
+  // State variable to keep track which row is currently expanded.
+  const [expandState, setExpandState] = useState({});
+  let upArrowSrc;
+  let downArrowSrc;
+
+  try {
+    upArrowSrc = require(`../../../Assets/Images/${upArrow}`).default;
+  } catch (e) {
+    upArrowSrc = '';
+  };
+  try {
+    downArrowSrc = require(`../../../Assets/Images/${downArrow}`).default;
+  } catch (e) {
+    downArrowSrc = '';
+  };
+
+  const handleEpandRow = (event, id) => {
+    const currentExpandedRows = expandedRows;
+    const isRowExpanded = currentExpandedRows.includes(id);
+
+    let obj = {};
+    isRowExpanded ? (obj[id] = false) : (obj[id] = true);
+    setExpandState(prevObj => {
+      return { ...prevObj, ...obj }
+    });
+
+    // If the row is expanded, we are here to hide it. Hence remove
+    // it from the state variable. Otherwise add to it.
+    const newExpandedRows = isRowExpanded ?
+      currentExpandedRows.filter(row => row !== id) :
+      currentExpandedRows.concat(id);
+    setExpandedRows(newExpandedRows);
+  }
+
   function sortIndex(index) {
     if (index !== prevIndex) {
       body.sort(function (cellA, cellB) {
@@ -23,8 +69,8 @@ const Table = (props) => {
           return cellA[index].value > cellB[index].value
             ? 1
             : cellA[index].value < cellB[index].value
-            ? -1
-            : 0;
+              ? -1
+              : 0;
         }
       });
       setPrevIndex(index);
@@ -36,8 +82,8 @@ const Table = (props) => {
           return cellA[index].value > cellB[index].value
             ? -1
             : cellA[index].value < cellB[index].value
-            ? 1
-            : 0;
+              ? 1
+              : 0;
         }
       });
       setPrevIndex(-1);
@@ -124,9 +170,8 @@ const Table = (props) => {
         <>
           <Styles />
           <th
-            className={`header-no-wrap colHeader ${
-              (header.config && header.config.className) || ''
-            }`}
+            className={`header-no-wrap colHeader ${(header.config && header.config.className) || ''
+              }`}
             scope="col"
             style={header.config && header.config.style}
             onClick={(e) => sortIndex(headerIndex)}
@@ -190,25 +235,51 @@ const Table = (props) => {
             name={cellContent.name}
             key={cellIndex}
           >
+            {isExpandedRows && (cellIndex === 0) &&
+              (<span className='tableExpandImg' onClick={(event) => isExpandedRows && handleEpandRow(event, rowIndex)}>{
+                expandedRows.includes(rowIndex) ? (<img
+                  src={upArrowSrc}
+                  className=""
+                  alt="upArrowSrc"
+                />) : <img
+                  src={downArrowSrc}
+                  className=""
+                  alt="downArrowSrc"
+                />}</span>)}
             {tableData ? tableData : ''}
           </td>
         );
       });
       // return <tr key={rowIndex}>{cellElements}</tr>;
       return (
-        <tr className={rowClass} key={rowIndex}>
-          {cellElements}
-        </tr>
+        <>
+          <tr key={rowIndex}>
+            {cellElements}
+          </tr>
+          {isExpandedRows && (expandState[rowIndex]) && (
+            <tr><td colSpan={cellElements.length}>{tableExpandedRow[rowIndex]}</td></tr>
+          )}
+          {isViewRowDetails && (
+            <tr>
+              <td colSpan={cellElements.length}>
+                {(expandState[rowIndex]) && tableExpandedRow[rowIndex]}
+                <Button onClick={(event) => isViewRowDetails && handleEpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</Button>
+                {/* <Linker to={'/enrollment/enrollmentSummary'} onClick={(event) => isExpandedRows && handleEpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</Linker> */}
+              </td>
+            </tr>
+          )}
+        </>
       );
     });
     setRowElements(elements);
-  }, [body, sortedClicked]);
+  }, [body, sortedClicked, expandState, expandedRows]);
+
   const { tableHeaderStyle = {} } = props;
   let additionalClasses = hideElement
-  ? 'hideElement'
-  :  ``;
+    ? 'hideElement'
+    : ``;
   return (
-    <div className={additionalClasses ? additionalClasses :`table-responsive scrollbar ${props.classNameWrapper} `}>
+    <div className={additionalClasses ? additionalClasses : `table-responsive scrollbar ${props.classNameWrapper} `}>
       {/* <table className={`table atomTable ${props.className}`}> */}
       <table
         className={

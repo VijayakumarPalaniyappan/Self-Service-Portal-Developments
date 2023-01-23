@@ -136,4 +136,8 @@ export const Styles = createGlobalStyle`
   background-color: #F9F9F9;
   border-color: #DADADA;
 }
+
+.tableExpandImg{
+  margin: 10px;
+}
 `;

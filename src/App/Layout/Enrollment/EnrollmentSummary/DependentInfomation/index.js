@@ -12,8 +12,8 @@ const DependentInformation = (props) => {
             <>
                 <Banner>
                     <div className={classes.card}>
-                        <div className={classes.title}>
-                            {content.title}
+                        <div className={classes.cardHeader}>
+                            <div className={classes.title}>{content.title}</div>
                             <Button className="px-2 py-1 panel-button offset-md-8">Edit</Button>
                         </div>
                         <div>
