@@ -14,7 +14,7 @@ const DependentInformation = (props) => {
                     <div className={classes.card}>
                         <div className={classes.cardHeader}>
                             <div className={classes.title}>{content.title}</div>
-                            <Button className="px-2 py-1 panel-button offset-md-8">Edit</Button>
+                            <Button className={classes.Button}>Edit</Button>
                         </div>
                         <div>
                             {content.tables.map((table) => {

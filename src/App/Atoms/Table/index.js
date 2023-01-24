@@ -263,8 +263,7 @@ const Table = (props) => {
             <tr>
               <td colSpan={cellElements.length}>
                 {(expandState[rowIndex]) && tableExpandedRow[rowIndex]}
-                <Button onClick={(event) => isViewRowDetails && handleEpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</Button>
-                {/* <Linker to={'/enrollment/enrollmentSummary'} onClick={(event) => isExpandedRows && handleEpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</Linker> */}
+                <button type="button" className="btn btn-link" onClick={(event) => isViewRowDetails && handleEpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</button>
               </td>
             </tr>
           )}

@@ -140,4 +140,19 @@ export const Styles = createGlobalStyle`
 .tableExpandImg{
   margin: 10px;
 }
+
+.btn{
+  color: #002C77 !important;
+}
+
+.btn:focus {
+  outline: none;
+  box-shadow: none;
+  text-decoration: none;
+}
+
+.btn:hover{
+  color: #2C6EF2 !important;
+  text-decoration: none;
+}
 `;
