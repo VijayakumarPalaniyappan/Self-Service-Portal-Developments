@@ -22,7 +22,7 @@ const Table = (props) => {
     downArrow = 'arrow-down.svg',
     isViewRowDetails,
   } = props;
-
+  
   // State variable to keep track of all the expanded rows
   // By default, nothing expanded. Hence initialized with empty array.
   const [expandedRows, setExpandedRows] = useState([]);
@@ -263,8 +263,9 @@ const Table = (props) => {
             <tr>
               <td colSpan={cellElements.length}>
                 {(expandState[rowIndex]) && tableExpandedRow[rowIndex]}
-                <Button onClick={(event) => isViewRowDetails && handleEpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</Button>
-                {/* <Linker to={'/enrollment/enrollmentSummary'} onClick={(event) => isExpandedRows && handleEpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</Linker> */}
+                <button type="button" className="linkBtn" onClick={(event) => isViewRowDetails && handleEpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</button>
+                {/* <Button onClick={(event) => isViewRowDetails && handleEpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</Button> */}
+                {/* <Linker to={`/enrollment/enrollmentSummary/${rowIndex}`} onClick={(event) => isExpandedRows && handleEpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</Linker> */}
               </td>
             </tr>
           )}

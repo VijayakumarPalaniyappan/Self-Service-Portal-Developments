@@ -13,16 +13,11 @@
 }
 
 .card {
-    width: 71%;
-    top: 878px;
-    left: 48px;
     background: #FFFFFF 0% 0% no-repeat padding-box;
     border: 0px solid #5b5959;
     border-radius: 4px;
     opacity: 1;
-    padding-left: 10%;
-    padding-top: 20px;
-    padding-bottom: 20px;
+    padding: 20px;
 }
 
 .tableAlignment {
@@ -41,4 +36,41 @@
     opacity: 1;
     font-weight: bold;
     padding-left: 60px;
+}
+
+.actions {
+    display: flex;
+    margin: 15px;
+    justify-content: end;
+}
+
+.Button {
+    height: fit-content;
+    background-color: #ffffff !important;
+    color: #002C77 !important;
+    border: 1px solid #002C77 !important;
+    border-radius: 4px;
+    padding: 5px 15px;
+    opacity: 1;
+    margin: 5px;
+    margin-right: 15px;
+}
+
+.Button:hover,
+.ConfirmButton:hover {
+    color: #fff !important;
+    background: #2C6EF2 0% 0% no-repeat padding-box !important;
+    border-radius: 4px;
+    opacity: 1;
+}
+
+.ConfirmButton {
+    height: fit-content;
+    background-color: #002C77 !important;
+    color: #ffffff !important;
+    border: 1px solid #002C77 !important;
+    border-radius: 4px;
+    padding: 5px 15px;
+    opacity: 1;
+    margin: 5px;
 }

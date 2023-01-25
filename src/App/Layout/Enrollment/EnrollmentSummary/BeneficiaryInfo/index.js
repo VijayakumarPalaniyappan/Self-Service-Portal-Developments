@@ -7,6 +7,7 @@ import classes from './styles.module.css';
 const BeneficiaryInfo = (props) => {
     const { currentLanguage } = useSelector((storeState) => storeState.language);
     const content = require(`./Content/${currentLanguage}.json`);
+    const { isReadOnly = false } = props;
 
     return (
         <div>
@@ -17,7 +18,7 @@ const BeneficiaryInfo = (props) => {
                             <div key={i}>
                                 <div className={classes.cardHeader}>
                                     <div className={classes.title}>{model.title}</div>
-                                    <Button className="px-2 py-1 panel-button offset-md-8">Edit</Button>
+                                    {!isReadOnly && <Button className={classes.Button}>Edit</Button>}
                                 </div>
                                 <div>
                                     <div className={classes.collapses}>
