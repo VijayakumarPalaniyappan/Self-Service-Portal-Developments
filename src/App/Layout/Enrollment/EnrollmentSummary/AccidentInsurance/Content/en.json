@@ -22,7 +22,7 @@
                         "value": "COVERAGE OPTION",
                         "id": "COVERAGEOPTION",
                         "config": {
-                            "className": "col-6",
+                            "className": "col-6 text-wrap",
                             "style": {
                                 "backgroundColor": "#0065AC",
                                 "color": "#FFFFFF"
@@ -33,7 +33,7 @@
                         "value": "COST PER PAY PERIOD",
                         "id": "COSTPERPAYPERIOD",
                         "config": {
-                            "className": "col-4 text-right",
+                            "className": "col-4 text-right text-wrap",
                             "style": {
                                 "backgroundColor": "#0065AC",
                                 "color": "#FFFFFF"
@@ -44,7 +44,7 @@
                         "value": "ANNUAL COST",
                         "id": "ANNUALCOST",
                         "config": {
-                            "className": "col-4 text-right",
+                            "className": "col-4 text-right text-wrap",
                             "style": {
                                 "backgroundColor": "#0065AC",
                                 "color": "#FFFFFF"
@@ -57,7 +57,8 @@
                         {
                             "value": "Employee + Spouse",
                             "valueType": "expression",
-                            "id": "COVERAGEOPTION"
+                            "id": "COVERAGEOPTION",
+                            "className": "text-wrap"
                         },
                         {
                             "value": "$10.22",
@@ -76,19 +77,20 @@
                         {
                             "value": "Spouse + Bruce Barret",
                             "valueType": "expression",
-                            "id": "COVERAGEOPTION"
+                            "id": "COVERAGEOPTION",
+                            "className": "text-wrap"
                         },
                         {
                             "value": "$12.05",
                             "valueType": "expression",
                             "id": "COSTPERPAYPERIOD",
-                            "className": "text-right"
+                            "className": "text-right text-wrap"
                         },
                         {
                             "value": "$144.60",
                             "valueType": "expression",
                             "id": "ANNUALCOST",
-                            "className": "text-right"
+                            "className": "text-right text-wrap"
                         }
                     ]
                 ],

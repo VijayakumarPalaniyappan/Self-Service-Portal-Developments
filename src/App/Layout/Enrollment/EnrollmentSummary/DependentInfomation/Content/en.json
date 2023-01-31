@@ -3,7 +3,7 @@
     "titleImage": "img_bank_info.png",
     "tables": [
         {
-            "tableId": "5",
+            "tableId": "DependentInformationTable",
             "isMultiple": true,
             "hasActions": true,
             "mobileActionsHeader": "",
@@ -22,7 +22,7 @@
                         "value": "NAME",
                         "id": "dependName",
                         "config": {
-                            "className": "col-3",
+                            "className": "col-4",
                             "style": {
                                 "backgroundColor": "#0065AC",
                                 "color": "#FFFFFF"
@@ -33,7 +33,7 @@
                         "value": "RELATIONSHIP",
                         "id": "dependRelation",
                         "config": {
-                            "className": "col-3 text-left",
+                            "className": "col-4",
                             "style": {
                                 "backgroundColor": "#0065AC",
                                 "color": "#FFFFFF"
@@ -44,7 +44,7 @@
                         "value": "GENDER",
                         "id": "dependGender",
                         "config": {
-                            "className": "col-3 text-left",
+                            "className": "col-4",
                             "style": {
                                 "backgroundColor": "#0065AC",
                                 "color": "#FFFFFF"
@@ -55,7 +55,7 @@
                         "value": "DATE OF BIRTH",
                         "id": "dependDOB",
                         "config": {
-                            "className": "col-3 text-left",
+                            "className": "col-4",
                             "style": {
                                 "backgroundColor": "#0065AC",
                                 "color": "#FFFFFF"
@@ -64,48 +64,29 @@
                     }
                 ],
                 "tableRow": [
-                    [
-                        {
-                            "value": "John Barret",
-                            "valueType": "expression",
-                            "id": "dependName"
-                        },
-                        {
-                            "value": "Spouse",
-                            "valueType": "expression",
-                            "id": "dependRelation",
-                            "className": "text-left"
-                        },
-                        {
-                            "value": "Male",
-                            "valueType": "expression",
-                            "id": "dependGender",
-                            "className": "text-left"
-                        },
-                        {
-                            "value": "08/20/1976",
-                            "valueType": "expression",
-                            "id": "dependDOB",
-                            "className": "text-left"
-                        }
-                    ]
-                ],
-                "tableExpandedRow": [
                     {
-                        "value": "tableExpandedRow 1",
-                        "id": "dependName"
+                        "value": "`${data.dependName ? `${data.dependName}` : ''}`",
+                        "valueType": "expression",
+                        "id": "dependName",
+                        "className": "col-4"
                     },
                     {
-                        "value": "tableExpandedRow 2",
-                        "id": "dependRelation"
+                        "value": "`${data.dependRelation ? `${data.dependRelation}` : ''}`",
+                        "valueType": "expression",
+                        "id": "dependRelation",
+                        "className": "col-4"
                     },
                     {
-                        "value": "tableExpandedRow 2",
-                        "id": "dependGender"
+                        "value": "`${data.dependGender ? `${data.dependGender}` : ''}`",
+                        "valueType": "expression",
+                        "id": "dependGender",
+                        "className": "col-4"
                     },
                     {
-                        "value": "tableExpandedRow 2",
-                        "id": "dependDOB"
+                        "value": "`${data.dependDOB ? `${data.dependDOB}` : ''}`",
+                        "valueType": "expression",
+                        "id": "dependDOB",
+                        "className": "col-4"
                     }
                 ]
             }
