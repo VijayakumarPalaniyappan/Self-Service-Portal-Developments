@@ -37,7 +37,7 @@
                                         "value": "PRIMARY BENEFICIARY",
                                         "id": "PRIMARYBENEFICIARY",
                                         "config": {
-                                            "className": "col-4",
+                                            "className": "col-4 text-wrap",
                                             "style": {
                                                 "backgroundColor": "#0065AC",
                                                 "color": "#FFFFFF"
@@ -48,7 +48,7 @@
                                         "value": "PERCENTAGE OF ALLOCATION",
                                         "id": "PERCENTAGEOFALLOCATION",
                                         "config": {
-                                            "className": "col-4 text-right",
+                                            "className": "col-4 text-right text-wrap",
                                             "style": {
                                                 "backgroundColor": "#0065AC",
                                                 "color": "#FFFFFF"
@@ -61,7 +61,8 @@
                                         {
                                             "value": "John Barret",
                                             "valueType": "expression",
-                                            "id": "PRIMARYBENEFICIARY"
+                                            "id": "PRIMARYBENEFICIARY",
+                                            "className": "text-wrap"
                                         },
                                         {
                                             "value": "50%",
@@ -74,7 +75,8 @@
                                         {
                                             "value": "Bruce Barret",
                                             "valueType": "expression",
-                                            "id": "PRIMARYBENEFICIARY"
+                                            "id": "PRIMARYBENEFICIARY",
+                                            "className": "text-wrap"
                                         },
                                         {
                                             "value": "75%",
@@ -117,10 +119,10 @@
                                 },
                                 "tableHeader": [
                                     {
-                                        "value": "CONTINGENT BENEFICIARY",
-                                        "id": "CONTINGENTBENEFICIARY",
+                                        "value": "PRIMARY BENEFICIARY",
+                                        "id": "PRIMARYBENEFICIARY",
                                         "config": {
-                                            "className": "col-4",
+                                            "className": "col-4 text-wrap",
                                             "style": {
                                                 "backgroundColor": "#0065AC",
                                                 "color": "#FFFFFF"
@@ -131,7 +133,7 @@
                                         "value": "PERCENTAGE OF ALLOCATION",
                                         "id": "PERCENTAGEOFALLOCATION",
                                         "config": {
-                                            "className": "col-4 text-right",
+                                            "className": "col-4 text-right text-wrap",
                                             "style": {
                                                 "backgroundColor": "#0065AC",
                                                 "color": "#FFFFFF"
@@ -144,7 +146,8 @@
                                         {
                                             "value": "John Barret",
                                             "valueType": "expression",
-                                            "id": "PRIMARYBENEFICIARY"
+                                            "id": "PRIMARYBENEFICIARY",
+                                            "className": "text-wrap"
                                         },
                                         {
                                             "value": "50%",
@@ -157,7 +160,8 @@
                                         {
                                             "value": "Bruce Barret",
                                             "valueType": "expression",
-                                            "id": "PRIMARYBENEFICIARY"
+                                            "id": "PRIMARYBENEFICIARY",
+                                            "className": "text-wrap"
                                         },
                                         {
                                             "value": "75%",

@@ -8,6 +8,7 @@ import AccidentInsurance from './AccidentInsurance';
 import classes from './styles.module.css';
 import { Button } from '../../../Atoms';
 import { useHistory } from 'react-router-dom';
+import TotalCost from './TotalCost';
 
 
 const EnrollmentSummary = (props) => {
@@ -26,6 +27,7 @@ const EnrollmentSummary = (props) => {
                 <div className={classes.tableAlignment}>
                     <AccidentInsurance isReadOnly={isReadOnly} />
                     <CriticalIllness isReadOnly={isReadOnly} />
+                    <TotalCost />
                 </div>
                 <div className={classes.tableAlignment}>
                     <EmployeeProfile isReadOnly={isReadOnly} />

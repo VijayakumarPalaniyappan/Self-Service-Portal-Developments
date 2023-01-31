@@ -14,7 +14,7 @@
     ],
     "tables": [
         {
-            "tableId": "2",
+            "tableId": "EmployeeTable",
             "isMultiple": true,
             "hasActions": true,
             "mobileActionsHeader": "",
@@ -32,7 +32,7 @@
                         "value": "NAME",
                         "id": "empName",
                         "config": {
-                            "className": "col-3",
+                            "className": "col-4",
                             "style": {
                                 "backgroundColor": "#0065AC",
                                 "color": "#FFFFFF"
@@ -43,7 +43,7 @@
                         "value": "ADDRESS",
                         "id": "empAddress",
                         "config": {
-                            "className": "col-3 text-left",
+                            "className": "col-4",
                             "style": {
                                 "backgroundColor": "#0065AC",
                                 "color": "#FFFFFF"
@@ -54,7 +54,7 @@
                         "value": "PHONE NUMBER",
                         "id": "empPhone",
                         "config": {
-                            "className": "col-2 text-left",
+                            "className": "text-wrap",
                             "style": {
                                 "backgroundColor": "#0065AC",
                                 "color": "#FFFFFF"
@@ -65,7 +65,7 @@
                         "value": "EMAIL",
                         "id": "empEmail",
                         "config": {
-                            "className": "col-2 text-left",
+                            "className": "",
                             "style": {
                                 "backgroundColor": "#0065AC",
                                 "color": "#FFFFFF"
@@ -76,7 +76,7 @@
                         "value": "PREFERRED CONTACT METHOD",
                         "id": "empContact",
                         "config": {
-                            "className": "col-2 text-left",
+                            "className": "text-wrap",
                             "style": {
                                 "backgroundColor": "#0065AC",
                                 "color": "#FFFFFF"
@@ -85,37 +85,36 @@
                     }
                 ],
                 "tableRow": [
-                    [
-                        {
-                            "value": "Ann Barret",
-                            "valueType": "expression",
-                            "id": "empName"
-                        },
-                        {
-                            "value": "1001 Timberlane Road Denver CO 80014",
-                            "valueType": "expression",
-                            "id": "empAddress",
-                            "className": "text-left"
-                        },
-                        {
-                            "value": "(617)989-0104",
-                            "valueType": "expression",
-                            "id": "empPhone",
-                            "className": "text-left"
-                        },
-                        {
-                            "value": "annbarret@gmail.com",
-                            "valueType": "expression",
-                            "id": "empEmail",
-                            "className": "text-left"
-                        },
-                        {
-                            "value": "Email",
-                            "valueType": "expression",
-                            "id": "empContact",
-                            "className": "text-left"
-                        }
-                    ]
+                    {
+                        "value": "`${data.empName ? `${data.empName}` : ''}`",
+                        "valueType": "expression",
+                        "id": "empName",
+                        "className": "col-4 text-wrap"
+                    },
+                    {
+                        "value": "`${data.empAddress ? `${data.empAddress}` : ''}`",
+                        "valueType": "expression",
+                        "id": "empAddress",
+                        "className": "col-4 text-wrap"
+                    },
+                    {
+                        "value": "`${data.empPhone ? `${data.empPhone}` : ''}`",
+                        "valueType": "expression",
+                        "id": "empPhone",
+                        "className": ""
+                    },
+                    {
+                        "value": "`${data.empEmail ? `${data.empEmail}` : ''}`",
+                        "valueType": "expression",
+                        "id": "empEmail",
+                        "className": "text-wrap"
+                    },
+                    {
+                        "value": "`${data.empContact ? `${data.empContact}` : ''}`",
+                        "valueType": "expression",
+                        "id": "empContact",
+                        "className": "text-wrap"
+                    }
                 ],
                 "tableExpandedRow": [
                     {
