@@ -65,6 +65,7 @@ const Input = (props) => {
     elementsAfter,
     shouldShowOnYes,
     disableFutureDates = false,
+    manualDate = true,
   } = props;
   const dispatch = useDispatch();
   let {
@@ -81,11 +82,17 @@ const Input = (props) => {
     elementToCheck,
   } = useSelector((storeState) => storeState.registeration);
   const { hideRow,isYesradioSelected} = useSelector((storeState) => storeState.registerationError);
+
+  const policyRadioChecked =useSelector((storeState) => storeState.registerationError.policyRadioClicked);
+  const coverageRadioChecked =useSelector((storeState) => storeState.registerationError.coverageRadioClicked);
   const {
     hideEl,
     dependentAddress,
     hideFields,
   } = useSelector((storeState) => storeState.hideShowRow);
+  // const radioSelectedValue = useSelector(
+  //   (storeState) => storeState?.employeeProfile?.radioSelectedValue
+  // );
   let tempVal;
   tempVal = codeValue || value;
 
@@ -106,7 +113,7 @@ const Input = (props) => {
   const [inputVal, setInputVal] = useState('');
   const [inputrEADoNLY, setInputReadOnly] = useState('');
   const [payloadArray, setPayloadArray] = useState('');
-
+  const [formattedSSN, setformattedSSN] = useState('');
   /** Flag for edit operation */
   let delOrBackspace;
 
@@ -180,10 +187,20 @@ const Input = (props) => {
   const handleFocus = () => {
     setFocused(true);
   };
-
+  let shouldLimitMobileLength = props.format === 'phoneNumber' || 
+                                props.name === 'EmployeeProfile.personalPhone' ;
+                              
+  let shouldLimitSSNLength = props.name === 'EmployeeValidationForgotUserID.SSN' || 
+                            props.name === 'EmployeeValidation.SSN' || 
+                            props.name==='DependentInformation.SSN' ;                              
   /** Capture delete(46)/backspace(8) keys */
   const handleKeyDown = (event) => {
-    if (props.format === 'phoneNumber' || props.name === 'EmployeeProfile.personalPhone') {
+    if (props.format === 'phoneNumber' || 
+    props.name === 'EmployeeProfile.personalPhone' ||
+    props.name === 'EmployeeValidationForgotUserID.SSN' || 
+    props.name === 'EmployeeValidation.SSN' || 
+    props.name==='DependentInformation.SSN'
+    ) {
       delOrBackspace = formatHelper.isDeleteOrBackspace(event);
     }
   };
@@ -204,16 +221,41 @@ const Input = (props) => {
     /** if input is for  mobile number then call phone formatter function */
     // if (props.name == 'MultiFactorAuthentication.mobileNumber')
     if (
-      (props.format == 'phoneNumber' || props.name === 'EmployeeProfile.personalPhone') &&
+      (props.format === 'phoneNumber' || props.name === 'EmployeeProfile.personalPhone') &&
       event.target.value.length <= 14
     ) {
-      dispatch(DISABLE_PROCESS({ disabled: false }));
+      //dispatch(DISABLE_PROCESS({ disabled: false })); commented by Nisreen 02-01-23
 
       let caret = event.target.selectionStart;
       let shouldCursorJump;
-      setformattedPhoneNumber(formatHelper.getFormatPhoneNumber(event.target.value));
+      // setformattedPhoneNumber(formatHelper.getFormatPhoneNumber(event.target.value));
 
       const element = event.target;
+      window.requestAnimationFrame(() => {
+        shouldCursorJump = formatHelper.shouldCursorJump(isEdit, event)
+      //   /**Determine if cursor need to jump/not if delete/backspace pressed*/
+        if(!delOrBackspace) {
+          /** 1(234)567 8910 => handle 234 */
+          if(formatHelper.handleMobileSecondGroup(event,shouldCursorJump ) )
+          {
+            element.selectionStart = caret ;
+            element.selectionEnd   = caret ;
+          };
+
+      //     /** 1(234)567 8910 => handle 567 */
+          if(formatHelper.handleMobileThirdGroup(event,shouldCursorJump ) )
+          {
+             element.selectionStart = caret  + 3;
+             element.selectionEnd   = caret + 3
+          };
+        }
+        else
+        {
+          element.selectionStart = caret;
+          element.selectionEnd   = caret;
+        }
+      });
+      setformattedPhoneNumber(formatHelper.getFormatPhoneNumber(event.target.value));
       //formatHelper.controlCursorForMobile(event, delOrBackspace, isEdit)
       /**Use window animation frame to control cursor position not needed right now, keep for future  */
       // window.requestAnimationFrame(() => {
@@ -242,6 +284,40 @@ const Input = (props) => {
       // });
     }
 
+
+    if (( props.name === 'EmployeeValidationForgotUserID.SSN' || 
+          props.name === 'EmployeeValidation.SSN' || 
+          props.name==='DependentInformation.SSN')  &&
+    event.target.value.length <= 11) {
+     let caret = event.target.selectionStart;
+     let shouldCursorJump;
+     setformattedSSN(formatHelper.getFormatSSN(event.target.value));
+     const element = event.target;
+     window.requestAnimationFrame(() => {
+       shouldCursorJump = formatHelper.shouldCursorJumpSSN(isEdit, event)
+     //   /**Determine if cursor need to jump/not if delete/backspace pressed*/
+       if(!delOrBackspace) {
+         /** 1(234)567 8910 => handle 234 */
+         if(formatHelper.handleSSNSecondGroup(event,shouldCursorJump ) )
+         {
+           element.selectionStart = caret ;
+           element.selectionEnd   = caret ;
+         };
+
+     //     /** 1(234)567 8910 => handle 567 */
+         if(formatHelper.handleSSNThirdGroup(event,shouldCursorJump ) )
+         {
+            element.selectionStart = caret  + 3;
+            element.selectionEnd   = caret + 3
+         };
+       }
+       else
+       {
+         element.selectionStart = caret;
+         element.selectionEnd   = caret;
+       }
+     });
+   }
     /** Disable/enable submit code button in registeration */
 
     /** Name should be replaced by flag */
@@ -279,6 +355,8 @@ const Input = (props) => {
       id === 'MFAForgotPassword.securityCode'
     )
       setInputVal(event.target.value);
+
+     
   };
 
   const handleBlur = (event) => {
@@ -331,7 +409,10 @@ const Input = (props) => {
     }
     const radioSelectedValue = useSelector(
       (storeState) => storeState?.employeeProfile?.radioSelectedValue
-    );
+    ); 
+    //MOVED TO TOP - line 93 BY NISREEN
+
+   
   const maxDate = disableFutureDates ? new Date().toISOString().slice(0, 10) : '';
   return (
     <>
@@ -339,8 +420,10 @@ const Input = (props) => {
   {/* <div className={(shouldShowOnYes && !isYesradioSelected) ? 'hideElement ' : 'floatingLabel  ' + additionalClasses } hidden={hidden}> */}
   {/* <div className={((shouldShowOnYes && !isYesradioSelected) || (radioSelectedValue=='Waive' || radioSelectedValue == -1) )? 'hideElement ' + additionalClasses : 'floatingLabel  '+ additionalClasses} hidden={hidden}> */}
   {/* <div className={((shouldShowOnYes && !isYesradioSelected) || (radioSelectedValue=='Waive' || radioSelectedValue == -1) )? 'hideElement ' : ''} hidden={hidden}> */}
-  <div className={shouldShowOnYes? (( !isYesradioSelected) || ((radioSelectedValue=='Waive' || radioSelectedValue == -1) ))?'hideElement ' + additionalClasses :'floatingLabel '+ additionalClasses: '' } hidden={hidden}>
-       {hideEl &&
+  {/* <div className={shouldShowOnYes? (( !isYesradioSelected) || !coverageRadioChecked || !coverageRadioChecked|| ((radioSelectedValue=='Waive' || radioSelectedValue == -1) ))?'hideElement ' + additionalClasses :'floatingLabel '+ additionalClasses: '' } hidden={hidden}> */}
+  <div className={shouldShowOnYes?  (!(coverageRadioChecked || policyRadioChecked) || ((radioSelectedValue=='Waive' || radioSelectedValue == -1)))  ?'hideElement ' + additionalClasses :'floatingLabel '+ additionalClasses: '' } hidden={hidden}>
+
+    {hideEl &&
       (
         (id === 'DependentInformation.dependentAddressLine1' && dependentAddress.line1)||
         (id === 'DependentInformation.dependentAddressLine2') ||
@@ -396,7 +479,8 @@ const Input = (props) => {
               type={type}
               max={maxDate}
               onBlur={handleBlur}
-              value={!shouldClearOnReset ? formattedPhoneNumber || value : inputVal}
+              // value={!shouldClearOnReset ? formattedPhoneNumber || value : inputVal}
+              value={!shouldClearOnReset ? formattedPhoneNumber || formattedSSN || value : inputVal}
               required={required || requiredValidation}
               disabled={disabled}
               placeholder={placeholder}
@@ -407,7 +491,9 @@ const Input = (props) => {
               }
               data-testid={id}
               style={{ borderColor: ivalidIn }}
-              onKeyDown={handleKeyDown}
+              onKeyDown={!manualDate ? (e) => e.preventDefault() : handleKeyDown}
+              maxLength={shouldLimitMobileLength ? 14 : shouldLimitSSNLength ? 11 : ''}
+
             />
           </div>
         ) : (
@@ -443,7 +529,8 @@ const Input = (props) => {
                 type={type}
                 onBlur={handleBlur}
                 onFocus={handleFocus}
-                value={!shouldClearOnReset ? formattedPhoneNumber || value : inputVal}
+                // value={!shouldClearOnReset ? formattedPhoneNumber || value : inputVal}
+                value={!shouldClearOnReset ? formattedPhoneNumber || formattedSSN || value : inputVal}
                 required={required || requiredValidation}
                 disabled={disabled}
                 placeholder={placeholder}
@@ -455,6 +542,7 @@ const Input = (props) => {
                 data-testid={id}
                 style={{ borderColor: ivalidIn }}
                 onKeyDown={handleKeyDown}
+                maxLength={shouldLimitMobileLength ? 14 : shouldLimitSSNLength ? 11 : ''}
               />
             )}
           </>

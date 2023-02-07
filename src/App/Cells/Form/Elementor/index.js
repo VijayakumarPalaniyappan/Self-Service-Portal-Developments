@@ -28,13 +28,13 @@ import Video from '../../../Atoms/Video';
 import useFormProgress from '../FormGenerator/UseFormProgress';
 import { HIDE_CONTINUE_BUTTON, HIDE_BACK_BUTTON } from '../../../../Store/Slices/StepForm';
 import DependentCollapse from '../../../Atoms/DependentCollapse';
+import ProductTable from '../../../Molecules/ProductTable';
 // import {  useSelector } from 'react-redux';
 // const { contentData, handleSubmit, currentStep, formik } = props;
 // const { formData, goForward, goBack, cancel, steps, stepKeys } = contentData;
 // import Collapse from '../../../Atoms/Collapse';
 
-
-import {STORE_DEPENDENT_ADDRESS, HIDE_ROW} from '../../../../Store/Slices/HideShowRow'
+import { STORE_DEPENDENT_ADDRESS, HIDE_ROW } from '../../../../Store/Slices/HideShowRow';
 import {
   APIRequestParallel,
   APIRequestSequential,
@@ -92,7 +92,7 @@ import {
   ListItem,
   Line,
   Section,
-  FileUpload
+  FileUpload,
 } from '../../../Atoms';
 
 import InputColor from '../../../Atoms/InputColor';
@@ -100,6 +100,7 @@ import InputColor from '../../../Atoms/InputColor';
 import { getValueFromKeyString } from '../../../Utils/Helper/GetValueFromKeyString';
 import { indexOf } from 'lodash';
 import { isEmpty, get } from 'lodash';
+
 
 const Elementor = (props) => {
   const {
@@ -116,28 +117,50 @@ const Elementor = (props) => {
     innerFormName,
     showContent = [],
     contentData,
-  
-    editRecord = () => {},
-    deleteRecord = () => {},
+
+    editRecord = () => { },
+    deleteRecord = () => { },
     displayContent = {},
   } = props;
 
-
- 
-
   // const [currentStep, setCurrentStep] = useState(0);
-const [visitedStep, setVisitedStep] = useState(0);
-const [completedSteps, setCompletedSteps] = useState([]);
+  const [visitedStep, setVisitedStep] = useState(0);
+  const [completedSteps, setCompletedSteps] = useState([]);
 
-const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfile?.radioSelectedValue);
-  
+  const formDataFromRedux = useSelector(
+    (storeState) => storeState?.employeeProfile?.radioSelectedValue
+  );
+  const { disableAnswersRadioStatus = false, disableAll = null, skipProduct = null, DependentInformation, eligibilityMessages = [] } = useSelector((storeState) => storeState.insuredInfo);
+  let len = eligibilityMessages.filter((arr) => arr.includes('No')).length;
+  let test;
+  // useEffect(() => {
+
+
+  // }, [DependentInformation[0]?.eligibleForCoverage===false]);
+  for (let i = 0; i < len.length; i++)
+    eligibilityMessages.filter((arr) => arr.slice(0, 1) === String(i) && arr.includes('No') ? test[i] = 1 : '')
+  let temp = (eligibilityMessages[0])
+  let empNotEligible = temp && temp[0] && temp[0].includes('No')
+  // element.name === "continueProductButton" && eligibilityMessages && eligibilityMessages[0] && alert("e : " + len)
   const reduxFunctions = {
-    "UPDATE_DEPENDENT_LIST": UPDATE_DEPENDENT_LIST,
-    "STORE_IN_REDUX": STORE_IN_REDUX
+    UPDATE_DEPENDENT_LIST: UPDATE_DEPENDENT_LIST,
+    STORE_IN_REDUX: STORE_IN_REDUX,
   };
 
-  const radioSelectedValue = useSelector((storeState) => storeState?.employeeProfile?.radioSelectedValue);
+  const radioSelectedValue = useSelector(
+    (storeState) => storeState?.employeeProfile?.radioSelectedValue
+  );
+  const radioSelectedValueIDTheft = useSelector(
+    (storeState) => storeState?.employeeProfile?.radioSelectedValueIDTheft
+  );
+  const radioSelectedValueLegalCoverage = useSelector(
+    (storeState) => storeState?.employeeProfile?.radioSelectedValueLegalCoverage
+  );
+  const radioSelectedValueTravel = useSelector(
+    (storeState) => storeState?.employeeProfile?.radioSelectedValueTravel
+  );
 
+  const currentStep = useSelector((storeState) => storeState.stepForm.currentStep);
   const [isEdit, setEdit] = useState(false);
   let { counter } = props;
   if (!useConter) counter = editKey;
@@ -159,7 +182,7 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
   //   this.props.history.push(path);
   // }
 
-  let apiCall = () => {};
+  let apiCall = () => { };
 
   let disabled = false;
   let dynamicButtons = [];
@@ -176,6 +199,7 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
   );
   let formikFromRedux = useSelector((storeState) => storeState.hideShowRow.dependentAddress);
   let currentReduxState = useSelector((storeState) => storeState);
+  const employeeProfile = useSelector((storeState) => storeState.employeeProfile.employeeProfile);
   const hasErrors = !isEmpty(formik && formik.errors && formik?.errors[formName]);
   let handleChange = (e) => {
     if (!formik) setTempValue(e.target.value);
@@ -305,6 +329,10 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
   const handleConfigureThemeChange = (event) => {
     dispatch(CONFIGURE_THEME(event.target.value));
   };
+  //Handle temporary scenarios - insured section
+  const handleScenarioChange = (event) => {
+    //dispatch(CONFIGURE_THEME(event.target.value));
+  };
 
   //Handle Sign out
   const handleSignOut = (e, element) => {
@@ -376,7 +404,7 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
       result[element.displayConfigInfo.takenFrom] &&
       result[element.displayConfigInfo.takenFrom][props.mulitpleIndex] &&
       result[element.displayConfigInfo.takenFrom][props.mulitpleIndex][
-        element.displayConfigInfo.field
+      element.displayConfigInfo.field
       ] != (formik && formik.values[formName][element.displayConfigInfo.field])
     ) {
       return '';
@@ -402,11 +430,11 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
 
       isRequiredValidation =
         formik &&
-        formik.errors &&
-        formik.errors[formName] &&
-        formik.errors[formName][innerFormName] &&
-        formik.errors[formName][innerFormName][counter] &&
-        formik.errors[formName][innerFormName][counter][element.name]
+          formik.errors &&
+          formik.errors[formName] &&
+          formik.errors[formName][innerFormName] &&
+          formik.errors[formName][innerFormName][counter] &&
+          formik.errors[formName][innerFormName][counter][element.name]
           ? true
           : false;
       elementId = elementName;
@@ -420,10 +448,10 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
         formik.values[formName][innerFormName][element.name];
       isRequiredValidation =
         formik &&
-        formik.errors &&
-        formik.errors[formName] &&
-        formik.errors[formName][innerFormName] &&
-        formik.errors[formName][innerFormName][element.name]
+          formik.errors &&
+          formik.errors[formName] &&
+          formik.errors[formName][innerFormName] &&
+          formik.errors[formName][innerFormName][element.name]
           ? true
           : false;
       elementId = elementName;
@@ -433,11 +461,14 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
         : `${formName}.${element.name}`;
       elementValue = isMultiple
         ? formik &&
-          formik.values &&
-          formik.values[formName] &&
-          formik.values[formName][counter] &&
-          formik.values[formName][counter][element.name]
-        : formik && formik.values && formik.values[formName] && formik.values[formName][element.name];
+        formik.values &&
+        formik.values[formName] &&
+        formik.values[formName][counter] &&
+        formik.values[formName][counter][element.name]
+        : formik &&
+        formik.values &&
+        formik.values[formName] &&
+        formik.values[formName][element.name];
 
       elementId = isMultiple
         ? `${formName}[${counter}].${element.name}`
@@ -450,9 +481,12 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
           formik.errors[formName][counter][element.name]
           ? true
           : false
-        : formik && formik.errors && formik.errors[formName] && formik.errors[formName][element.name]
-        ? true
-        : false;
+        : formik &&
+          formik.errors &&
+          formik.errors[formName] &&
+          formik.errors[formName][element.name]
+          ? true
+          : false;
     }
 
     if (element.valueConfig) {
@@ -529,6 +563,7 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
             {' '}
           </PanelSideHeader>
         );
+      case 'productTable': return (<ProductTable elements={element.elements} id={element.id} value={element.value} />);
       case 'readOnly':
         return (
           <ReadOnly
@@ -739,8 +774,7 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
             element={element}
             name={elementId}
             hideElement={serviceHelper.hideElement(element, formik, formName)}
-
-            disabled={disabled?disabled :element.disabled}
+            disabled={disabled ? disabled : element.disabled}
             rows={element.rows}
             // value={elementValue}
             value={element.value ? element.value : elementValue ? elementValue : props.value}
@@ -761,7 +795,7 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
           ></TextArea>
         );
 
-        case 'section':
+      case 'section':
         return (
           <Section
             {...props}
@@ -771,9 +805,12 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
             label={element.label}
             element={element}
             name={elementId}
+            divScroll={element.divScroll}
             hideElement={serviceHelper.hideElement(element, formik, formName)}
-
-            disabled={disabled?disabled :element.disabled}
+            link={element.link}
+            linkText={element.linkText}
+            disabled={disabled ? disabled : element.disabled}
+            scroll={element.scroll}
             rows={element.rows}
             // value={elementValue}
             value={element.value ? element.value : elementValue ? elementValue : props.value}
@@ -830,12 +867,12 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
               !disabled
                 ? elementValue
                 : element.selectType === 'language'
-                ? { currentLanguage }
-                : element.selectType === 'theme'
-                ? { currentTheme }
-                : ''
+                  ? { currentLanguage }
+                  : element.selectType === 'theme'
+                    ? { currentTheme }
+                    : ''
             }
-            onClick={(e) => {}}
+            onClick={(e) => { }}
             onChange={(e) => {
               if (element.selectType === 'language') {
                 handleLanguageChange(e);
@@ -849,6 +886,9 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
 
               if (element.selectType === 'configureTheme') {
                 handleConfigureThemeChange(e);
+              }
+              if (element.selectType === 'changeScenario') {
+                handleScenarioChange(e);
               }
               if (formik) {
                 formik.handleChange(e);
@@ -870,22 +910,22 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
               element.populateFormData
                 ? serviceHelper.getFormDataList(formik, element)
                 : element.options
-                ? element.options
-                : constantsList[element.optionsname]
-                ? constantsList[element.optionsname]
-                : // : element.optionKind &&
-                //   divisionOptions[element.optionKind] &&
-                //   divisionOptions[element.optionKind].options
-                // ? divisionOptions[element.optionKind].options
-                element.selectType === 'language'
-                ? availableLanguages
-                : element.selectType === 'theme'
-                ? availableThemes
-                : element.selectType === 'updateTheme'
-                ? availableThemes
-                : element.selectType === 'configureTheme'
-                ? availableThemes
-                : []
+                  ? element.options
+                  : constantsList[element.optionsname]
+                    ? constantsList[element.optionsname]
+                    : // : element.optionKind &&
+                    //   divisionOptions[element.optionKind] &&
+                    //   divisionOptions[element.optionKind].options
+                    // ? divisionOptions[element.optionKind].options
+                    element.selectType === 'language'
+                      ? availableLanguages
+                      : element.selectType === 'theme'
+                        ? availableThemes
+                        : element.selectType === 'updateTheme'
+                          ? availableThemes
+                          : element.selectType === 'configureTheme'
+                            ? availableThemes
+                            : []
             }
             {...props}
           />
@@ -908,10 +948,10 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
               element.defaultValue
                 ? element.defaultValue
                 : // : element.optionKind &&
-                  //   divisionOptions[element.optionKind] &&
-                  //   divisionOptions[element.optionKind].options
-                  // ? divisionOptions[element.optionKind].options[0].value
-                  ''
+                //   divisionOptions[element.optionKind] &&
+                //   divisionOptions[element.optionKind].options
+                // ? divisionOptions[element.optionKind].options[0].value
+                ''
             }
             selectedValue={elementValue ? elementValue : tempValue}
             onChange={(e) => {
@@ -952,25 +992,26 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
               element.populateDataConfig
                 ? serviceHelper.generateDataList(formik, element.populateDataConfig)
                 : element.options
-                ? element.options
-                : constantsList[element.optionsname]
-                ? constantsList[element.optionsname]
-                : // : element.optionKind &&
-                //   divisionOptions[element.optionKind] &&
-                //   divisionOptions[element.optionKind].options
-                // ? divisionOptions[element.optionKind].options
-                element.selectType === 'language'
-                ? availableLanguages
-                : element.selectType === 'theme'
-                ? availableThemes
-                : element.selectType === 'updateTheme'
-                ? availableThemes
-                : element.selectType === 'configureTheme'
-                ? availableThemes
-                : []
+                  ? element.options
+                  : constantsList[element.optionsname]
+                    ? constantsList[element.optionsname]
+                    : // : element.optionKind &&
+                    //   divisionOptions[element.optionKind] &&
+                    //   divisionOptions[element.optionKind].options
+                    // ? divisionOptions[element.optionKind].options
+                    element.selectType === 'language'
+                      ? availableLanguages
+                      : element.selectType === 'theme'
+                        ? availableThemes
+                        : element.selectType === 'updateTheme'
+                          ? availableThemes
+                          : element.selectType === 'configureTheme'
+                            ? availableThemes
+                            : []
             }
             {...props}
             value={elementValue ? elementValue : props.value ? props.value : tempValue}
+            currentStep={currentStep}
           />
         );
 
@@ -1033,6 +1074,7 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
             radioAdditionalClasses={element.radioAdditionalClasses}
             forRegisteration={element.forRegisteration}
             noNeedAstrik={element.noNeedAstrik}
+            currentStep={currentStep}
           />
         );
 
@@ -1056,7 +1098,7 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
             outline={element.outline}
             data-dismiss={element['data-dismiss']}
             name={elementId}
-            disabled={element.buttonType && hasErrors || element.disabled}
+            disabled={(element.buttonType && hasErrors) || element.disabled}
             modalName={element.modalName}
             formik={formik}
             formName={formName}
@@ -1065,64 +1107,153 @@ const formDataFromRedux = useSelector((storeState) => storeState?.employeeProfil
             shouldCallTimer={element.shouldCallTimer}
             timer={element.timer}
             backButton={true}
-            
             iconButton={element.iconButton}
             buttonPurpose={element.buttonPurpose}
             onClickApiCall={element.onClickApiCall}
             shouldHideOnEdit={element.shouldHideOnEdit}
             shouldSetAnswersRadio={element.shouldSetAnswersRadio}
-            onClick={() => {
-              if(element.name == "backProductButton"){
-             
-              dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
-                    dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
-           
-                let skipSteps
-                props.contentData.goBack()
+            onClick={(e, notEligible) => {
+              if (element.name == 'backProductButton') {
+                dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
+                dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
+
+                let skipSteps;
+                props.contentData.goBack();
               }
 
-              if(element.name == "continueFormButton"){
-             
-                  dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
-                  dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
-                  props.contentData.goForward( 3,
-                    props.content,
-                    formik.dirty,
-                    formik.errors,
-                    formik.setTouched,
-                    formik.touched,
-                    formik.formValues,
-                    props.skipSteps)
-                }
+              if (element.name == 'continueFormButton') {
+                dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
+                dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
+                props?.contentData?.goForward(
+                  3,
+                  props.content,
+                  formik.dirty,
+                  formik.errors,
+                  formik.setTouched,
+                  formik.touched,
+                  formik.formValues,
+                  props.skipSteps
+                );
+              }
 
-                if(element.name == "continueTableCoverageButton" && radioSelectedValue =="Waive"){
-                 
-                
-                    dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
-                    dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
-                    props.contentData.goForward( 3,
-                      props.content,
-                      formik.dirty,
-                      formik.errors,
-                      formik.setTouched,
-                      formik.touched,
-                      formik.formValues,
-                      props.skipSteps)
-                  }
+              if (
+                (element.name == 'continueTableCoverageButton' &&
+                  radioSelectedValue == 'Waive' &&
+                  currentStep == 'CoverageSelection') ||
+                (element.name === "continueProductButton" && notEligible)
+              ) {
+                dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
+                dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
+                props.contentData.goForward(
+                  3,
+                  props.content,
+                  formik.dirty,
+                  formik.errors,
+                  formik.setTouched,
+                  formik.touched,
+                  formik.formValues,
+                  props.skipSteps
+                );
+              }
 
-              let disableConfig
-                  if((radioSelectedValue =="Waive" ||radioSelectedValue ==-1) && element.name =='continueTableCoverageButton'){
-disableConfig =true;
-                  }
+              if (
+                element.name == 'continueTableCoverageButton' &&
+                radioSelectedValueIDTheft == 'Waive' &&
+                currentStep == 'IdTheft'
+              ) {
+                dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
+                dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
+                props.contentData.goForward(
+                  3,
+                  props.content,
+                  formik.dirty,
+                  formik.errors,
+                  formik.setTouched,
+                  formik.touched,
+                  formik.formValues,
+                  props.skipSteps
+                );
+              }
+
+              if (
+                element.name == 'continueTableCoverageButton' &&
+                (radioSelectedValueLegalCoverage == 'Waive' || radioSelectedValueLegalCoverage >= 0) &&
+                currentStep == 'LegalCoverage'
+              ) {
+                dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
+                dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
+                props.contentData.goForward(
+                  3,
+                  props.content,
+                  formik.dirty,
+                  formik.errors,
+                  formik.setTouched,
+                  formik.touched,
+                  formik.formValues,
+                  props.skipSteps
+                );
+              }
+
+              if (
+                element.name == 'continueTableCoverageButton' &&
+                radioSelectedValueTravel == 'Waive'
+              ) {
+                console.log('Jeny Log ->', "Inside eeeeeeeeee");
+                dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
+                dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
+                props.contentData.goForward(
+                  3,
+                  props.content,
+                  formik.dirty,
+                  formik.errors,
+                  formik.setTouched,
+                  formik.touched,
+                  formik.formValues,
+                  props.skipSteps
+                );
+              }
+
+              let disableConfig;
+              if (
+                currentStep == 'CoverageSelection' &&
+                (radioSelectedValue == 'Waive' || radioSelectedValue == -1) &&
+                element.name == 'continueTableCoverageButton'
+              ) {
+                disableConfig = true;
+              } else if (
+                currentStep == 'IdTheft' &&
+                (radioSelectedValueIDTheft == 'Waive' || radioSelectedValueIDTheft == -1) &&
+                element.name == 'continueTableCoverageButton'
+              ) {
+                disableConfig = true;
+              } else if (
+                currentStep == 'LegalCoverage' &&
+                (radioSelectedValueLegalCoverage == 'Waive' ||
+                  radioSelectedValueLegalCoverage == -1 ||
+                  radioSelectedValueLegalCoverage == '' ||
+                  radioSelectedValueLegalCoverage != -1) &&
+                element.name == 'continueTableCoverageButton'
+              ) {
+                disableConfig = true;
+              }
+
+              else if (
+                currentStep == 'Travel' &&
+                (radioSelectedValueTravel == 'Waive' || radioSelectedValueTravel == -1) &&
+                element.name == 'continueTableCoverageButton'
+              ) {
+                console.log('Jeny Log ->', "Inside else if");
+                disableConfig = true;
+              }
 
               //To toggle elements on button click
-              if ((!disableConfig) && element?.displayConfig) {
+              if (!disableConfig && element?.displayConfig) {
                 serviceHelper.showToggleElements(formik, props, element);
               }
               //To make api call
               if (element?.apiCallArray) {
                 function setResponsePayloadData(responseData) {
-                  if ( element && element.reduxCall ) {
+                  if (element && element.reduxCall) {
                     const storeCall = reduxFunctions[element.reduxCall] || '';
                     const response = get(responseData, element.reduxData);
                     dispatch(UPDATE_DEPENDENT_LIST(response));
@@ -1157,8 +1288,7 @@ disableConfig =true;
                   element,
                   currentReduxState,
                   setResponsePayload
-                 )
-               
+                );
               }
               if (element.config && element.config.type === 'redirect') {
                 // if ( !registerationError.hasError && registerationError.errorCount < 3 )
@@ -1178,6 +1308,9 @@ disableConfig =true;
             images={element.images}
             buttonName={element.name}
             registerOrRetrieve={element.registerOrRetrieve}
+            hideButton={element.hideButton}
+            flexPlacement={element.flexPlacement}
+            currentStep={currentStep}
           >
             {element.label}
           </Button>
@@ -1225,84 +1358,104 @@ disableConfig =true;
             }}
           />
         );
-        case 'checkbox':
-          return (
-            <Checkbox
-              key={formName[element.name]}
-              id={formName[element.name] || element.name}
-              label={element.label}
-              disabled={element.disabled}
-              hideElement={serviceHelper.hideElement(element, formik, formName)}
-              element={element}
-              visibility={element.visibility}
-              hidden={element.hidden}
-              name={elementId}
-              elementStyle={element.style}
-              isForInsuredWaive={element.isForInsuredWaive}
-              classNameWrapper={element.classNameWrapper}
-              additionalCheck ={element.additionalCheck}
-              value={elementValue != '' ? elementValue : false}
-              onChange={(e) => {
-                if (formik) {
-                  e.currentTarget.value = e.currentTarget.checked;
-                  const isChecked = e.currentTarget.checked;
-  
-                  formik.handleChange(e);
-                  if (element.populateCheckBoxValue) {
-                    serviceHelper.updatingCheckBox(
-                      element,
-                      formik,
-                      formName,
-                      props,
-                      e.currentTarget.value,
-                      formikFromRedux
-                    );
-                  }
-                  if (element.populateValue) {
-                    let tempAddress = serviceHelper.populateValues(
-                      element,
-                      formik,
-                      formName,
-                      props,
-                      e.currentTarget.value,
-                      formikFromRedux
-                    );
-                    const newAddress = {
-                      line1: tempAddress.line1,
-                      line2: tempAddress.line2,
-                      zipCode: tempAddress.zipCode,
-                      city: tempAddress.city,
-                      state: tempAddress.state,
-                      country: tempAddress.country
+      case 'checkbox':
+        return (
+          <Checkbox
+            key={formName[element.name]}
+            id={formName[element.name] || element.name}
+            label={element.label}
+            disabled={element.disabled}
+            hideElement={serviceHelper.hideElement(element, formik, formName)}
+            element={element}
+            visibility={element.visibility}
+            hidden={element.hidden}
+            name={elementId}
+            elementStyle={element.style}
+            isForInsuredWaive={element.isForInsuredWaive}
+            classNameWrapper={element.classNameWrapper}
+            additionalCheck={element.additionalCheck}
+            value={elementValue != '' ? elementValue : false}
+            onChange={(e) => {
+              if (formik) {
+                e.currentTarget.value = e.currentTarget.checked;
+                const isChecked = e.currentTarget.checked;
+
+                formik.handleChange(e);
+                if (element.populateCheckBoxValue) {
+                  serviceHelper.updatingCheckBox(
+                    element,
+                    formik,
+                    formName,
+                    props,
+                    e.currentTarget.value,
+                    formikFromRedux
+                  );
+                }
+                if (element.populateValue) {
+                  let tempAddress = serviceHelper.populateValues(
+                    element,
+                    formik,
+                    formName,
+                    props,
+                    e.currentTarget.value,
+                    formikFromRedux,
+                    employeeProfile
+                  );
+                  const newAddress = {
+                    line1: tempAddress.line1,
+                    line2: tempAddress.line2,
+                    zipCode: tempAddress.zipCode,
+                    city: tempAddress.city,
+                    state: tempAddress.state,
+                    country: tempAddress.country,
+                  };
+                  const hasAddress =
+                    tempAddress &&
+                      tempAddress.line1 &&
+                      tempAddress.zipCode &&
+                      tempAddress.city &&
+                      tempAddress.state &&
+                      tempAddress.country
+                      ? true
+                      : false;
+                  const hasTempAddress =
+                    formikFromRedux &&
+                      formikFromRedux.line1 &&
+                      formikFromRedux.zipCode &&
+                      formikFromRedux.city &&
+                      formikFromRedux.state &&
+                      formikFromRedux.country
+                      ? true
+                      : false;
+                  // if (name === "DependentInformation.liveInSameAddress" ) {
+                  //   if ( element && element.populateValue && element.populateValue.hiddenValues) {
+                  //     if ( isChecked ) {
+                  //       dispatch(HIDE_FIELDS(element.populateValue.hiddenValues));
+                  //     } else {
+                  //       dispatch(HIDE_FIELDS([]));
+                  //     }
+                  //   }
+                  //   dispatch(HIDE_ROW(isChecked))
+                  // }
+                  if (isChecked) {
+                    if (hasAddress || hasTempAddress) {
+                      const newDependentAddress = hasAddress
+                        ? newAddress
+                        : hasTempAddress
+                          ? formikFromRedux
+                          : {};
+                      dispatch(HIDE_ROW(isChecked));
+                      dispatch(STORE_DEPENDENT_ADDRESS(newDependentAddress));
                     }
-                    const hasAddress = tempAddress && tempAddress.line1 && tempAddress.zipCode  && tempAddress.city && tempAddress.state && tempAddress.country ? true : false;
-                    const hasTempAddress = formikFromRedux && formikFromRedux.line1 && formikFromRedux.zipCode  && formikFromRedux.city && formikFromRedux.state && formikFromRedux.country ? true : false;
-                    // if (name === "DependentInformation.liveInSameAddress" ) {
-                    //   if ( element && element.populateValue && element.populateValue.hiddenValues) {
-                    //     if ( isChecked ) {
-                    //       dispatch(HIDE_FIELDS(element.populateValue.hiddenValues));
-                    //     } else {
-                    //       dispatch(HIDE_FIELDS([]));
-                    //     }
-                    //   }
-                    //   dispatch(HIDE_ROW(isChecked))
-                    // }
-                    if ( isChecked ) {
-                      if ( hasAddress || hasTempAddress ) {
-                        const newDependentAddress = hasAddress ? newAddress : hasTempAddress ? formikFromRedux : {};
-                        dispatch(HIDE_ROW(isChecked))
-                        dispatch(STORE_DEPENDENT_ADDRESS(newDependentAddress));
-                      }
-                      
-                    } else {
-                      dispatch(HIDE_ROW(false))
-                      dispatch(STORE_DEPENDENT_ADDRESS({}));
-                    }
+                  } else {
+                    dispatch(HIDE_ROW(false));
+                    dispatch(STORE_DEPENDENT_ADDRESS({}));
                   }
                 }
-                handleChange(e);
-              }}
-              /*   onChange={(e) => {
+              }
+              handleChange(e);
+            }}
+            /*   onChange={(e) => {
                 if (element && element.defaultCheck && formik) {
                   let newobj = formik.values[formName];
                   newobj.forEach((obj) => {
@@ -1360,7 +1513,7 @@ disableConfig =true;
           />
         );
 
-              //Created this componenent for line
+      //Created this componenent for line
       case 'line':
         return (
           <Line
@@ -1385,29 +1538,30 @@ disableConfig =true;
           </Line>
         );
 
-
-
-
-
-        case 'collapse':
+      case 'collapse':
         return (
           <Collapse
-          className={element.className}
-          key={element.name}
-          title={element.title}
-          onClick={element.click}
-          subOptions={element.options}
-          link={element.link}
-          notMenu={element.notMenu}
-          modalName={element.modalName}
-          pdfURL={element.pdfURL}
-          hideElement={serviceHelper.hideElement(element, formik, formName)}
-          upArrow={element.upArrow}
-          downArrow={element.downArrow}
-          content={element.content || []}
-          panelLinks={element.panelLinks}
-        />
-        )
+            className={element.className}
+            key={element.name}
+            title={element.title}
+            onClick={element.click}
+            subOptions={element.options}
+            link={element.link}
+            notMenu={element.notMenu}
+            video={element.video}
+            documents={element.documents}
+            linksToDownload={element.linksToDownload}
+            showFinalDiv={element.showFinalDiv}
+            linkAdditionalClass={element.linkAdditionalClass}
+            modalName={element.modalName}
+            pdfURL={element.pdfURL}
+            hideElement={serviceHelper.hideElement(element, formik, formName)}
+            upArrow={element.upArrow}
+            downArrow={element.downArrow}
+            content={element.content || []}
+            panelLinks={element.panelLinks}
+          />
+        );
 
       case 'image':
         return (
@@ -1490,13 +1644,13 @@ disableConfig =true;
             } else if (currentProfile.text === 'Contact Us') {
               availableProfile.push({
                 ...currentProfile,
-                click: (e) => {},
+                click: (e) => { },
               });
             } else if (currentProfile.text === 'Security Settings') {
               let subOpt = [];
               availableProfile.push({
                 ...currentProfile,
-                click: (e) => {},
+                click: (e) => { },
               });
             }
             element.options = availableProfile;
@@ -1530,14 +1684,14 @@ disableConfig =true;
                 element.populateDataConfig
                   ? serviceHelper.generateDataList(formik, element.populateDataConfig)
                   : element.options
-                  ? element.options
-                  : constantsList[element.optionsname]
-                  ? constantsList[element.optionsname]
-                  : element.selectType === 'languageMobile'
-                  ? availableLanguagesMobile
-                  : element.selectType === 'profileDropdown'
-                  ? availableProfile
-                  : []
+                    ? element.options
+                    : constantsList[element.optionsname]
+                      ? constantsList[element.optionsname]
+                      : element.selectType === 'languageMobile'
+                        ? availableLanguagesMobile
+                        : element.selectType === 'profileDropdown'
+                          ? availableProfile
+                          : []
               }
             />
           </>
@@ -1663,7 +1817,7 @@ disableConfig =true;
             hideElement={serviceHelper.hideElement(element, formik, formName)}
             value={element.valueArray}
             valueIn={element.valueIn}
-            shouldShowOnYes={element. shouldShowOnYes}
+            shouldShowOnYes={element.shouldShowOnYes}
             title={element.title}
             color={element.color}
             borderColor={element.borderColor}
@@ -1688,7 +1842,7 @@ disableConfig =true;
       case 'listItem':
         return (
           <ListItem
-            {...props}        
+            {...props}
             style={element.config && element.config.style}
             image={element.image}
             hideElement={serviceHelper.hideElement(element, formik, formName)}
@@ -1703,9 +1857,9 @@ disableConfig =true;
             className={element.className}
             config={element.config}
             hidden={element.hidden}
-            modalName= {element.modalName}
+            modalName={element.modalName}
             pdfUrl={element.pdfUrl}
-            additionalCheck ={element.additionalCheck}
+            additionalCheck={element.additionalCheck}
             iconClass={element.iconClass}
             headerClass={element.headerClass}
             listClass={element.listClass}
@@ -1721,7 +1875,7 @@ disableConfig =true;
             {' '}
           </ListItem>
         );
-      
+
       case 'toolTip':
         return (
           <ToolTip
@@ -1751,7 +1905,6 @@ disableConfig =true;
             contentData.formsList[formName] &&
             contentData.formsList[formName].tables) ||
           [];
-      
 
         let tableProps = {};
         tables.forEach((table) => {
@@ -1885,10 +2038,10 @@ disableConfig =true;
               }
               handleBlur(e, element, formik);
             }}
-            // hidden={element.hidden}
+          // hidden={element.hidden}
           />
         );
-        case 'video':
+      case 'video':
         return (
           <Video
             id={element.id}
@@ -1898,42 +2051,49 @@ disableConfig =true;
             type={element.type}
             style={element.style}
           />
-
         );
 
-         //Created this componenent for dependentCollapse
-case 'dependentCollapse':
-  return (
-    <DependentCollapse
-      {...props}        
-      name={element.name}
-      id={element.id}
-      hideElement={serviceHelper.hideElement(element, formik, formName)}
-      dependents={element.dependents}
-      value={element.value}
-      questions={element.questions}
-      dependentInfo={element.dependentInfo}
-    >
-      {' '}
-    </DependentCollapse>
-  );
+      //Created this componenent for dependentCollapse
+      case 'dependentCollapse':
+        return (
+          <DependentCollapse
+            {...props}
+            name={element.name}
+            id={element.id}
+            hideElement={serviceHelper.hideElement(element, formik, formName)}
+            // dependents={element.dependents}
+            accidentCoverageDependents={element.accidentCoverageDependents}
+            dependents={element.dependents}
+            accidentCoverageDependentsFirstOption={element.accidentCoverageDependentsFirstOption}
+            accidentCoverageDependentsSecondOption={element.accidentCoverageDependentsSecondOption}
+            accidentCoverageDependentsThirdOption={element.accidentCoverageDependentsThirdOption}
+            value={element.value}
+            questions={element.questions}
+            dependentInfo={element.dependentInfo}
+            currentStep={currentStep}
+            scenarios={element.scenarios}
+          >
+            {' '}
+          </DependentCollapse>
+        );
 
-        case 'fileUpload':
-          return (
-            <FileUpload
-              {...props}
-              element={element}
-              filename={element.filename}
-              alt={element.alt}
-              className={element.className}
-              name={element.name}
-              onChange={(e) => {
-                formik.setFieldValue(element.name, e.currentTarget.files);
-              }}
-            ></FileUpload>
-          );
+      case 'fileUpload':
+        return (
+          <FileUpload
+            {...props}
+            element={element}
+            value={elementValue}
+            filename={element.filename}
+            alt={element.alt}
+            className={element.className}
+            name={element.name}
+            onChange={(e) => {
+              formik.setFieldValue(element.name, e.currentTarget.files);
+            }}
+          ></FileUpload>
+        );
       default:
-        const disableFutureDates = (element && element.disableFutureDates) || false; 
+        const disableFutureDates = (element && element.disableFutureDates) || false;
         return (
           <Input
             {...props}
@@ -1966,6 +2126,7 @@ case 'dependentCollapse':
             payload={element.payload}
             specialIconLayout={element.specialIconLayout}
             disableFutureDates={disableFutureDates}
+            manualDate={element.manualDate}
             // image={element.image}
             // imageContent={element.imageContent}
             imageAfter={element.imageAfter}
@@ -1980,7 +2141,6 @@ case 'dependentCollapse':
               }
               //serviceHelper.handleChange(props, formName, isMultiple);
               handleChange(e);
-
             }}
             onBlur={(e) => {
               handleBlur(e, element, formik);
@@ -1991,9 +2151,8 @@ case 'dependentCollapse':
               //   formik.handleChange(e);
               // }
               handleBlur(e, element, formik);
-
             }}
-            // hidden={element.hidden}
+          // hidden={element.hidden}
           />
         );
     }

@@ -45,6 +45,7 @@ const Image = (props) => {
           showLoader && <Loader loading={showLoader} />;
         }
         $(`#${modalName}`).modal('toggle');
+        $('#video1')?.get(0)?.play();
       }
     }
     event.stopPropagation();

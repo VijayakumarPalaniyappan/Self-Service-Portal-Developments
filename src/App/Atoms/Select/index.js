@@ -10,6 +10,7 @@ import {
   STORE_STATE,
   STORE_EDIT_STATE,
 } from '../../../Store/Slices/HideShowRow';
+import { CHANGE_SCENARIO, DISABLE_ANSWERS_RADIO_STATUS } from '../../../Store/Slices/InsuredInfo';
 
 const Select = (props) => {
   const {
@@ -29,6 +30,7 @@ const Select = (props) => {
     element = {},
     multipleSelect,
     shouldHideOnCheckBox,
+    currentStep,
   } = props;
 
   const dispatch = useDispatch();
@@ -36,9 +38,23 @@ const Select = (props) => {
   let loggedUserEntity =
     useSelector((store) => eval(reduxConstants.GetLoggedUserLegalEntity.uiPath)) || {};
   let { onLoadResponseList } = useSelector((storeState) => storeState.entities.response);
-  const { hideEl, dependentAddress } = useSelector(
-    (storeState) => storeState.hideShowRow
-  );
+
+  const {
+    questionsAnsweredForAll,
+    waiveInsureCoverage,
+    selectedoptionId,
+    disableAll,
+    skipProduct,
+    notEligibleDependent,
+    dependentAnswers,
+    eligibilityMessages,
+    disableAnswersRadioStatus = false, //DependentInformation,
+    showedError = null,
+    CoverageSelection,
+    IdTheft,
+    currentScenario,
+  } = useSelector((storeState) => storeState.insuredInfo);
+  const { hideEl, dependentAddress } = useSelector((storeState) => storeState.hideShowRow);
 
   /** Don't float label when the selected option has no display text */
   const [focused, setFocused] = useState(false);
@@ -85,11 +101,33 @@ const Select = (props) => {
   useEffect(() => {
     if (hideEl && id === 'DependentInformation.dependentState') {
       dispatch(STORE_STATE(selectedValue));
-    
     }
   }, [hideEl, id]);
 
   const handleChange = (event) => {
+    if (id === 'scenarios') {
+      dispatch(CHANGE_SCENARIO({ value: event.target.value, currentStep: currentStep }));
+      let temp = [];
+      let DependentInformation;
+      if (currentStep === 'CoverageSelection') DependentInformation = CoverageSelection;
+      else if (currentStep === 'IdTheft') DependentInformation = IdTheft;
+      else DependentInformation = null;
+      let ltempLen = DependentInformation.filter((arr) => arr.questionsAnswers);
+      let t = [];
+      if (ltempLen.length > 0)
+        for (let i = 0; i < ltempLen.length; i++) {
+          t[i] = selectedoptionId.filter(
+            (arr) => arr.slice(0, 1) === String(i) && arr.includes('No')
+          ); 
+
+          temp[i] = selectedoptionId.filter(
+            (arr) => arr.slice(0, 1) === String(i) && arr.includes('No')
+          );
+        }
+      if (t[0].length > 0 || t[1].length > 0) {
+        dispatch(DISABLE_ANSWERS_RADIO_STATUS({ currentStep: currentStep }));
+      }
+    }
     onChange && onChange(event);
   };
 
@@ -134,13 +172,10 @@ const Select = (props) => {
   return (
     <>
       {hideEl &&
-      (
-        (id === 'DependentInformation.dependentState' &&  dependentAddress.state) ||
-        (id === 'DependentInformation.dependentCountry' ) 
-        ) ? (
-        <div className="readOnlyClass"></div> 
-     
-       ) : (
+      ((id === 'DependentInformation.dependentState' && dependentAddress.state) ||
+        id === 'DependentInformation.dependentCountry') ? (
+        <div className="readOnlyClass"></div>
+      ) : (
         <div className={addOnWrapperClass}>
           {leftTextAddOn && (
             <div className="input-group-prepend">
@@ -175,7 +210,7 @@ const Select = (props) => {
             {/* <label className={focused ? 'selectLabel isFocused' : 'selectLabel'}>{label}</label> */}
           </div>
         </div>
-       )}
+      )}
     </>
   );
 };

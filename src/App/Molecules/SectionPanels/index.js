@@ -23,6 +23,7 @@ const SectionItem = (props) => {
     panelArray,
     panelClass = '',
   } = props;
+
   return (
     <div className={`row   ${panelArray.includes(index) ? headerClass : panelClass}`}>
       {elements &&
@@ -102,6 +103,10 @@ const SectionItems = (props) => {
     contentData,
     panels,
   } = props;
+  const currentStep = useSelector((storeState) => storeState.stepForm.currentStep);
+
+  const { disableAnswersRadioStatus=false} = useSelector((storeState) => storeState.insuredInfo);
+  const {disableButton} = useSelector((storeState) => storeState); // handle btn width/form
   const dualColumn = section?.dualColumn || {};
   const dualColumnGroup = section?.dualColumnGroup || [];
   const noRenderGroup = section?.noRender || [];
@@ -221,7 +226,7 @@ const SectionItems = (props) => {
       }
     } else {
       itemsToRender.push(
-        <div className={`row  ${panels.includes(index) ? headerClass : panelClass}`}>
+        <div className={`row  ${panels.includes(index) ? headerClass : panelClass} `} >
           {Object.keys(dualColumn).length === 0 &&
             elements &&
             elements[index]?.map((element, elementIndex) => {
@@ -229,11 +234,23 @@ const SectionItems = (props) => {
               return (
                 <div
                   className={
-                    elements[index][elementIndex].hideElement? 'hideElement':
-                    elements[index][elementIndex].placement
-                      ? ` dsfsf ${elements[index][elementIndex].placement}  `
-                      : 'col-12 sdf'
-                  }
+                     !disableAnswersRadioStatus || (disableAnswersRadioStatus && !elements[index][elementIndex].flexPlacement) ?
+                       elements[index][elementIndex].hideElement? 'hideElement':
+                       !disableButton[currentStep] ?
+                         elements[index][elementIndex].placement ? 
+                          ` dsfsf ${elements[index][elementIndex].placement}  `  : 'col-12 sdf'
+                         :elements[index][elementIndex].widePlacement ?` 
+                         dsfsf ${elements[index][elementIndex].widePlacement}  ` 
+                         :  ` dsfsf ${elements[index][elementIndex].placement}  `
+                        
+                     :
+                     disableAnswersRadioStatus && elements[index][elementIndex].flexPlacement ?
+                     ` dsfsf ${elements[index][elementIndex].editPlacement} col-12 col-md-2 col-lg-auto px-xl-2  ` : 
+                     elements[index][elementIndex].placement
+                     ? ` dsfsf ${elements[index][elementIndex].placement}  `
+                     : 
+                      'col-12 sdf'
+                   }
                   key={elementIndex}
                 >
                   <Elementor

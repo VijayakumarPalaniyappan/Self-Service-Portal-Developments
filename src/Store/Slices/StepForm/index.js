@@ -5,7 +5,8 @@ const slice = createSlice({
   initialState: {
     hideContinueBtn: false,
     hideBackBtn: false,
-    productData:{}
+    productData:{},
+    currentStep:""
  
   },
   reducers: {
@@ -19,10 +20,13 @@ const slice = createSlice({
     GET_DATA: (stepForm, action) => {
       stepForm.productData = action.payload.productData
     },
+    CURRENT_STEP: (stepForm, action) => {
+      stepForm.currentStep = action.payload.currentStep
+    },
    
   },
 });
 
-export const { HIDE_CONTINUE_BUTTON, HIDE_BACK_BUTTON,GET_DATA} = slice.actions;
+export const { HIDE_CONTINUE_BUTTON, HIDE_BACK_BUTTON,GET_DATA,CURRENT_STEP} = slice.actions;
 
 export default slice.reducer;

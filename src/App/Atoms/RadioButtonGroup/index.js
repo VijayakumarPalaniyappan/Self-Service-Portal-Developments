@@ -9,11 +9,13 @@ import {
   RADIO_CLICKED,
   POLICY_RADIO_CLICKED,
   COVERAGE_RADIO_CLICKED,
+  RADIO_DISCLOSURE_SELECTED_IDTHEFT,
+  RADIO_DISCLOSURE_SELECTED_TRAVEL
 } from '../../../Store/Slices/RegisterationError';
 import { useDispatch, useSelector } from 'react-redux';
 import { HIDE_CONTINUE_BUTTON, HIDE_BACK_BUTTON } from '../../../Store/Slices/StepForm';
 import 
-{ ANSWERE_QUESTION, SET_ANSWER_OPTION, SET_QUESTIONS_ANSWERED, UPDATE_ANSWERED_QUESTIONS, UPDATE_ANSWERES } 
+{ ANSWERE_QUESTION, SET_ANSWER_OPTION, SET_QUESTIONS_ANSWERED, SHOWED_ERROR, UPDATE_ANSWERED_QUESTIONS, UPDATE_ANSWERES } 
 from '../../../Store/Slices/InsuredInfo';
 
 
@@ -38,7 +40,8 @@ const RadioButtonGroup = (props) => {
     forRegisteration,
     style,
     noNeedAstrik,
-    answerRadio
+    answerRadio,
+    currentStep
   } = props;
   let radioClass = isRadio ? 'radioGroup' : 'radioButtonGroup';
   const dispatch = useDispatch();
@@ -47,7 +50,10 @@ const RadioButtonGroup = (props) => {
   /** disable continue button if security code not entered - for Registeration */
   forRegisteration && !codeIsEntered && dispatch(DISABLE_PROCESS({ disabled: true }));
   const [selectedName, setSelectedName] = useState('');
-  const { DependentInformation ,selectedoptionId} = useSelector((storeState) => storeState.insuredInfo);
+  const { selectedoptionId,  CoverageSelection, IdTheft} = useSelector((storeState) => storeState.insuredInfo);
+  let DependentInformation;
+DependentInformation=CoverageSelection
+
   /** Set initial focus based on defpelementoraultValue */
   useEffect(() => {
     if (defaultValue) {
@@ -55,10 +61,7 @@ const RadioButtonGroup = (props) => {
     }
   }, [defaultValue, value, name, onChange]);
 
-  // if (formik?.values?.CoverageSelection?.termsAndConditions == "No") {
-  //   dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
-  //   // dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
-  // }
+ 
 
   const [radioArray, setRadioArray] = useState([false, false]);
   
@@ -109,8 +112,24 @@ const RadioButtonGroup = (props) => {
     if (name === 'CoverageSelection.termsAndConditions') {
       if (event.target.value === 'No') {
         dispatch(RADIO_DISCLOSURE_SELECTED(true));
-      } else {
+      } else if ( event.target.value === 'Yes'){
         dispatch(RADIO_DISCLOSURE_SELECTED(false));
+      }
+    }
+
+    if (name === 'IdTheft.termsAndConditions') {
+      if (event.target.value === 'No') {
+        dispatch(RADIO_DISCLOSURE_SELECTED_IDTHEFT(true));
+      } else if (( event.target.value === 'Yes')) {
+        dispatch(RADIO_DISCLOSURE_SELECTED_IDTHEFT(false));
+      }
+    }
+
+    if (name === 'Travel.termsAndConditions') {
+      if (event.target.value === 'No') {
+        dispatch(RADIO_DISCLOSURE_SELECTED_TRAVEL(true));
+      } else if (( event.target.value === 'Yes')) {
+        dispatch(RADIO_DISCLOSURE_SELECTED_TRAVEL(false));
       }
     }
 
@@ -123,6 +142,8 @@ const RadioButtonGroup = (props) => {
   };
 
   const handleClick = (id, index, questionId, isAnswerRadio, inputValue, inputIndex) =>{
+
+    console.log(DependentInformation)
     let answer = id.includes('Yes')
     ? 'Yes'
     : id.includes('No')
@@ -143,6 +164,7 @@ const RadioButtonGroup = (props) => {
       else
         dispatch(UPDATE_ANSWERES({ index: index, id: questionId, answered: answer }));
     }
+    dispatch(SHOWED_ERROR(false))
   }
 
   const inputComponents = inputs.map((input, index) => {
@@ -166,19 +188,16 @@ const RadioButtonGroup = (props) => {
             {/* <label className={labelClass} key={input.value} hidden={hidden} > */}
             <input
               type="radio"
-              // id={input.id || input.value}
               id={!answerRadio ?input.id || input.value : input.name}
               key={keyDate}
-              // name={name}
               name={!answerRadio ? name : input.name}
               hidden={hidden}
-              // checked={input.value === value}
               checked={!answerRadio ? input.value === value :input.name=== selectedName || selectedoptionId.includes(input.name) || input.selected}
               value={input.value}
               onChange={handleChange}
               onClick={()=>answerRadio && handleClick( input.id, input.index, input.questionId, input.isAnswerRadio, input.value, input.inputIndex)}
             />
-            <span key={input.icon}>
+            <span key={input.icon} className={input.addSpaceClass && input.addSpaceClass}>
               <Icon icon={input.icon} />
               {input.label}
             </span>
@@ -190,6 +209,7 @@ const RadioButtonGroup = (props) => {
   const radioSelectedValue = useSelector(
     (storeState) => storeState?.employeeProfile?.radioSelectedValue
   );
+  
   const keyDate = new Date().getTime();
   // let additionalClasses = radioClassWrapper ? radioClassWrapper : 'pb-3';
   let additionalClasses = hideElement ? 'hideElement' : '';
@@ -197,7 +217,7 @@ const RadioButtonGroup = (props) => {
   return (
   
     <div className={!answerRadio ? 
-      (shouldShowOnYes && (radioSelectedValue=='Waive' || radioSelectedValue == -1 ))? 
+      (shouldShowOnYes && (radioSelectedValue=='Waive' || radioSelectedValue == -1 || radioSelectedValue == "" ))? 
         'hideElement ' :
         `${radioClass} w-100 ${additionalClasses}` :
       `row pr-xl-2 mr-xl-2 ${radioClass} w-100 ${additionalClasses}`}

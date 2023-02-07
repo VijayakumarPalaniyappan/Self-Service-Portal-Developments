@@ -22,6 +22,7 @@ import { useHistory } from 'react-router-dom';
 import { HIDE_CONTINUE_BUTTON, HIDE_BACK_BUTTON } from '../../../../Store/Slices/StepForm';
 
 import { SHOW_ALERT, LOCK_CONTINUE_BUTTON } from '../../../../Store/Slices/RegisterationError';
+import { SET_EMPLOYEE_PROFILE } from '../../../../Store/Slices/EmployeeProfile';
 
 const FormGenerator = (props) => {
   //const count = useSelector((state) => state.counter.count);
@@ -775,7 +776,7 @@ const FormGenerator = (props) => {
   const { values = {}, errors = {}, touched = {} } = formik;
   
   
-
+//To hide the stepForm continue and back Button in ProductSelection
   if (formik?.values?.CoverageSelection?.hideTableCoverage==false && currentStep == 3) {
     dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: true }));
     dispatch(HIDE_BACK_BUTTON({ hideBackBtn: true }));
@@ -788,10 +789,56 @@ const FormGenerator = (props) => {
     dispatch(HIDE_BACK_BUTTON({ hideBackBtn: true }));
   }
 
+  if (formik?.values?.IdTheft?.hideTableCoverage==false && currentStep == 4) {
+    dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: true }));
+    dispatch(HIDE_BACK_BUTTON({ hideBackBtn: true }));
+  }
+
+  if (formik?.values?.IdTheft?.hideTableCoverage==true && currentStep == 4) {
+    dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: true }));
+    dispatch(HIDE_BACK_BUTTON({ hideBackBtn: true }));
+  }
+  if (formik?.values?.LegalCoverage?.hideTableCoverage==false && currentStep == 5) {
+    dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: true }));
+    dispatch(HIDE_BACK_BUTTON({ hideBackBtn: true }));
+  }
+
+  if (formik?.values?.LegalCoverage?.hideTableCoverage==true && currentStep == 5) {
+    dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: true }));
+    dispatch(HIDE_BACK_BUTTON({ hideBackBtn: true }));
+  }
+
+  
+  if (formik?.values?.Travel?.hideTableCoverage==false && currentStep == 6) {
+    dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: true }));
+    dispatch(HIDE_BACK_BUTTON({ hideBackBtn: true }));
+  }
+
+  if (formik?.values?.Travel?.hideTableCoverage==true && currentStep == 6) {
+    dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: true }));
+    dispatch(HIDE_BACK_BUTTON({ hideBackBtn: true }));
+  }
+
+
+  if (formik?.values?.CriticalIllness?.hideTableCoverage==false && currentStep == 7) {
+    dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: true }));
+    dispatch(HIDE_BACK_BUTTON({ hideBackBtn: true }));
+  }
+
+  if (formik?.values?.CriticalIllness?.hideTableCoverage==true && currentStep == 7) {
+    dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: true }));
+    dispatch(HIDE_BACK_BUTTON({ hideBackBtn: true }));
+  }
+
+
+
 
 
 
   const formikValues = useMemo(() => {
+    if ( currentForm === 'EmployeeProfile' ) {
+      dispatch(SET_EMPLOYEE_PROFILE(values[currentForm]))
+    }
     return values[currentForm];
   }, [values && values[currentForm]]);
 

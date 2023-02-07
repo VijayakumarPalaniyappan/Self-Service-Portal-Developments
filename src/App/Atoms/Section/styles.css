@@ -77,6 +77,16 @@ textarea {
       background-color:  #F4F4F4 !important;
       }
 
+      .nodivScroll{
+        /* overflow:scroll; */
+        height:170px;
+        width:1000px;
+        border: 1px solid #DADADA !important;
+        padding: 1rem !important;
+        background-color:  #F4F4F4 !important;
+
+      }
+
       p{
         line-height: 1.2rem;
       }

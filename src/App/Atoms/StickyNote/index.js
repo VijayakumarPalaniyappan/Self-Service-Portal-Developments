@@ -29,15 +29,20 @@ const StickyNote = (props) => {
     ...rest
   } = props;
 
- 
+  const currentStep= useSelector((storeState) => storeState.stepForm.currentStep);
+
   let listItem = '';
   let notes = [];
   // value.forEach(function (listItem, index) {
-    const { hideRow,isYesradioDisclosureSelected} = useSelector((storeState) => storeState.registerationError);
+    const isYesradioDisclosureSelected  = useSelector((storeState) => storeState?.registerationError?.isYesradioDisclosureSelected);
+     const  isYesradioDisclosureSelectedIdTheft = useSelector((storeState) => storeState?.registerationError?.isYesradioDisclosureSelectedIdTheft);
+     const  isYesradioDisclosureSelectedTravel = useSelector((storeState) => storeState?.registerationError?.isYesradioDisclosureSelectedTravel);
 
   //   notes.push(listItem);
   // });
-  let additionalClasses = (hideElement|| (shouldShowOnYes && !isYesradioDisclosureSelected)) ? 'hideElement' : classNameWrapper;
+
+  // console.log('yyyyyyyy', (hideElement|| (((shouldShowOnYes && !isYesradioDisclosureSelected))|| (shouldShowOnYes && !isYesradioDisclosureSelectedIdTheft)) ));
+  let additionalClasses = (hideElement || ((currentStep == "CoverageSelection" && !isYesradioDisclosureSelected) || (currentStep == "IdTheft" && !isYesradioDisclosureSelectedIdTheft) ||(currentStep == "Travel" && !isYesradioDisclosureSelectedTravel))) ? 'hideElement' : classNameWrapper;
   return (
     // <span className={'statusBadge py-1 px-2 ' + className} {...rest}>
     // <div className={(shouldShowOnYes && !isYesradioSelected)? 'hideElement ' : ''} hidden={hidden}>

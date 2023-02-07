@@ -19,6 +19,7 @@ import {
 import { reduxConstants } from '../../../../Common/Constants/index';
 import Loader from '../../../Atoms/Loader';
 import { UPDATE_DEPENDENT_INFORMATION, UPDATE_DEPENDENT_LIST, GET_DEPENDENT_LIST, UPDATE_DEPENDENT_LIST_REMOVE } from '../../../../Store/Slices/EmployeeProfile';
+import { STORE_DEPENDENT_ADDRESS, HIDE_ROW } from '../../../../Store/Slices/HideShowRow';
 import { get, uniq } from 'lodash';
 import { current } from '@reduxjs/toolkit';
 
@@ -68,14 +69,20 @@ const EmployeeProfile = (props) => {
 
   const dataFromRedux = useSelector((storeState) => storeState?.auth?.loggedUserEntity?.data);
   const storeFromRedux = useSelector((storeState) => storeState); 
+  const employeeProfile = useSelector((storeState) => storeState?.employeeProfile?.employeeProfile);
   const dependentsList = useSelector((storeState) => storeState?.employeeProfile?.dependentsList);
   const dependentsInfo = useSelector((storeState) => storeState?.employeeProfile?.dependentsInfo);
   const dependentAdded = useSelector((storeState) => storeState?.employeeProfile?.dependentAdded);
+
+  const currentStep = useSelector((storeState) => storeState?.stepForm?.currentStep);
   const dependentsCoverageList = useSelector((storeState) => storeState?.employeeProfile?.dependentsCoverageList);
+  const dependentsIDTheftCoverageList = useSelector((storeState) => storeState?.employeeProfile?.dependentsIDTheftCoverageList);
+  const dependentsLegalCoverageList= useSelector((storeState) => storeState?.employeeProfile?.dependentsLegalCoverageList);
+  const dependentsTravelCoverageList = useSelector((storeState) => storeState?.employeeProfile?.dependentsTravelCoverageList);
+  const dependentsCriticalIllnessCoverageList = useSelector((storeState) => storeState?.employeeProfile?.dependentsCriticalIllnessCoverageList);
   const getListOfEligibleProducts = useSelector(
     (storeState) => storeState?.entities?.response?.onLoadResponseList?.getListOfEligibleProducts
-  );
-
+  );  
   const getDependentList = async () => {
   const resp = await http
   .post(appConfig.SSP_MID_URL + '/getProcess', {
@@ -132,11 +139,40 @@ const EmployeeProfile = (props) => {
     }
   }, [dependentsList]);
 
+  // useEffect(() => {
+  //   if ( dependentsCoverageList && dependentsCoverageList.length > 0) {
+  //     setDependentsCoverageTable(dependentsCoverageList)
+  //   }
+  //   if ( dependentsIDTheftCoverageList && dependentsIDTheftCoverageList.length > 0) {
+  //     setDependentsCoverageTable(dependentsIDTheftCoverageList)
+  //   }
+  // }, [dependentsCoverageList]);
+
   useEffect(() => {
-    if ( dependentsCoverageList && dependentsCoverageList.length > 0) {
+    if ( dependentsCoverageList && dependentsCoverageList.length > 0 && (currentStep =="CoverageSelection") ) {
+     
+      
       setDependentsCoverageTable(dependentsCoverageList)
     }
-  }, [dependentsCoverageList]);
+    if ( dependentsIDTheftCoverageList && dependentsIDTheftCoverageList.length > 0  && (currentStep =="IdTheft")) {
+  
+      setDependentsCoverageTable(dependentsIDTheftCoverageList)
+    }
+
+    if ( dependentsTravelCoverageList && dependentsTravelCoverageList.length > 0  && (currentStep =="Travel")) {
+     
+      setDependentsCoverageTable(dependentsTravelCoverageList)
+    }
+
+    if ( dependentsLegalCoverageList && dependentsLegalCoverageList.length > 0  && (currentStep =="LegalCoverage")) {
+  
+      setDependentsCoverageTable(dependentsLegalCoverageList)
+    }
+    if ( dependentsCriticalIllnessCoverageList && dependentsCriticalIllnessCoverageList.length > 0  && (currentStep =="CriticalIllness")) {
+     
+      setDependentsCoverageTable(dependentsCriticalIllnessCoverageList)
+    }
+  }, [dependentsCoverageList,dependentsIDTheftCoverageList,dependentsLegalCoverageList,dependentsCriticalIllnessCoverageList,currentStep]);
 
   useEffect(() => {
     // if ( Object.keys(dependentsInfo).length === dependentsList.length ) {
@@ -162,6 +198,7 @@ const EmployeeProfile = (props) => {
           return;
         }
         if (dependentsInfo[dependentBuid]) {
+          const liveInSameAddress = dependentsInfo['liveInSameAddress'] === 'pcActorContact' ? true : false;
           dependentData['mainBuid'] = insuredBuid;
           dependentData['id'] = dependentBuid;
           dependentData['dependentFirstName'] = dependentsInfo[dependentBuid].personalInformation.firstName;
@@ -170,6 +207,7 @@ const EmployeeProfile = (props) => {
           dependentData['dependentRelationShip'] = relationship[dependent.insured.mainOwnerRelationshipToInsured];
           dependentData['dependentGender'] = gender[dependentsInfo[dependentBuid].personalInformation.gender];
           dependentData['dependentDateOfBirth'] = moment(dependentsInfo[dependentBuid].personalInformation.dateOfBirth).format('MM-DD-YYYY');
+          dependentData['liveInSameAddress'] = liveInSameAddress;
           dependentData['data'] = {
             ...dependent,
             ...dependentsInfo[dependentBuid],
@@ -276,25 +314,60 @@ const EmployeeProfile = (props) => {
       "dependentRelationship" : "insured.mainOwnerRelationshipToInsured",
       "dependentState" : "personalInformation.state",
       "dependentZipCode" : "personalInformation.zipCode",
+      "liveInSameAddress": "personalInformation.liveInSameAddress"
+    };
+    let liveInSameAddress = false;
+    const newAddress = {
+      city: "",
+      country: "",
+      line1: "",
+      line2: "",
+      state: "",
+      zipCode: "",
     };
     Object.keys(obj).forEach(editKey => {
       const newKey = `${formName}.${editKey}`;
-      const newValue = get(data, obj[editKey], "");
+      let newValue = get(data, obj[editKey], "");
+      // Fill Address
+      if ( editKey === 'dependentAddressLine1' ) {
+        newAddress.line1 = newValue;
+      } else if ( editKey === 'dependentAddressLine2' ) {
+        newAddress.line2 = newValue;
+      } else if ( editKey === 'dependentCity' ) {
+        newAddress.city = newValue;
+      } else if ( editKey === 'dependentCountry' ) {
+        newAddress.country = newValue;
+      } else if ( editKey === 'dependentState' ) {
+        newAddress.state = newValue;
+      } else if ( editKey === 'dependentZipCode' ) {
+        newAddress.zipCode = newValue;
+      }
+      // Validation for liveInSameAddress
+      if( editKey === 'liveInSameAddress' ) {
+        liveInSameAddress = newValue === 'pcActorContact' ? true : false;
+        newValue = liveInSameAddress;
+      }
       formik.setFieldValue(newKey, newValue);
     });
     formik.setFieldValue(`${formName}.editDependentBUID`, mainId);
     if ( modalName ) {
       $(`#${modalName}`).modal('show');
       setModalTitle("Edit Dependent");
+      if ( liveInSameAddress ) { 
+        dispatch(HIDE_ROW(liveInSameAddress));
+        dispatch(STORE_DEPENDENT_ADDRESS(newAddress));
+      }
     }
   };
 
-  const deleteRecord = async (dependentBuid) => {
+  const deleteRecord = async (dependentBuid, modalName = '', formik = {}) => {
     const resp = await http
     .post(appConfig.SSP_MID_URL + '/deleteInsured', { dependentBuid, storeFromRedux })
     .then((resp) => {
       const data = get(resp, 'data._Result.contract.insureds', []);
       dispatch(UPDATE_DEPENDENT_LIST_REMOVE(data));
+      setModalTitle('Add Dependent');
+      formik.resetForm();
     });
   };
 

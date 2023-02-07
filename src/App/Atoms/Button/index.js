@@ -23,6 +23,7 @@ import {
   PHONE_BE_READ_ONLY,
 } from '../../../Store/Slices/Registeration';
 import {
+  CHANGE_BUTTON_WIDTH,
   DISABLE_CONTINUE_BUTTON,
   DISABLE_ENTER_CODE,
   DISABLE_PROCESS,
@@ -36,6 +37,17 @@ import http from '../../../Common/Services/HttpService/index';
 import { HIDE_COL, HIDE_ERROR_MESSAGE, SHOW_ALERT } from '../../../Store/Slices/RegisterationError';
 import { RESET_PASSWORD, RETRIEVE_USER } from '../../../Store/Slices/ForgotUser';
 import { HIDE_ROW } from '../../../Store/Slices/HideShowRow';
+import {
+  SET_DEPENDENT_ELIGIBILITY,
+  SET_ELIGIBILITY_MESSAGES,
+  DISABLE_ANSWERS_RADIO_STATUS,
+  ENABLE_ANSWERS_RADIO_STATUS,
+  SET_EDIT_ANSWERS,
+  SKIP_PRODUCT,
+  NOT_ELIGIBLE_DEPENDENT,
+  SHOWED_ERROR,
+} from '../../../Store/Slices/InsuredInfo';
+import { SET_All_INACTIVE } from '../../../Store/Slices/InsuredInfo';
 
 const Button = (props) => {
   const {
@@ -86,9 +98,14 @@ const Button = (props) => {
     modalButton,
     contentDataForm,
     shouldShowOnYes,
+    hideButton,
+    flexPlacement,
+    currentStep,
     ...rest
   } = props;
-// if(name ==='DependentInformation.save') console.log(disabled)
+  let testAnswers = [];
+  let shouldControlRadio = currentStep === 'CoverageSelection' || false;
+  // if(name ==='DependentInformation.save') console.log(disabled)
   let { disabledSubmitBtn, codeIsEntered, disableRegisterationProcess } = useSelector(
     (storeState) => storeState.disableButton
   );
@@ -98,9 +115,44 @@ const Button = (props) => {
   const radioSelectedValue = useSelector(
     (storeState) => storeState?.employeeProfile?.radioSelectedValue
   );
+  const radioSelectedValueIDTheft = useSelector(
+    (storeState) => storeState?.employeeProfile?.radioSelectedValueIDTheft
+  );
+  const radioSelectedValueLegalCoverage = useSelector(
+    (storeState) => storeState?.employeeProfile?.radioSelectedValueLegalCoverage
+  );
 
-  const {  policyRadioClicked } = useSelector((storeState) => storeState.registerationError);
-  const { questionsAnsweredForAll ,waiveInsureCoverage} = useSelector((storeState) => storeState.insuredInfo);
+  const radioSelectedValueTravel = useSelector(
+    (storeState) => storeState?.employeeProfile?.radioSelectedValueTravel
+  );
+
+  const { isYesradioDisclosureSelected } = useSelector(
+    (storeState) => storeState.registerationError
+  );
+  const { isYesradioDisclosureSelectedIdTheft } = useSelector(
+    (storeState) => storeState.registerationError
+  );
+
+  const {  isYesradioDisclosureSelectedTravel} = useSelector((storeState) => storeState.registerationError);
+
+  const { policyRadioClicked, coverageRadioClicked } = useSelector(
+    (storeState) => storeState.registerationError
+  );
+  const {
+    questionsAnsweredForAll,
+    waiveInsureCoverage,
+    selectedoptionId,
+    disableAll,
+    skipProduct,
+    notEligibleDependent,
+    dependentAnswers,
+    eligibilityMessages,
+    disableAnswersRadioStatus = false, //DependentInformation,
+    showedError = null,
+    CoverageSelection,
+    IdTheft,
+    currentScenario,
+  } = useSelector((storeState) => storeState.insuredInfo);
 
   let { hideContinueBtn, hideBackBtn } = useSelector((storeState) => storeState.stepForm);
 
@@ -110,12 +162,19 @@ const Button = (props) => {
   const [showLoader, setShowLoader] = useState(true);
   let { isAPICallInProgress } = useSelector((storeState) => storeState.entities.response);
   const { registerationError } = useSelector((storeState) => storeState);
+
   useEffect(() => {
     (name === 'UserAccountVerifyEmail.editEmail' ||
       name === 'MultiFactorAuthentication.editPhone') &&
       setHideEditButton(emailError);
   }, [emailError, buttonName]);
   const dispatch = useDispatch();
+  let noNeedToDisable =
+    currentScenario && !(currentScenario === 'cDefault' || currentScenario === 'cThird');
+  let DependentInformation;
+  if (currentStep === 'CoverageSelection') DependentInformation = CoverageSelection;
+  else if (currentStep === 'IdTheft') DependentInformation = IdTheft;
+  else DependentInformation = null;
 
   const error = () => toast.error('Please enter security code.');
   let disabledVerifyBtn;
@@ -123,6 +182,22 @@ const Button = (props) => {
   let disabledNewBtn;
 
   if (radioSelectedValue == 'Waive' && name == 'CoverageSelection.continueTableCoverageButton') {
+    label = 'Continue to Next product';
+    // disabledNewBtn = false;
+  }
+  if (radioSelectedValueIDTheft == 'Waive' && name == 'IdTheft.continueTableCoverageButton') {
+    label = 'Continue to Next product';
+    // disabledNewBtn = false;
+  }
+  if (
+    radioSelectedValueLegalCoverage == 'Waive' &&
+    name == 'LegalCoverage.continueTableCoverageButton'
+  ) {
+    label = 'Continue to Next product';
+    // disabledNewBtn = false;
+  }
+
+  if (radioSelectedValueTravel == 'Waive' && name == 'Travel.continueTableCoverageButton') {
     label = 'Continue to Next product';
     // disabledNewBtn = false;
   }
@@ -152,7 +227,9 @@ const Button = (props) => {
   // },[isYesradioSelected])
 
   // registerationError.hasError && registerationError.errorCount >= 3 && showAlert()
-
+  let notEligible = false;
+  let t;
+  let test = [];
   const handleClick = (event) => {
     if (props.parentButtonAction) {
       props.parentButtonAction(event, props.element);
@@ -185,6 +262,7 @@ const Button = (props) => {
           showLoader && <Loader loading={showLoader} />;
         }
         $(`#${modalName}`).modal('toggle');
+        $('#video1')?.get(0)?.play();
         if (props && props.formik) {
           props.formik.resetForm();
         }
@@ -211,6 +289,7 @@ const Button = (props) => {
             },
             ...props.formik.values,
           });
+        props.formik.resetForm();
       }
     }
 
@@ -299,11 +378,76 @@ const Button = (props) => {
     if (name === 'DependentInformation.save') dispatch(HIDE_ROW(false));
 
     if (name === 'DependentInformation.addDependent') dispatch(HIDE_ROW(false));
+    if (name === 'CoverageSelection.continueProductButton' && !noNeedToDisable) {
+      let temp = [];
+      let ltempLen = DependentInformation?.filter((arr) => arr.questionsAnswers);
 
-    // disabledVerifyBtn = disableVerifyEmailButton && name === 'UserAccountVerifyEmail.verifyEmail';
-    onClick && onClick(event);
+      let t = [];
+      if (ltempLen?.length > 0)
+        for (let i = 0; i < ltempLen.length; i++) {
+          t[i] = selectedoptionId.filter(
+            (arr) => arr.slice(0, 1) === String(i) && arr.includes('No')
+          ); //?
+
+          temp[i] = selectedoptionId.filter(
+            (arr) => arr.slice(0, 1) === String(i) && arr.includes('No')
+          );
+        }
+
+      if (t[0]?.length > 0 || t[1]?.length > 0) {
+        shouldControlRadio && dispatch(DISABLE_ANSWERS_RADIO_STATUS({ currentStep: currentStep }));
+      }
+
+      if (shouldControlRadio) {
+        dispatch(SET_ELIGIBILITY_MESSAGES(temp));
+        !showedError &&
+          dispatch(SET_DEPENDENT_ELIGIBILITY({ temp: temp, currentStep: currentStep }));
+        dispatch(SHOWED_ERROR(true));
+      }
+    }
+    if (name === 'CoverageSelection.editInsuredSectionButton') {
+      let test = [];
+      let ltempLen = DependentInformation.filter((arr) => arr.questionsAnswers);
+      if (ltempLen.length > 0)
+        for (let i = 0; i < ltempLen.length; i++) {
+          selectedoptionId.filter((arr) =>
+            arr.slice(0, 1) === String(i) && arr.includes('No') ? (test[i] = 1) : ''
+          );
+          let t = selectedoptionId.filter(
+            (arr) => arr.slice(0, 1) === String(i) && arr.includes('No')
+          );
+          let t1 = eligibilityMessages.filter(
+            (arr) => arr.slice(0, 1) === String(i) && arr.includes('No')
+          );
+          t.length > 0 &&
+            dispatch(
+              ENABLE_ANSWERS_RADIO_STATUS({ index: i, editStatus: true, currentStep: currentStep })
+            );
+        }
+      dispatch(SHOWED_ERROR(false));
+    }
+    let toggleEdit = false;
+    if (name !== 'CoverageSelection.continueProductButton' || noNeedToDisable)
+      onClick && onClick(event);
+    else {
+      toggleEdit = !toggleEdit;
+      let ltempLen = DependentInformation?.filter((arr) => arr.questionsAnswers);
+      if (ltempLen?.length > 0)
+        for (let i = 0; i < ltempLen.length; i++) {
+          selectedoptionId.filter((arr) =>
+            arr.slice(0, 1) === String(0) && arr.includes('No') ? (test[i] = 1) : ''
+          );
+          dispatch(SET_EDIT_ANSWERS({ index: i, editStatus: false }));
+        }
+      dispatch(SET_All_INACTIVE());
+      dispatch(SKIP_PRODUCT());
+
+      dispatch(NOT_ELIGIBLE_DEPENDENT());
+      showedError && onClick && onClick(event, test.length !== 0);
+    }
+    dispatch(CHANGE_BUTTON_WIDTH(false))
+
   };
-
   const handleMouseEnter = (event) => {
     onMouseEnter && onMouseEnter(event);
   };
@@ -359,14 +503,31 @@ const Button = (props) => {
     name === 'MultiFactorAuthentication.submitButton' && disabledSubmitBtn;
   const disabledContinueButton =
     (name === 'registerationBtn' || name === 'continueBtn') && disableRegisterationProcess;
-    const shouldDisableButton =
+  const shouldDisableButton =
     disabledVerifyBtn ||
     disabledSubmitButton ||
     disabledContinueButton ||
-    (name==='CoverageSelection.continueProductButton' && 
-    ! (waiveInsureCoverage || questionsAnsweredForAll))||
-   (name==='CoverageSelection.continueTableCoverageButton' &&  !((policyRadioClicked===true ||policyRadioClicked==false) ||radioSelectedValue === 'Waive' ||  !radioSelectedValue==-1) )||
-   ((name === 'registerationBtn' || name === 'continueBtn' ) && disabled) ;
+    (name === 'CoverageSelection.continueProductButton' &&
+      !(waiveInsureCoverage || questionsAnsweredForAll)) ||
+    (name === 'CoverageSelection.continueTableCoverageButton' &&
+      !(
+        (policyRadioClicked !== null && coverageRadioClicked !== null) ||
+        radioSelectedValue === 'Waive' ||
+        !radioSelectedValue == -1
+      )) ||
+    (name === 'IdTheft.continueTableCoverageButton' && radioSelectedValueIDTheft == -1) ||
+    (name === 'LegalCoverage.continueTableCoverageButton' &&
+      radioSelectedValueLegalCoverage == -1) ||
+      (name==='Travel.continueTableCoverageButton' &&  ( radioSelectedValueTravel==-1) )||
+    (name === 'CoverageSelection.continueFormButton' &&
+      !(isYesradioDisclosureSelected === true || isYesradioDisclosureSelected == false)) ||
+      (name==='Travel.continueFormButton' &&  !((isYesradioDisclosureSelectedTravel===true || isYesradioDisclosureSelectedTravel===false  ))) ||
+    (name === 'IdTheft.continueFormButton' &&
+      !(
+        isYesradioDisclosureSelectedIdTheft === true ||
+        isYesradioDisclosureSelectedIdTheft === false
+      )) ||
+    ((name === 'registerationBtn' || name === 'continueBtn') && disabled);
 
   let addClasses;
   let adClasses;
@@ -407,7 +568,13 @@ const Button = (props) => {
       {/* <div className={((shouldShowOnYes && !isYesradioSelected) || (radioSelectedValue!='Waive' || radioSelectedValue != -1) )? 'hideElement ' + additionalClasses : 'floatingLabel  '+ additionalClasses} hidden={hidden}> */}
       <button
         {...buttonId}
-        style={!shouldDisableButton ? (config && config.style) || {} : disablesStyle}
+        style={
+          !noNeedToDisable
+            ? !shouldDisableButton
+              ? (config && config.style) || {}
+              : disablesStyle
+            : {}
+        }
         name={name || id}
         // id ={id}
         buttonPurpose={buttonPurpose}
@@ -419,7 +586,7 @@ const Button = (props) => {
             : adClasses
         }
         disabled={
-          buttonPurpose
+          !noNeedToDisable && buttonPurpose
             ? false
             : !continueBtnSpecial
             ? loading || disabled
@@ -433,11 +600,30 @@ const Button = (props) => {
         onClick={loading || stpClick ? undefined : handleClick}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        hidden={hideVerifyBtn || hideVerifyEmailBtn || hideEditButton || hidden}
-        // hidden={test || hidden}
-        // hidden={hidden}
+        hidden={
+          hideVerifyBtn ||
+          hideVerifyEmailBtn ||
+          hideEditButton ||
+          hidden ||
+          (disableAnswersRadioStatus !== true && hideButton)
+        }
         {...rest}
       >
+        {/* // hidden={hideVerifyBtn || hideVerifyEmailBtn || hideEditButton || hidden }
+      //  hidden={hideVerifyBtn || hideVerifyEmailBtn || hideEditButton || hidden || (disableAnswersRadioStatus!== true && hideButton)}
+        //  hidden={hideVerifyBtn || hideVerifyEmailBtn ||  hidden|| (disableAnswersRadioStatus!== true && hideButton) }
+
+         
+        // hidden={hideVerifyBtn || hideVerifyEmailBtn || hideEditButton || hidden || (disableAnswersRadioStatus!== true && hideButton)}
+        // hidden={hideVerifyBtn || hideVerifyEmailBtn || hideEditButton || hidden || 
+        //   (((testAnswers[0] && testAnswers[0].length!==0) ||( testAnswers[1] && testAnswers[1].length!==0))  && hideButton)}
+
+          // (((test[0] && test[0].length > 0) || (test[0] && test[1].length > 0))  && hideButton)}
+
+        // hidden={test || hidden}
+        // hidden={hidden}
+        // {...rest}
+      // > */}
         {/* {icon && <Icon icon={['fas', 'plus']} />} */}
         {icon && <Icon icon={icon} />}
 

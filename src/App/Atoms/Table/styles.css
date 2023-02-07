@@ -104,3 +104,6 @@
   border-radius: 5px;
   background: #ebebeb;
 }
+.custom-style-coverage-selection{
+ width:  1rem !important;
+}

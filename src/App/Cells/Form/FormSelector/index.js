@@ -18,6 +18,7 @@ import { callLoggedUserEntity } from '../../../../Store/Slices/Auth/loggedUserEn
 import { cumsum } from 'd3';
 
 function FormSelector(props) {
+
   let history = useHistory();
   const dispatch = useDispatch();
   let [redirectCallStarted, setRedirectCallStarted] = useState(false);
@@ -33,8 +34,8 @@ function FormSelector(props) {
     formik,
     data,
     content,
-    deleteRecord = () => {},
-    editRecord = () => {},
+    deleteRecord = () => { },
+    editRecord = () => { },
     showContent = [],
     displayContent = {},
   } = props;
@@ -64,11 +65,11 @@ function FormSelector(props) {
     formReferenceLinkText,
   } = confirmation || {};
 
-  const { layoutData, currentForm, formElements} = props;
+  const { layoutData, currentForm, formElements } = props;
   // const { contentData } = props;
 
   useEffect(() => {
-    $('#errorModal').on('shown.bs.modal', function () {});
+    $('#errorModal').on('shown.bs.modal', function () { });
   }, []);
   useEffect(() => {
     $('#errorModal').modal('show');
@@ -122,13 +123,14 @@ function FormSelector(props) {
       let curStep = formListNames.indexOf(itemKey);
       /* element, isMultiple and multiConfig information are collected from forms which is specific for page */
       let elements = currentForm ? currentForm.elements : null;
-     
+
       let treeCard = currentForm ? (currentForm.treedata ? true : false) : false;
       let isMultiple = currentForm ? currentForm.isMultiple : false;
       let multiConfig = currentForm && currentForm.isMultiple ? currentForm.multiConfig : {};
       let changeConfig = currentForm && currentForm.changeConfig;
       let triConfig = currentForm && currentForm.triConfig;
       let listElements = currentForm && currentForm.listElements;
+      let productTable = currentForm && currentForm.productTable;
       //added sectionPanels
       let sectionPanels = (currentForm && currentForm.sectionPanels) || {};
       const hasSections = Object.keys(sectionPanels).length > 0;
@@ -152,8 +154,8 @@ function FormSelector(props) {
       //Readonly field value
       if (elements) {
         serviceHelper.setReadOnlyValueMapping(elements, formik);
-      }  
-   
+      }
+
       SetContentData((prevContentData) => {
         if (
           content &&
@@ -177,7 +179,7 @@ function FormSelector(props) {
               currentForm && currentForm[innerItemKey] && currentForm[innerItemKey].triConfig;
             let listElements =
               currentForm && currentForm[innerItemKey] && currentForm[innerItemKey].listElements;
-
+            let productTable = currentForm && currentForm[innerItemKey] && currentForm[innerItemKey].productTable;
 
             //added below code for sectionpanels
             let sectionPanels =
@@ -206,6 +208,7 @@ function FormSelector(props) {
                   listElements={listElements}
                   innerForm={true}
                   innerFormName={innerItemKey}
+                   productTable={productTable}
                   content={
                     itemKey.includes('AddInsured')
                       ? contentData.innerFormContent['AddInsuredInformation']
@@ -262,6 +265,7 @@ function FormSelector(props) {
                 editRecord={editRecord}
                 showContent={showContent}
                 displayContent={displayContent}
+                 productTable={productTable}
               />,
             ],
           };
@@ -419,7 +423,7 @@ function FormSelector(props) {
             lastName={lastName}
             name={name}
             selectedTheme={selectedTheme}
-            // formReferenceLink={formReferenceLink}
+          // formReferenceLink={formReferenceLink}
           ></SuccessMessagePage>
           // <div>
           //   <div className="confirmationContainer">

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { useDispatch, useSelector } from 'react-redux';
 // import './styles.css';
 import { Styles } from './styles';
 import moment from 'moment';
@@ -7,13 +8,27 @@ import Checkbox from '../Checkbox';
 import Button from '../Button';
 import RadioButton from '../RadioButton';
 import { RADIO_SELECTED_VALUE } from '../../../Store/Slices/EmployeeProfile';
+import { CHANGE_BUTTON_WIDTH, DISABLE_PRODUCT_SELECTION } from '../../../Store/Slices/DisableButton';
 import Linker from '../Linker';
+
 const Table = (props) => {
-  const { body = [], headers, hasWaiveCoverage, setOptionSelected, optionSelected, hideElement } = props;
+  const {
+    body = [],
+    headers,
+    hasWaiveCoverage,
+    setOptionSelected,
+    optionSelected,
+    hideElement,
+  } = props;
+
+  const dispatch = useDispatch();
   let [sortedClicked, setSortedClicked] = useState(false);
   let [rowElements, setRowElements] = useState();
   let [prevIndex, setPrevIndex] = useState(-1);
   let [selectedRows, setSelectedRows] = useState([]);
+  const radioSelectedValue = useSelector(
+    (storeState) => storeState?.employeeProfile?.radioSelectedValue
+  );
 
   const {
     isExpandedRows = false,
@@ -22,7 +37,8 @@ const Table = (props) => {
     downArrow = 'arrow-down.svg',
     isViewRowDetails,
   } = props;
-  
+
+
   // State variable to keep track of all the expanded rows
   // By default, nothing expanded. Hence initialized with empty array.
   const [expandedRows, setExpandedRows] = useState([]);
@@ -30,6 +46,7 @@ const Table = (props) => {
   const [expandState, setExpandState] = useState({});
   let upArrowSrc;
   let downArrowSrc;
+
 
   try {
     upArrowSrc = require(`../../../Assets/Images/${upArrow}`).default;
@@ -42,7 +59,7 @@ const Table = (props) => {
     downArrowSrc = '';
   };
 
-  const handleEpandRow = (event, id) => {
+  const handleExpandRow = (event, id) => {
     const currentExpandedRows = expandedRows;
     const isRowExpanded = currentExpandedRows.includes(id);
 
@@ -59,6 +76,52 @@ const Table = (props) => {
       currentExpandedRows.concat(id);
     setExpandedRows(newExpandedRows);
   }
+
+  const radioSelectedValueIDTheft = useSelector(
+    (storeState) => storeState?.employeeProfile?.radioSelectedValueIDTheft
+  );
+
+  const radioSelectedValueLegalCoverage = useSelector(
+    (storeState) => storeState?.employeeProfile?.radioSelectedValueLegalCoverage
+  );
+
+  const radioSelectedValueTravel = useSelector(
+    (storeState) => storeState?.employeeProfile?.radioSelectedValueTravel
+  );
+  console.log("radioSelectedValue", radioSelectedValueLegalCoverage);
+  const currentStep = useSelector((storeState) => storeState.stepForm.currentStep);
+  useEffect(() => {
+    if (currentStep == 'CoverageSelection') {
+      setOptionSelected(radioSelectedValue);
+    }
+
+    if (
+      currentStep == 'IdTheft' &&
+      radioSelectedValueIDTheft !== '' &&
+      radioSelectedValueIDTheft !== -1 &&
+      radioSelectedValue !== 'Waive'
+    ) {
+      setOptionSelected(radioSelectedValueIDTheft);
+    }
+    if (currentStep == "LegalCoverage") {
+      setOptionSelected(radioSelectedValueLegalCoverage)
+    }
+
+    if (
+      currentStep == 'Travel' &&
+      radioSelectedValueTravel !== '' &&
+      radioSelectedValueTravel !== -1 &&
+      radioSelectedValue !== 'Waive'
+    ) {
+      setOptionSelected(radioSelectedValueTravel);
+    }
+
+  }, []);
+
+  const handleChange = () => {
+    setOptionSelected('Waive');
+    dispatch(CHANGE_BUTTON_WIDTH({ status: true, currentStep: currentStep }))
+  };
 
   function sortIndex(index) {
     if (index !== prevIndex) {
@@ -166,12 +229,14 @@ const Table = (props) => {
         </th>
       );
     } else {
+      console.log("header", header);
       return (
         <>
           <Styles />
           <th
-            className={`header-no-wrap colHeader ${(header.config && header.config.className) || ''
-              }`}
+            className={currentStep == "LegalCoverage" && header.value != "COST PER PAY PERIOD" ? `header-no-wrap colHeader custom-style-coverage-selection ${(header.config && header.config.className) || ''
+              } ` : `header-no-wrap colHeader ${(header.config && header.config.className) || ''
+              } `}
             scope="col"
             style={header.config && header.config.style}
             onClick={(e) => sortIndex(headerIndex)}
@@ -182,6 +247,7 @@ const Table = (props) => {
       );
     }
   });
+
   useEffect(() => {
     let tableData;
     let elements = body.map((row, rowIndex) => {
@@ -197,7 +263,7 @@ const Table = (props) => {
       let key = 1;
       let rowClass;
       const cellElements = row.map((cellContent, cellIndex) => {
-        if (cellContent.value === 'Low' || cellContent.value === 'High') rowClass = 'coverage-data';
+        if (cellContent.value === 'Low' || cellContent.value === 'High' || cellContent.value === 'Pro') rowClass = 'coverage-data';
         // Formats the date value
         if (cellContent.valueType === 'date' && cellContent.value) {
           let date = new Date(cellContent.value + 'T00:00:00');
@@ -236,7 +302,7 @@ const Table = (props) => {
             key={cellIndex}
           >
             {isExpandedRows && (cellIndex === 0) &&
-              (<span className='tableExpandImg' onClick={(event) => isExpandedRows && handleEpandRow(event, rowIndex)}>{
+              (<span className='tableExpandImg' onClick={(event) => isExpandedRows && handleExpandRow(event, rowIndex)}>{
                 expandedRows.includes(rowIndex) ? (<img
                   src={upArrowSrc}
                   className=""
@@ -246,10 +312,12 @@ const Table = (props) => {
                   className=""
                   alt="downArrowSrc"
                 />}</span>)}
+
             {tableData ? tableData : ''}
           </td>
         );
       });
+
       // return <tr key={rowIndex}>{cellElements}</tr>;
       return (
         <>
@@ -263,9 +331,8 @@ const Table = (props) => {
             <tr>
               <td colSpan={cellElements.length}>
                 {(expandState[rowIndex]) && tableExpandedRow[rowIndex]}
-                <button type="button" className="linkBtn" onClick={(event) => isViewRowDetails && handleEpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</button>
-                {/* <Button onClick={(event) => isViewRowDetails && handleEpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</Button> */}
-                {/* <Linker to={`/enrollment/enrollmentSummary/${rowIndex}`} onClick={(event) => isExpandedRows && handleEpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</Linker> */}
+                <a onClick={(event) => isViewRowDetails && handleExpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</a>
+                {/* <Linker to={'/enrollment/enrollmentSummary'} onClick={(event) => isExpandedRows && handleEpandRow(event, rowIndex)}>{(expandState[rowIndex]) ? 'Hide Details' : 'View Details'}</Linker> */}
               </td>
             </tr>
           )}
@@ -274,13 +341,16 @@ const Table = (props) => {
     });
     setRowElements(elements);
   }, [body, sortedClicked, expandState, expandedRows]);
-
   const { tableHeaderStyle = {} } = props;
-  let additionalClasses = hideElement
-    ? 'hideElement'
-    : ``;
+  let additionalClasses = hideElement ? 'hideElement' : ``;
   return (
-    <div className={additionalClasses ? additionalClasses : `table-responsive scrollbar ${props.classNameWrapper} `}>
+    <div
+      className={
+        additionalClasses
+          ? additionalClasses
+          : `table-responsive scrollbar ${props.classNameWrapper} `
+      }
+    >
       {/* <table className={`table atomTable ${props.className}`}> */}
       <table
         className={
@@ -300,8 +370,16 @@ const Table = (props) => {
                 <input
                   className=""
                   type="radio"
-                  onChange={() => setOptionSelected('Waive')}
-                  checked={optionSelected == 'Waive'}
+                  onChange={handleChange}
+                  // checked={(radioSelectedValue=="Waive" && currentStep=="CoverageSelection") || (radioSelectedValue=="Waive" && currentStep=="IdTheft")? true : optionSelected == 'Waive'}
+                  // checked={radioSelectedValue=="Waive" ? true : optionSelected == 'Waive'}
+
+                  checked={
+                    (currentStep == 'CoverageSelection' && radioSelectedValue == 'Waive') ||
+                      (currentStep == 'IdTheft' && radioSelectedValueIDTheft == 'Waive') || (currentStep == 'LegalCoverage' && radioSelectedValueLegalCoverage == 'Waive') || (currentStep == 'Travel' && radioSelectedValueTravel == 'Waive')
+                      ? true
+                      : optionSelected == 'Waive'
+                  }
                 />
                 <span className="ml-3">Waive Coverage</span>
               </div>
@@ -310,6 +388,7 @@ const Table = (props) => {
         )}
       </table>
     </div>
+    
   );
 };
 Table.propTypes = {

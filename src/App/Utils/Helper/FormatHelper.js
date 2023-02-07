@@ -11,13 +11,26 @@ class FormatHelper {
   shouldCursorJump = (isEdit, event) => {
     let len = event.target.value.length;
     let caret = event.target.selectionStart;
-    if ((  isEdit ||  len>= 11) && (caret <= 3 || caret <= 14)) 
+       // if ((  isEdit ||  len>= 11) && (caret <= 3 || caret <= 14)) 
+    if ((  isEdit ||  len>= 12) && (caret <= 14)) 
+
+        return(false)
+      else 
+        return(true)
+  };
+  //123-45-6789
+  shouldCursorJumpSSN = (isEdit, event) => {
+    let len = event.target.value.length;
+    let caret = event.target.selectionStart;
+    // if ((  isEdit ||  len>= 9) && (caret <= 3 || caret <= 9)) 
+    if ((  isEdit ||  len>= 9) && ( caret <= 11)) 
+
         return(false)
       else 
         return(true)
   };
   
-  /** 1 (234) 567 8910 => handle 234 */
+  /** 1(234)567 8910 => handle 234 */
   handleMobileSecondGroup = (event, shouldCursorJump) => {
     let caret = event.target.selectionStart;
     const element = event.target;
@@ -31,14 +44,38 @@ class FormatHelper {
       return false;
   };
 
-  
+  handleSSNSecondGroup = (event, shouldCursorJump) => {
+    let caret = event.target.selectionStart;
+    const element = event.target;
+        if (
+      (element.selectionStart >= 4 &&  !shouldCursorJump) || 
+      (caret < 4 )
+    ) 
+      return true;
+    else
+      return false;
+  };
+
  
-  /** (234) 567 8910 => handle 567 */
+  /** (1(234)567 8910 => handle 567 */
   handleMobileThirdGroup = (event, shouldCursorJump) => {
     let caret = event.target.selectionStart;
     const element = event.target;
     if (
       (event.target.value.length < 14) && (
+       (caret >= 3  && shouldCursorJump) || 
+       (element.selectionStart >= 2 && shouldCursorJump)
+      )
+    ) 
+      return true;
+    else
+      return false;
+  };
+  handleSSNThirdGroup = (event, shouldCursorJump) => {
+    let caret = event.target.selectionStart;
+    const element = event.target;
+    if (
+      (event.target.value.length < 11) && (
        (caret >= 3  && shouldCursorJump) || 
        (element.selectionStart >= 2 && shouldCursorJump)
       )
@@ -137,6 +174,14 @@ class FormatHelper {
     } else {
       return value;
     }
+  };
+
+  getFormatSSN = (input) => {
+    if (!input) return input;
+    let val = input.replace(/[^\d]/g, '');
+    val = val.replace(/^(\d{3})(\d{1,2})/, '$1-$2');
+    val = val.replace(/^(\d{3})-(\d{2})(.+)/, '$1-$2-$3');
+   return(val.substring(0, 11))
   };
 }
 export default FormatHelper;

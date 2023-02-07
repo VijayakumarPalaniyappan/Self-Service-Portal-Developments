@@ -65,6 +65,12 @@ const slice = createSlice({
     RADIO_DISCLOSURE_SELECTED: (registerationError, action) => {
       registerationError.isYesradioDisclosureSelected= action.payload;
     },
+    RADIO_DISCLOSURE_SELECTED_IDTHEFT: (registerationError, action) => {
+      registerationError.isYesradioDisclosureSelectedIdTheft= action.payload;
+    },
+    RADIO_DISCLOSURE_SELECTED_TRAVEL: (registerationError, action) => {
+      registerationError.isYesradioDisclosureSelectedTravel= action.payload;
+    },
     COVERAGE_RADIO_CLICKED : (registerationError, action) => {
       registerationError.coverageRadioClicked= action.payload;
     },
@@ -75,6 +81,6 @@ const slice = createSlice({
 });
 
 
-export const { HAS_ERROR, HIDE_ERROR_MESSAGE, HIDE_COL, SHOW_ALERT, EMP_BAD_REQUEST, LOCK_CONTINUE_BUTTON ,RADIO_YES_SELECTED,RADIO_DISCLOSURE_SELECTED,COVERAGE_RADIO_CLICKED,POLICY_RADIO_CLICKED } = slice.actions;
+export const { HAS_ERROR, HIDE_ERROR_MESSAGE, HIDE_COL, SHOW_ALERT, EMP_BAD_REQUEST, LOCK_CONTINUE_BUTTON ,RADIO_YES_SELECTED,RADIO_DISCLOSURE_SELECTED,COVERAGE_RADIO_CLICKED,POLICY_RADIO_CLICKED,RADIO_DISCLOSURE_SELECTED_IDTHEFT,RADIO_DISCLOSURE_SELECTED_TRAVEL } = slice.actions;
 
 export default slice.reducer;

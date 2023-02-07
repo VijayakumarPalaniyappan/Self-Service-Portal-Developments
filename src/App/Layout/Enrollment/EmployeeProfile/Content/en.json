@@ -51,8 +51,36 @@
       "displayName": "Coverage Selection",
       "title": "",
       "viewConentOnly": "true",
+      "skipAndGo": false,
+      "hasSpecialXPadding": true,
+      "specialXPadding": " px-xl-4 px-lg-4 px-md-4 mx-xl-0 mx-lg-0 mx-md-2 px-0 "
+    },
+
+    "IdTheft": {
+      "displayName": "Identity Theft",
+      "title": "",
+      "viewConentOnly": "true",
       "skipAndGo": false
     },
+    "LegalCoverage": {
+      "displayName": "Legal Coverage",
+      "title": "",
+      "viewConentOnly": "true",
+      "skipAndGo": false
+    },
+    "Travel": {
+      "displayName": "Travel",
+      "title": "",
+      "viewConentOnly": "true",
+      "skipAndGo": false
+    },
+    "CriticalIllness": {
+      "displayName": "Critical Illness",
+      "title": "",
+      "viewConentOnly": "true",
+      "skipAndGo": false
+    },
+
 
     "Coverage": {
       "displayName": "Coverage",

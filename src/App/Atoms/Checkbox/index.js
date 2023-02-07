@@ -48,6 +48,8 @@ const Checkbox = (props) => {
   const checkboxValuesFromRedux = useSelector(
     (storeState) => storeState?.process?.enrollmentUIProcess[0]
   );
+
+  const { waiveInsureCoverage=false} = useSelector((storeState) => storeState.insuredInfo);
 //   useEffect(() => {
 //   if (
 //     name === 'CoverageSelection.hideDescription' 
@@ -323,7 +325,9 @@ const Checkbox = (props) => {
               id={id}
               type="checkbox"
               // checked={ (additionalCheck&& value==undefined) ? {checked}:"" }
-              checked=""
+              // checked=""
+              checked={name==='CoverageSelection.waiveCoverage' ? waiveInsureCoverage: ''}
+
               // checked={checked} //product selection will work
               onChange={handleChange}
               disabled={disabled}

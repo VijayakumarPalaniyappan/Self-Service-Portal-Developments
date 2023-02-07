@@ -165,3 +165,7 @@ h5 {
       padding: 0rem!important;
     }
   } */
+.logo-fixed-size {
+  height: 56px;
+  width: 78px;
+}

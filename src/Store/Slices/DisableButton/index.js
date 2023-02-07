@@ -7,7 +7,13 @@ const slice = createSlice({
     disabledSubmitBtn: false,
     codeIsEntered: false,
     disableRegisterationProcess: false,
-    disableProductSelection:true
+    disableProductSelection:true,
+    changeButtonWidth: false,
+    stepsButton: false,
+    CoverageSelection: false,
+    IdTheft: false,
+    LegalCoverage : false,
+    CriticalIllness: false,
   },
   reducers: {
     // action => action handler
@@ -26,9 +32,15 @@ const slice = createSlice({
     DISABLE_PRODUCT_SELECTION: (disableButton, action) => {
       disableButton.disableProductSelection= action.payload.disabled;
     },
+    CHANGE_BUTTON_WIDTH: (disableButton, action) => {
+      if(action.payload.currentStep){
+        let key = action.payload.currentStep;
+        disableButton[key] = action.payload.status;
+      }
+    },
   },
 });
 
-export const { DISABLE_CONTINUE_BUTTON, DISABLE_SUBMIT_BUTTON, DISABLE_ENTER_CODE , DISABLE_PROCESS,DISABLE_PRODUCT_SELECTION} = slice.actions;
+export const { DISABLE_CONTINUE_BUTTON, DISABLE_SUBMIT_BUTTON, DISABLE_ENTER_CODE , DISABLE_PROCESS,DISABLE_PRODUCT_SELECTION, CHANGE_BUTTON_WIDTH} = slice.actions;
 
 export default slice.reducer;

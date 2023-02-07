@@ -2,10 +2,14 @@ const FileUpload = (props) => {
     const {
         name,
         onChange,
-        id } = props
+        id, value, element } = props
 
     return (
-        <input name={name || id} id={name || id} onChange={onChange} type="file" />
+        <>
+            {element && element.showFileName && <label>{value} </label>}
+            <input name={name || id} id={name || id} onChange={onChange} type="file" />
+        </>
+
     )
 }
 

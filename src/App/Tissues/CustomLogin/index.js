@@ -122,13 +122,13 @@ const Customlogin = (props) => {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    const captchaToken = await recaptchaRef.current.executeAsync();
-    if (captchaToken) {
-      const recaptchaResponse = await dispatch(
-        callRecaptchaValidator(captchaToken)
-      );
-      const successCaptcha = recaptchaResponse && recaptchaResponse.data && recaptchaResponse.data._Result && recaptchaResponse.data._Result.success;
-      if ( successCaptcha ) {
+    // const captchaToken = await recaptchaRef.current.executeAsync();
+    // if (captchaToken) {
+    //   const recaptchaResponse = await dispatch(
+    //     callRecaptchaValidator(captchaToken)
+    //   );
+    //   const successCaptcha = recaptchaResponse && recaptchaResponse.data && recaptchaResponse.data._Result && recaptchaResponse.data._Result.success;
+    //   if ( successCaptcha ) {
         setRecaptchaError(false);
         /* function to submit login credentials and to call userEntity */
         setShowLoader(true);
@@ -208,11 +208,11 @@ const Customlogin = (props) => {
           setShowLoader(false);
           dispatch(SHOW_LOADER(false));
         }
-      } else {
-        setRecaptchaError(true);
-        recaptchaRef.current.reset();
-      }
-    } 
+      // } else {
+      //   setRecaptchaError(true);
+      //   recaptchaRef.current.reset();
+      // }
+    // } 
 
     // else if(captchaToken && props.type == "Configurator"){
 
@@ -299,7 +299,7 @@ const Customlogin = (props) => {
                     <img
                        src={logo? logo: require(`../../../Assets/Images/logo_acme.svg`).default}
                       alt=""
-                      className="img-responsive pt-3 "
+                      className="img-responsive pt-3 logo-fixed-size"
                       id="client-logo"
                     />
                   </div>
@@ -315,7 +315,7 @@ const Customlogin = (props) => {
             <div className="row ">
               {' '}
               <div className="col-12   ">
-                <p className="logInTitle  mb-0 mt-4  ">{subtitle}</p>
+                <p className="logInTitle  mb-3 mt-4  ">{subtitle}</p>
               </div>
               
               <div className="col-12 ">
@@ -412,11 +412,11 @@ const Customlogin = (props) => {
                 </Button>
               </div>
             </div>
-            <Recaptcha
+            { /* <Recaptcha
               recaptchaRef={recaptchaRef}
               siteKey={appConfig.RECAPTCHA_KEY}
               isVisible={false}
-            />
+                /> */}
           </form>
           <div>
             {/* <Linker className="btn btn-primary" to="/userRegistration">

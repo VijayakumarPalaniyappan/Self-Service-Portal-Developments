@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 
 import './styles.css';
 
-const Section = (props) => {
+const TextArea = (props) => {
   const {
     id,
     name,
@@ -59,8 +59,7 @@ const Section = (props) => {
     props.parentTextAreaAction && props.parentTextAreaAction(event,formik.values);
   };
 
-  // var text = value.split(".");
-  // var str = text.join('.</br>');
+ 
 
   const handleBlur = (event) => {
     event.preventDefault();
@@ -78,12 +77,9 @@ const Section = (props) => {
         onBlur={handleBlur}
         onFocus={handleFocus}        
         value={value}
-        rows="10"
-        cols="50"
+       rows ={rows}
         required={required}
         disabled = {disabled  }
-        // style="background-color: #F4F4F4"
-        // rows={rows}
         // className={classes + className}
         className={
           (value && requiredValidation) || !requiredValidation
@@ -91,24 +87,6 @@ const Section = (props) => {
             : 'w-100 required ' + classes
         }
       />
-      <div class="divScroll">
-     <section id="section1">
- 
-<h2>WWF History</h2>
-<p>The World Wide Fund for Nature (WWF) is an international organization working on issues regarding the conservation, research and restoration of the environment, formerly named the World Wildlife Fund. WWF was founded in 1961.</p>
-<p>The World Wide Fund for Nature (WWF) is an international organization working on issues regarding the conservation, research and restoration of the environment, formerly named the World Wildlife Fund. WWF was founded in 1961.</p>
-<p>The World Wide Fund for Nature (WWF) is an international organization working on issues regarding the conservation, research and restoration of the environment, formerly named the World Wildlife Fund. WWF was founded in 1961.</p>
-<p>The World Wide Fund for Nature (WWF) is an international organization working on issues regarding the conservation, research and restoration of the environment, formerly named the World Wildlife Fund. WWF was founded in 1961.</p>
-<p>The World Wide Fund for Nature (WWF) is an international organization working on issues regarding the conservation, research and restoration of the environment, formerly named the World Wildlife Fund. WWF was founded in 1961.</p>
-
-</section>
-</div>
-
-<section>
-<h2>WWF's Symbol</h2>
-<p>The Panda has become the symbol of WWF. The well-known panda logo of WWF originated from a panda named Chi Chi that was transferred from the Beijing Zoo to the London Zoo in the same year of the establishment of WWF.</p>
-</section>
-
       {label && (
         <label className={focus  ? 'isFocused' : ''} htmlFor={name || id}>
           {label}
@@ -118,7 +96,7 @@ const Section = (props) => {
     </div>
   );
 };
-Section.propTypes = {
+TextArea.propTypes = {
   id: PropTypes.string,
   name: PropTypes.string,
   label: PropTypes.string,
@@ -131,7 +109,7 @@ Section.propTypes = {
   required: PropTypes.bool,
   defaultValue: PropTypes.string,
 };
-Section.defaultProps = {
+TextArea.defaultProps = {
   value: '',
   hidden: false,
   className: '',
@@ -141,4 +119,4 @@ Section.defaultProps = {
   defaultValue: null,
 };
 
-export default Section;
+export default TextArea;

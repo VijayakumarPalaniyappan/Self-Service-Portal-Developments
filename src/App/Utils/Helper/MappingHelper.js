@@ -598,15 +598,15 @@ class ServiceHelper {
   }
 
   //populate value on check box click
-  populateValues(element, formik, formName, props, checked, formikInRedux) {
+  populateValues(element, formik, formName, props, checked, formikInRedux, data) {
     let tempFormik = formik;
     let formikKeyElements = element.populateValue.to;
     let formikKeyValues = element.populateValue.from;
     formikKeyElements.forEach((key, index) => {
-      // const value = formik.values[element.populateValue.formName][formikKeyValues[index]];
-      const value =
-        formik.values[element.populateValue.formName][formikKeyValues[index]] ||
-        formikInRedux[formikKeyValues[index]];
+      // const value =
+      //   formik.values[element.populateValue.formName][formikKeyValues[index]] ||
+      //   formikInRedux[formikKeyValues[index]];
+      const value = Object.keys(data).length > 0 ? data[formikKeyValues[index]] : formikInRedux[formikKeyValues[index]];
       if (checked == 'true') {
         if (value) formik.setFieldValue(key, value);
         else
@@ -618,8 +618,8 @@ class ServiceHelper {
         formik.setFieldValue(key, '');
       }
     });
-
-    return formik.values[element.populateValue.formName] || formikInRedux;
+    return Object.keys(data).length > 0 ? data : formikInRedux ;
+    // return formik.values[element.populateValue.formName] || formikInRedux;
   }
 
   //Code to make the checkbox true/false based on checing in configuration

@@ -16,6 +16,7 @@ import { isEmpty } from 'lodash';
 import $ from 'jquery';
 import { useHistory } from 'react-router-dom';
 import { SHOW_ALERT, LOCK_CONTINUE_BUTTON } from '../../../../Store/Slices/RegisterationError';
+import { CURRENT_STEP } from '../../../../Store/Slices/StepForm';
 
 import { GET_DATA} from '../../../../Store/Slices/StepForm';
 function StepForm(props) {
@@ -30,6 +31,11 @@ function StepForm(props) {
   let lifeEvent = props.content.lifeEvent;
   let isUserID = props.content.isUserID;
   let isPassword = props.content.isPassword;
+  let hasSpecialXPadding = props?.content?.forms?.CoverageSelection?.hasSpecialXPadding;
+  let specialXPadding = props?.content?.forms?.CoverageSelection?.specialXPadding;
+
+  
+  // console.log(props.content)
   const history = useHistory();
   let loggedUserEntity =
     useSelector((store) => eval(reduxConstants.GetLoggedUserLegalEntity.apiPath)) || {};
@@ -103,14 +109,21 @@ function StepForm(props) {
   let showBackButton = props?.formik?.values[stepKeys[currentStep]]?.continueProductButton
 
   let height = isPassword || isUserID || isRegisteration || lifeEvent ? '60vh' : '';
+  //Dispatching the current step to store
+// stepKeys[currentStep]
+
+dispatch(CURRENT_STEP({ currentStep: currentForm }));
+
   /** customize screen hight to 65vh if form for Registeration, reset password, or retrieve userID, Nisreen 2022 */
   //let heightt = isPassword || isUserID || isRegisteration ? '60vh' : '';
   return (
     <React.Fragment>
       <div className="row" style={{ minHeight: height }}>
         {/* /* Add below if needed */ }
-      {/* <div className="col-12 px-0"> */}
-        <div className="col-12 ">
+      <div className={!hasSpecialXPadding ? "col-12 px-0" : ` col-12 ${specialXPadding}`}>
+      {/* <div className= "col-12 px-0 " > */}
+
+        {/* <div className="col-12 "> */}
           {(props.content.forms[stepKeys[currentStep]] &&
             props.content.forms[stepKeys[currentStep]].innerForm &&
             innerFormElement(currentStep)) ||
@@ -121,6 +134,7 @@ function StepForm(props) {
                 </SearchForm>
               )) ||
             (steps[stepKeys[currentStep]] && steps[stepKeys[currentStep]][0])}
+            
         </div>
       </div>
       {steps[stepKeys[currentStep]] && (
