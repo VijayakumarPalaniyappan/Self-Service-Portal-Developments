@@ -189,12 +189,7 @@ const CardGenerator = (props) => {
     // (storeState) => storeState?.auth?.loggedUserEntity?.data?.person?.personDetails?._Result[2]
   );
 
-  const contractBuid = useSelector(
-    (storeState) =>
-      storeState?.entities?.response?.onLoadResponseList?.SearchGBPForLegalEntity?._Result[0]?.contract?.buid
-        ?.bUID
-    // (storeState) => storeState?.auth?.loggedUserEntity?.data?.person?.personDetails?._Result[2]
-  );
+  const contractBuid = useSelector((storeState) => storeState?.entities?.response?.onLoadResponseList?.SearchGBPForLegalEntity?._Result?._Result[0]?.contract?.buid?.bUID);
 
 
   useEffect(() => {
@@ -217,14 +212,14 @@ const CardGenerator = (props) => {
                 employeebuid: buidtemp,
                 personBuid: personBuid,
                 legalEntityBuid: legalEntityBuid,
-                contractBuid:contractBuid
+                contractBuid: contractBuid
               },
             },
             { loggedUserEntity }
           )
         );
         if (data) {
-          const { setResult = () => {} } = props;
+          const { setResult = () => { } } = props;
           let directObject = {};
           onLoadCalls.forEach((apiCalls) => {
             let { objectName } = apiCalls.apiconfig || {};
@@ -256,12 +251,12 @@ const CardGenerator = (props) => {
   } else {
     formik = props.formik;
   }
-//commented px-md-5 fo fix alignment in MFA screen
+  //commented px-md-5 fo fix alignment in MFA screen
   return (
     <div className={`${layout.formType === 'searchForm' ? 'searchContainer' : 'container-fluid'}`}>
       {
         <div className="row">
-         {/* <div className={`col-sm-9 col-md-12  stepFormWrapper px-md-5  col-lg-12 py-4`}> */}
+          {/* <div className={`col-sm-9 col-md-12  stepFormWrapper px-md-5  col-lg-12 py-4`}> */}
           <div className={`col-sm-9 col-md-12  stepFormWrapper col-lg-12 py-4 px-md-0`}>
             <>
               {props.content &&
@@ -269,7 +264,7 @@ const CardGenerator = (props) => {
                 props.content.layout.modals &&
                 props.content.layout.modals.map((modal, index) => {
                   return (
-                    <Modal {...props} key={index} parentAction={() => {}} modelData={modal}>
+                    <Modal {...props} key={index} parentAction={() => { }} modelData={modal}>
                       {' '}
                     </Modal>
                   );
@@ -318,14 +313,14 @@ const CardGenerator = (props) => {
                     const className = (element && element.config && element.config.className) || "";
                     return (
                       <div className={className}>
-                      <CardSelector
-                        {...props}
-                        key={`${index} element ${innerIndex}`}
-                        element={element}
-                        result={result}
-                        formik={formik}
-                        showContent={showContent}
-                      /></div>
+                        <CardSelector
+                          {...props}
+                          key={`${index} element ${innerIndex}`}
+                          element={element}
+                          result={result}
+                          formik={formik}
+                          showContent={showContent}
+                        /></div>
                     );
                   }
                 )}
