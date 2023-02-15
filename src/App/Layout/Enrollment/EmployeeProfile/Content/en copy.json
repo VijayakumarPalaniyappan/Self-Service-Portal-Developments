@@ -1,0 +1,159 @@
+{
+  "forms": {
+    "EmployeeProfile": {
+      "displayName": "Employee Profile",
+      "skipAndGo": false,
+      "onNextApiCall": [
+        {
+          "apiconfig": {
+            "url": "/updateEmployeeInformation",
+            "APIfn": "getAPIResponse",
+            "objectName": "PersonalInformation",
+            "saveInRedux": true,
+            "reduxToRequestObjPath": "",
+            "reduxUiReadPath": ""
+          }
+        }
+      ]
+    },
+    "ProductSelection": {
+      "displayName": "Product Selection",
+      "skipAndGo": false,
+      "onNextApiCall": [
+        {
+          "apiconfig": {
+            "url": "/subscribeThisListOfProducts",
+            "APIfn": "getAPIResponse",
+            "objectName": "SubscribeResponse",
+            "saveInRedux": true,
+            "reduxToRequestObjPath": "",
+            "reduxUiReadPath": ""
+          }
+        },
+        {
+          "apiconfig": {
+            "url": "/getProcess",
+            "APIfn": "getAPIResponse",
+            "objectName": "getProcessResponse",
+            "saveInRedux": true,
+            "reduxToRequestObjPath": "",
+            "reduxUiReadPath": ""
+          }
+        }
+      ]
+    },
+    "DependentInformation": {
+      "displayName": "Dependent Information",
+      "viewConentOnly": "true",
+      "skipAndGo": false
+    },
+    "CoverageSelection": {
+      "displayName": "Coverage Selection",
+      "title": "",
+      "viewConentOnly": "true",
+      "skipAndGo": false,
+      "hasSpecialXPadding": true,
+      "specialXPadding": " px-xl-4 px-lg-4 px-md-4 mx-xl-0 mx-lg-0 mx-md-2 px-0 "
+    },
+
+    "IdTheft": {
+      "displayName": "Identity Theft",
+      "title": "",
+      "viewConentOnly": "true",
+      "skipAndGo": false
+    },
+    "LegalCoverage": {
+      "displayName": "Legal Coverage",
+      "title": "",
+      "viewConentOnly": "true",
+      "skipAndGo": false
+    },
+    "Travel": {
+      "displayName": "Travel",
+      "title": "",
+      "viewConentOnly": "true",
+      "skipAndGo": false
+    },
+    "CriticalIllness": {
+      "displayName": "Critical Illness",
+      "title": "",
+      "viewConentOnly": "true",
+      "skipAndGo": false
+    },
+
+
+    "Coverage": {
+      "displayName": "Coverage",
+      "title": "Coverage",
+      "skipAndGo": false
+    },
+   
+
+    "EnrollmentSummary": {
+      "displayName": "Enrollment Summary",
+      "title": "Enrollment Summary",
+      "titleImage": "img_bank_info.png",
+      "skipAndGo": false
+    }
+  },
+
+  "statusIcons": {
+    "complete": "check",
+    "visited": "minus",
+    "current": "chevron-left",
+    "locked": "lock"
+  },
+
+  "layout": {
+    "titleImageRight":true,
+    "showNavigation": true,
+    "formClassName": " col-lg-9",
+    "formType": "stepForm",
+    "errorColor": "#F44336",
+    "formLayoutType": "EmployeeProfile",
+    "errorColor": "#F44336",
+    "confirmation": {
+      "submissionTextBefore": "View ",
+      "submissionTextAfter": " details",
+      "confirmationMessage": "The employee record has been created.",
+      "formReference": ["PersonalInfo"],
+      "confirmationImage": {
+        "imgLink": "confirmation_image.png",
+        "imgAlt": "Divisions"
+      },
+      "redirectURL": "/employer/companyProfile"
+    },
+    "stepButtonLabels": {
+      "goBack": "Back",
+      "next": "Continue",
+      "submit": "Continue",
+      "cancel": "Cancel"
+    },
+    "stepButtonClasses": {
+      "goBack": " col-12 offset-lg-5 offset-md-4 col-lg-2 col-md-2 py-2",
+      "cancel": "hideElement",
+      "next": " col-12 col-lg-2 col-md-2 py-2"
+    },
+ 
+    "cancelRedirect": "/employer/searchForAnEmployee",
+    "formSubmit": {
+      "url": "/createEmployee",
+      "failurePath": "data?.result?.[0].$error",
+      "successPath": "data?.['_Result']"
+    },
+  
+    "displayErrorModel": true,
+    "onLoadApiCall": [
+    {
+      "apiconfig": {
+        "url": "/getLinearOrNonLinear",
+        "APIfn": "getAPIResponse",
+        "objectName": "Linear",
+        "saveInRedux": true,
+        "reduxToRequestObjPath": "",
+        "reduxUiReadPath": ""
+      }
+    }
+  ]
+  }
+}
