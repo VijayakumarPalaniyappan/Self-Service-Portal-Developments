@@ -1,5 +1,7 @@
 {
   "forms": {
+
+  
     "EmployeeProfile": {
       "displayName": "Employee Profile",
       "skipAndGo": false,
@@ -16,6 +18,7 @@
         }
       ]
     },
+ 
     "ProductSelection": {
       "displayName": "Product Selection",
       "skipAndGo": false,
@@ -42,11 +45,16 @@
         }
       ]
     },
+  
     "DependentInformation": {
       "displayName": "Dependent Information",
       "viewConentOnly": "true",
       "skipAndGo": false
     },
+ 
+
+
+  
     "CoverageSelection": {
       "displayName": "Coverage Selection",
       "title": "",
@@ -62,6 +70,32 @@
       "viewConentOnly": "true",
       "skipAndGo": false
     },
+      
+    "EnrollmentSummary": {
+      "displayName": "Enrollment Summary",
+      "title": "Enrollment Summary",
+      "titleImage": "img_bank_info.png",
+      "skipAndGo": false
+    },
+    "EnrollmentTesting": {
+      "displayName": "Enrollment Testing",
+      "title": "Enrollment Testing",
+      "titleImage": "img_bank_info.png",
+      "skipAndGo": false
+    },
+  
+ 
+ 
+
+
+ 
+
+  
+ 
+ 
+
+
+ 
     "LegalCoverage": {
       "displayName": "Legal Coverage",
       "title": "",
@@ -86,15 +120,10 @@
       "displayName": "Coverage",
       "title": "Coverage",
       "skipAndGo": false
-    },
+    }
    
 
-    "EnrollmentSummary": {
-      "displayName": "Enrollment Summary",
-      "title": "Enrollment Summary",
-      "titleImage": "img_bank_info.png",
-      "skipAndGo": false
-    }
+   
   },
 
   "statusIcons": {

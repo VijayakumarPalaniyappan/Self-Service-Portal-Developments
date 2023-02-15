@@ -16,7 +16,7 @@ import { isEmpty } from 'lodash';
 import $ from 'jquery';
 import { useHistory } from 'react-router-dom';
 import { SHOW_ALERT, LOCK_CONTINUE_BUTTON } from '../../../../Store/Slices/RegisterationError';
-import { CURRENT_STEP } from '../../../../Store/Slices/StepForm';
+import { CURRENT_STEP,STEP_KEYS } from '../../../../Store/Slices/StepForm';
 
 import { GET_DATA} from '../../../../Store/Slices/StepForm';
 function StepForm(props) {
@@ -113,6 +113,7 @@ function StepForm(props) {
 // stepKeys[currentStep]
 
 dispatch(CURRENT_STEP({ currentStep: currentForm }));
+dispatch(STEP_KEYS({ stepKeys: stepKeys }));
 
   /** customize screen hight to 65vh if form for Registeration, reset password, or retrieve userID, Nisreen 2022 */
   //let heightt = isPassword || isUserID || isRegisteration ? '60vh' : '';

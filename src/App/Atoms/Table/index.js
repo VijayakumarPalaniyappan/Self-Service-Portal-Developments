@@ -21,6 +21,9 @@ const Table = (props) => {
     hideElement,
   } = props;
 
+
+  console.log("xxxxx",headers)
+
   const dispatch = useDispatch();
   let [sortedClicked, setSortedClicked] = useState(false);
   let [rowElements, setRowElements] = useState();
@@ -247,7 +250,6 @@ const Table = (props) => {
       );
     }
   });
-
   useEffect(() => {
     let tableData;
     let elements = body.map((row, rowIndex) => {
@@ -262,7 +264,8 @@ const Table = (props) => {
       //   ]);
       let key = 1;
       let rowClass;
-      const cellElements = row.map((cellContent, cellIndex) => {
+      console.log("TESTING", row)
+      const cellElements = row?.map((cellContent, cellIndex) => {
         if (cellContent.value === 'Low' || cellContent.value === 'High' || cellContent.value === 'Pro') rowClass = 'coverage-data';
         // Formats the date value
         if (cellContent.valueType === 'date' && cellContent.value) {
@@ -317,6 +320,8 @@ const Table = (props) => {
           </td>
         );
       });
+
+      console.log("TESTING", cellElements)
 
       // return <tr key={rowIndex}>{cellElements}</tr>;
       return (
@@ -388,7 +393,6 @@ const Table = (props) => {
         )}
       </table>
     </div>
-    
   );
 };
 Table.propTypes = {

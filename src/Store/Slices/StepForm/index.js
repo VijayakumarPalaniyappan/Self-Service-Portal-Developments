@@ -23,10 +23,14 @@ const slice = createSlice({
     CURRENT_STEP: (stepForm, action) => {
       stepForm.currentStep = action.payload.currentStep
     },
+    STEP_KEYS: (stepForm, action) => {
+      stepForm.stepKeys = action.payload.stepKeys
+    },
+   
    
   },
 });
 
-export const { HIDE_CONTINUE_BUTTON, HIDE_BACK_BUTTON,GET_DATA,CURRENT_STEP} = slice.actions;
+export const { HIDE_CONTINUE_BUTTON, HIDE_BACK_BUTTON,GET_DATA,CURRENT_STEP,STEP_KEYS} = slice.actions;
 
 export default slice.reducer;

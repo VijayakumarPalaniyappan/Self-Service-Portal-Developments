@@ -380,10 +380,10 @@ const Button = (props) => {
     if (name === 'DependentInformation.addDependent') dispatch(HIDE_ROW(false));
     if (name === 'CoverageSelection.continueProductButton' && !noNeedToDisable) {
       let temp = [];
-      let ltempLen = DependentInformation?.filter((arr) => arr.questionsAnswers);
+      let ltempLen = DependentInformation.filter((arr) => arr.questionsAnswers);
 
       let t = [];
-      if (ltempLen?.length > 0)
+      if (ltempLen.length > 0)
         for (let i = 0; i < ltempLen.length; i++) {
           t[i] = selectedoptionId.filter(
             (arr) => arr.slice(0, 1) === String(i) && arr.includes('No')
@@ -394,7 +394,7 @@ const Button = (props) => {
           );
         }
 
-      if (t[0]?.length > 0 || t[1]?.length > 0) {
+      if (t[0].length > 0 || t[1].length > 0) {
         shouldControlRadio && dispatch(DISABLE_ANSWERS_RADIO_STATUS({ currentStep: currentStep }));
       }
 
@@ -431,8 +431,8 @@ const Button = (props) => {
       onClick && onClick(event);
     else {
       toggleEdit = !toggleEdit;
-      let ltempLen = DependentInformation?.filter((arr) => arr.questionsAnswers);
-      if (ltempLen?.length > 0)
+      let ltempLen = DependentInformation.filter((arr) => arr.questionsAnswers);
+      if (ltempLen.length > 0)
         for (let i = 0; i < ltempLen.length; i++) {
           selectedoptionId.filter((arr) =>
             arr.slice(0, 1) === String(0) && arr.includes('No') ? (test[i] = 1) : ''

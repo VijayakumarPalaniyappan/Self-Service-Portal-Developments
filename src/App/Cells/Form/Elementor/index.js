@@ -101,7 +101,6 @@ import { getValueFromKeyString } from '../../../Utils/Helper/GetValueFromKeyStri
 import { indexOf } from 'lodash';
 import { isEmpty, get } from 'lodash';
 
-
 const Elementor = (props) => {
   const {
     elements,
@@ -118,8 +117,8 @@ const Elementor = (props) => {
     showContent = [],
     contentData,
 
-    editRecord = () => { },
-    deleteRecord = () => { },
+    editRecord = () => {},
+    deleteRecord = () => {},
     displayContent = {},
   } = props;
 
@@ -130,17 +129,24 @@ const Elementor = (props) => {
   const formDataFromRedux = useSelector(
     (storeState) => storeState?.employeeProfile?.radioSelectedValue
   );
-  const { disableAnswersRadioStatus = false, disableAll = null, skipProduct = null, DependentInformation, eligibilityMessages = [] } = useSelector((storeState) => storeState.insuredInfo);
+  const {
+    disableAnswersRadioStatus = false,
+    disableAll = null,
+    skipProduct = null,
+    DependentInformation,
+    eligibilityMessages = [],
+  } = useSelector((storeState) => storeState.insuredInfo);
   let len = eligibilityMessages.filter((arr) => arr.includes('No')).length;
   let test;
   // useEffect(() => {
 
-
   // }, [DependentInformation[0]?.eligibleForCoverage===false]);
   for (let i = 0; i < len.length; i++)
-    eligibilityMessages.filter((arr) => arr.slice(0, 1) === String(i) && arr.includes('No') ? test[i] = 1 : '')
-  let temp = (eligibilityMessages[0])
-  let empNotEligible = temp && temp[0] && temp[0].includes('No')
+    eligibilityMessages.filter((arr) =>
+      arr.slice(0, 1) === String(i) && arr.includes('No') ? (test[i] = 1) : ''
+    );
+  let temp = eligibilityMessages[0];
+  let empNotEligible = temp && temp[0] && temp[0].includes('No');
   // element.name === "continueProductButton" && eligibilityMessages && eligibilityMessages[0] && alert("e : " + len)
   const reduxFunctions = {
     UPDATE_DEPENDENT_LIST: UPDATE_DEPENDENT_LIST,
@@ -182,7 +188,7 @@ const Elementor = (props) => {
   //   this.props.history.push(path);
   // }
 
-  let apiCall = () => { };
+  let apiCall = () => {};
 
   let disabled = false;
   let dynamicButtons = [];
@@ -404,7 +410,7 @@ const Elementor = (props) => {
       result[element.displayConfigInfo.takenFrom] &&
       result[element.displayConfigInfo.takenFrom][props.mulitpleIndex] &&
       result[element.displayConfigInfo.takenFrom][props.mulitpleIndex][
-      element.displayConfigInfo.field
+        element.displayConfigInfo.field
       ] != (formik && formik.values[formName][element.displayConfigInfo.field])
     ) {
       return '';
@@ -430,11 +436,11 @@ const Elementor = (props) => {
 
       isRequiredValidation =
         formik &&
-          formik.errors &&
-          formik.errors[formName] &&
-          formik.errors[formName][innerFormName] &&
-          formik.errors[formName][innerFormName][counter] &&
-          formik.errors[formName][innerFormName][counter][element.name]
+        formik.errors &&
+        formik.errors[formName] &&
+        formik.errors[formName][innerFormName] &&
+        formik.errors[formName][innerFormName][counter] &&
+        formik.errors[formName][innerFormName][counter][element.name]
           ? true
           : false;
       elementId = elementName;
@@ -448,10 +454,10 @@ const Elementor = (props) => {
         formik.values[formName][innerFormName][element.name];
       isRequiredValidation =
         formik &&
-          formik.errors &&
-          formik.errors[formName] &&
-          formik.errors[formName][innerFormName] &&
-          formik.errors[formName][innerFormName][element.name]
+        formik.errors &&
+        formik.errors[formName] &&
+        formik.errors[formName][innerFormName] &&
+        formik.errors[formName][innerFormName][element.name]
           ? true
           : false;
       elementId = elementName;
@@ -461,14 +467,14 @@ const Elementor = (props) => {
         : `${formName}.${element.name}`;
       elementValue = isMultiple
         ? formik &&
-        formik.values &&
-        formik.values[formName] &&
-        formik.values[formName][counter] &&
-        formik.values[formName][counter][element.name]
+          formik.values &&
+          formik.values[formName] &&
+          formik.values[formName][counter] &&
+          formik.values[formName][counter][element.name]
         : formik &&
-        formik.values &&
-        formik.values[formName] &&
-        formik.values[formName][element.name];
+          formik.values &&
+          formik.values[formName] &&
+          formik.values[formName][element.name];
 
       elementId = isMultiple
         ? `${formName}[${counter}].${element.name}`
@@ -485,8 +491,8 @@ const Elementor = (props) => {
           formik.errors &&
           formik.errors[formName] &&
           formik.errors[formName][element.name]
-          ? true
-          : false;
+        ? true
+        : false;
     }
 
     if (element.valueConfig) {
@@ -563,7 +569,9 @@ const Elementor = (props) => {
             {' '}
           </PanelSideHeader>
         );
-      case 'productTable': return (<ProductTable elements={element.elements} id={element.id} value={element.value} />);
+      case 'productTable':
+       
+        return <ProductTable elements={element.elements} id={element.id} value={element.value}    {...props}/>;
       case 'readOnly':
         return (
           <ReadOnly
@@ -867,12 +875,12 @@ const Elementor = (props) => {
               !disabled
                 ? elementValue
                 : element.selectType === 'language'
-                  ? { currentLanguage }
-                  : element.selectType === 'theme'
-                    ? { currentTheme }
-                    : ''
+                ? { currentLanguage }
+                : element.selectType === 'theme'
+                ? { currentTheme }
+                : ''
             }
-            onClick={(e) => { }}
+            onClick={(e) => {}}
             onChange={(e) => {
               if (element.selectType === 'language') {
                 handleLanguageChange(e);
@@ -910,22 +918,22 @@ const Elementor = (props) => {
               element.populateFormData
                 ? serviceHelper.getFormDataList(formik, element)
                 : element.options
-                  ? element.options
-                  : constantsList[element.optionsname]
-                    ? constantsList[element.optionsname]
-                    : // : element.optionKind &&
-                    //   divisionOptions[element.optionKind] &&
-                    //   divisionOptions[element.optionKind].options
-                    // ? divisionOptions[element.optionKind].options
-                    element.selectType === 'language'
-                      ? availableLanguages
-                      : element.selectType === 'theme'
-                        ? availableThemes
-                        : element.selectType === 'updateTheme'
-                          ? availableThemes
-                          : element.selectType === 'configureTheme'
-                            ? availableThemes
-                            : []
+                ? element.options
+                : constantsList[element.optionsname]
+                ? constantsList[element.optionsname]
+                : // : element.optionKind &&
+                //   divisionOptions[element.optionKind] &&
+                //   divisionOptions[element.optionKind].options
+                // ? divisionOptions[element.optionKind].options
+                element.selectType === 'language'
+                ? availableLanguages
+                : element.selectType === 'theme'
+                ? availableThemes
+                : element.selectType === 'updateTheme'
+                ? availableThemes
+                : element.selectType === 'configureTheme'
+                ? availableThemes
+                : []
             }
             {...props}
           />
@@ -948,10 +956,10 @@ const Elementor = (props) => {
               element.defaultValue
                 ? element.defaultValue
                 : // : element.optionKind &&
-                //   divisionOptions[element.optionKind] &&
-                //   divisionOptions[element.optionKind].options
-                // ? divisionOptions[element.optionKind].options[0].value
-                ''
+                  //   divisionOptions[element.optionKind] &&
+                  //   divisionOptions[element.optionKind].options
+                  // ? divisionOptions[element.optionKind].options[0].value
+                  ''
             }
             selectedValue={elementValue ? elementValue : tempValue}
             onChange={(e) => {
@@ -992,22 +1000,22 @@ const Elementor = (props) => {
               element.populateDataConfig
                 ? serviceHelper.generateDataList(formik, element.populateDataConfig)
                 : element.options
-                  ? element.options
-                  : constantsList[element.optionsname]
-                    ? constantsList[element.optionsname]
-                    : // : element.optionKind &&
-                    //   divisionOptions[element.optionKind] &&
-                    //   divisionOptions[element.optionKind].options
-                    // ? divisionOptions[element.optionKind].options
-                    element.selectType === 'language'
-                      ? availableLanguages
-                      : element.selectType === 'theme'
-                        ? availableThemes
-                        : element.selectType === 'updateTheme'
-                          ? availableThemes
-                          : element.selectType === 'configureTheme'
-                            ? availableThemes
-                            : []
+                ? element.options
+                : constantsList[element.optionsname]
+                ? constantsList[element.optionsname]
+                : // : element.optionKind &&
+                //   divisionOptions[element.optionKind] &&
+                //   divisionOptions[element.optionKind].options
+                // ? divisionOptions[element.optionKind].options
+                element.selectType === 'language'
+                ? availableLanguages
+                : element.selectType === 'theme'
+                ? availableThemes
+                : element.selectType === 'updateTheme'
+                ? availableThemes
+                : element.selectType === 'configureTheme'
+                ? availableThemes
+                : []
             }
             {...props}
             value={elementValue ? elementValue : props.value ? props.value : tempValue}
@@ -1140,7 +1148,7 @@ const Elementor = (props) => {
                 (element.name == 'continueTableCoverageButton' &&
                   radioSelectedValue == 'Waive' &&
                   currentStep == 'CoverageSelection') ||
-                (element.name === "continueProductButton" && notEligible)
+                (element.name === 'continueProductButton' && notEligible)
               ) {
                 dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
                 dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
@@ -1177,7 +1185,8 @@ const Elementor = (props) => {
 
               if (
                 element.name == 'continueTableCoverageButton' &&
-                (radioSelectedValueLegalCoverage == 'Waive' || radioSelectedValueLegalCoverage >= 0) &&
+                (radioSelectedValueLegalCoverage == 'Waive' ||
+                  radioSelectedValueLegalCoverage >= 0) &&
                 currentStep == 'LegalCoverage'
               ) {
                 dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
@@ -1198,7 +1207,7 @@ const Elementor = (props) => {
                 element.name == 'continueTableCoverageButton' &&
                 radioSelectedValueTravel == 'Waive'
               ) {
-                console.log('Jeny Log ->', "Inside eeeeeeeeee");
+                console.log('Jeny Log ->', 'Inside eeeeeeeeee');
                 dispatch(HIDE_CONTINUE_BUTTON({ hideContinueBtn: false }));
                 dispatch(HIDE_BACK_BUTTON({ hideBackBtn: false }));
                 props.contentData.goForward(
@@ -1235,14 +1244,12 @@ const Elementor = (props) => {
                 element.name == 'continueTableCoverageButton'
               ) {
                 disableConfig = true;
-              }
-
-              else if (
+              } else if (
                 currentStep == 'Travel' &&
                 (radioSelectedValueTravel == 'Waive' || radioSelectedValueTravel == -1) &&
                 element.name == 'continueTableCoverageButton'
               ) {
-                console.log('Jeny Log ->', "Inside else if");
+                console.log('Jeny Log ->', 'Inside else if');
                 disableConfig = true;
               }
 
@@ -1411,20 +1418,20 @@ const Elementor = (props) => {
                   };
                   const hasAddress =
                     tempAddress &&
-                      tempAddress.line1 &&
-                      tempAddress.zipCode &&
-                      tempAddress.city &&
-                      tempAddress.state &&
-                      tempAddress.country
+                    tempAddress.line1 &&
+                    tempAddress.zipCode &&
+                    tempAddress.city &&
+                    tempAddress.state &&
+                    tempAddress.country
                       ? true
                       : false;
                   const hasTempAddress =
                     formikFromRedux &&
-                      formikFromRedux.line1 &&
-                      formikFromRedux.zipCode &&
-                      formikFromRedux.city &&
-                      formikFromRedux.state &&
-                      formikFromRedux.country
+                    formikFromRedux.line1 &&
+                    formikFromRedux.zipCode &&
+                    formikFromRedux.city &&
+                    formikFromRedux.state &&
+                    formikFromRedux.country
                       ? true
                       : false;
                   // if (name === "DependentInformation.liveInSameAddress" ) {
@@ -1442,8 +1449,8 @@ const Elementor = (props) => {
                       const newDependentAddress = hasAddress
                         ? newAddress
                         : hasTempAddress
-                          ? formikFromRedux
-                          : {};
+                        ? formikFromRedux
+                        : {};
                       dispatch(HIDE_ROW(isChecked));
                       dispatch(STORE_DEPENDENT_ADDRESS(newDependentAddress));
                     }
@@ -1644,13 +1651,13 @@ const Elementor = (props) => {
             } else if (currentProfile.text === 'Contact Us') {
               availableProfile.push({
                 ...currentProfile,
-                click: (e) => { },
+                click: (e) => {},
               });
             } else if (currentProfile.text === 'Security Settings') {
               let subOpt = [];
               availableProfile.push({
                 ...currentProfile,
-                click: (e) => { },
+                click: (e) => {},
               });
             }
             element.options = availableProfile;
@@ -1684,14 +1691,14 @@ const Elementor = (props) => {
                 element.populateDataConfig
                   ? serviceHelper.generateDataList(formik, element.populateDataConfig)
                   : element.options
-                    ? element.options
-                    : constantsList[element.optionsname]
-                      ? constantsList[element.optionsname]
-                      : element.selectType === 'languageMobile'
-                        ? availableLanguagesMobile
-                        : element.selectType === 'profileDropdown'
-                          ? availableProfile
-                          : []
+                  ? element.options
+                  : constantsList[element.optionsname]
+                  ? constantsList[element.optionsname]
+                  : element.selectType === 'languageMobile'
+                  ? availableLanguagesMobile
+                  : element.selectType === 'profileDropdown'
+                  ? availableProfile
+                  : []
               }
             />
           </>
@@ -1905,7 +1912,9 @@ const Elementor = (props) => {
             contentData.formsList[formName] &&
             contentData.formsList[formName].tables) ||
           [];
-
+          console.log("JENYYYY",props)
+          console.log("JENYYYY",columns)
+          console.log("JENYYYY",tableRowMapper)
         let tableProps = {};
         tables.forEach((table) => {
           if (table && table.tableId === element.tableId) {
@@ -1913,6 +1922,7 @@ const Elementor = (props) => {
           }
         });
         return (
+        
           <TableWrapper
             name={formName}
             hideElement={serviceHelper.hideElement(element, formik, formName)}
@@ -2038,7 +2048,7 @@ const Elementor = (props) => {
               }
               handleBlur(e, element, formik);
             }}
-          // hidden={element.hidden}
+            // hidden={element.hidden}
           />
         );
       case 'video':
@@ -2152,7 +2162,7 @@ const Elementor = (props) => {
               // }
               handleBlur(e, element, formik);
             }}
-          // hidden={element.hidden}
+            // hidden={element.hidden}
           />
         );
     }

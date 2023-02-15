@@ -191,7 +191,7 @@ const slice = createSlice({
         insuredInfo.currentScenario !== 'cThird' &&
         action.payload.currentStep === 'CoverageSelection'
       ) {
-        if (action.payload.temp[0]?.length === 0) {
+        if (action.payload.temp[0].length === 0) {
           insuredInfo.disableAll = false;
           for (let i = 0; i < action.payload.temp.length; i++) {
             insuredInfo.CoverageSelection[i].eligibleForCoverage =

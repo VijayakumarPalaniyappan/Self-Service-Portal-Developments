@@ -100,6 +100,17 @@
   color: #000000;
 }
 
+
+.ButtonWaived {
+  height: fit-content;
+  background-color: #565656 !important;
+  color: #a72121 !important;
+  border: 0.8rem solid #565656 !important;
+  border-radius: 4px !important;
+  padding: 5px 15px;
+  opacity: 1;
+}
+
 .hide-scrollbar{
   overflow-x: hidden;
 }

@@ -125,6 +125,18 @@
     opacity: 1;
 }
 
+.ButtonWaived {
+    /* height: 1rem; */
+  /* background-color: #f1eaea !important; */
+  /* color: #000000 !important; */
+  border: 0.01rem solid #565656 !important;
+  border-radius: 4px !important;
+  padding: 2px 5px;
+  text-align: center;
+  opacity: 1;
+  font-size: 0.8rem;
+}
+
 .Button:hover {
     color: #fff !important;
     background: #2C6EF2 0% 0% no-repeat padding-box !important;

@@ -72,6 +72,9 @@ export const FormBuilder = (props) => {
   };
 
   const tableRowMapper = (data, rows = [], columns = []) => {
+    console.log("zzzzzzzzzzz", data)
+    console.log("zzzzzzzz",rows)
+    console.log("zzzzzzzzz",columns)
     const definedColumns = columns.length > 0 ? true : false;
     const tableRowsData = rows.length > 0 ? rows : tableRow;
     const filteredRows = [];
