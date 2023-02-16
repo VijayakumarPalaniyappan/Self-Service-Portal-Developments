@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { Styles } from './styles';
 import { useDispatch, useSelector } from 'react-redux';
 // import Table from '../../Atoms'
-import { Table, Banner, Button, Collapse, Tile } from '../../Atoms';
+import { Table, Banner, Button, Collapse, Tile, PanelSideHeader } from '../../Atoms';
 import classes from './styles.module.css';
 import { find } from 'lodash';
 import TableWrapper from '../TableWrapper';
@@ -766,14 +766,23 @@ const ProductTable = (props) => {
                         ]
                       },
                       "elements": [
-
+                        [
+                          {
+                            "type": "panelSideHeader",
+                            "outerDiv": false,
+                            "name": "Personal Information",
+                            "label": "Personal Information",
+                            "placement": "col-md-6 pt-3",
+                            "formSideBigHeader": "Personal Information",
+                            "header": true
+                          }
+                        ],
                         [
                           {
                             "type": "text",
                             "disabled": true,
-
                             "name": "firstName",
-                            "value": "abc",
+                            "value": "John",
                             "update": {
                               "reduxPath": "employeeInformation.PersonalInformation.personalInformation.firstName",
                               "formikPath": "EmployeeProfile"
@@ -782,7 +791,6 @@ const ProductTable = (props) => {
                             "label": "First Name",
                             "mapping": true,
                             "labelTitle": "First Name",
-
                             "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
                             "header": false,
                             "validations": {
@@ -797,6 +805,7 @@ const ProductTable = (props) => {
                             "name": "middleName",
                             "label": "Middle Name",
                             "labelTitle": "Middle Name",
+                            "value": "------",
                             "disabled": true,
                             "mapping": true,
                             "header": false,
@@ -822,6 +831,7 @@ const ProductTable = (props) => {
                             "name": "lastName",
                             "rearSector": "name",
                             "label": "Last Name",
+                            "value": "Barret",
                             "labelTitle": "Last Name",
                             "disabled": true,
                             "mapping": true,
@@ -844,43 +854,12 @@ const ProductTable = (props) => {
                             "styleClass": ""
                           },
                           {
-                            "type": "select",
-                            "name": "gender",
-                            "label": "Gender",
-                            "labelTitle": "Gender",
-                            "rearSector": "gender",
-                            "disabled": true,
-                            "value": "female",
-                            "mapping": true,
-                            "header": true,
-                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
-                            "update": {
-                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.gender",
-                              "formikPath": "EmployeeProfile",
-                              "pascalCaseSkip": ["gender"]
-                            },
-
-                            "config": {
-                              "optionsname": "GenderConstants"
-                            },
-                            "validations": {
-                              "string": {}
-                            },
-                            "options": [
-                              { "value": "gMale", "text": "Male" },
-                              { "value": "gFemale", "text": "Female" },
-                              { "value": "gundisclosed", "text": "Undisclosed" }
-                            ],
-                            "containerClassName": "col-12",
-                            "contentClassName": "col-12",
-                            "styleClass": ""
-                          },
-                          {
                             "type": "text",
                             "name": "ssn",
                             "rearSector": "sSN",
                             "label": "SSN",
                             "labelTitle": "SSN",
+                            "value": "***-**-9021",
                             "disabled": true,
                             "mapping": true,
                             "formatType": "SSN",
@@ -913,6 +892,7 @@ const ProductTable = (props) => {
                             "mapping": true,
                             "label": "Date of Birth",
                             "labelTitle": "Date of Birth",
+                            "value": "03/24/1976",
                             "config": {
                               "valueType": "date",
                               "format": "MM/DD/YYYY",
@@ -946,24 +926,112 @@ const ProductTable = (props) => {
                             "contentClassName": "col-12",
                             "styleClass": ""
                           },
+                          {
+                            "type": "select",
+                            "label": "Relationship",
+                            "name": "dependentRelationship",
+                            "rearSector": "dependentRelationship",
+                            "value": "Spouse",
+                            "header": true,
+                            "displayConfig": {
+                              "field": "addDependentValidations",
 
+                              "valueUpdate": {
+                                "addDependentValidations": false
+                              },
+                              "validateField": ["dependentRelationship"]
+                            },
+
+                            "update": {
+                              "reduxPath": "personalInformation.personalInformation.mediaType",
+                              "formikPath": "EmployeeProfile"
+                            },
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "validations": {
+                              "string": {
+                                "validationRequiredOnTrue": {
+                                  "value": "addDependentValidations",
+                                  "message": "Please choose the option"
+                                }
+                              }
+                            },
+                            "options": [
+                              { "value": "CH", "text": "Child" },
+                              { "value": "SP", "text": "Spouse" }
+                            ]
+                          },
+                          {
+                            "type": "select",
+                            "name": "gender",
+                            "label": "Gender",
+                            "labelTitle": "Gender",
+                            "rearSector": "gender",
+                            "disabled": true,
+                            "value": "Male",
+                            "mapping": true,
+                            "header": true,
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "update": {
+                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.gender",
+                              "formikPath": "EmployeeProfile",
+                              "pascalCaseSkip": ["gender"]
+                            },
+
+                            "config": {
+                              "optionsname": "GenderConstants"
+                            },
+                            "validations": {
+                              "string": {}
+                            },
+                            "options": [
+                              { "value": "gMale", "text": "Male" },
+                              { "value": "gFemale", "text": "Female" },
+                              { "value": "gundisclosed", "text": "Undisclosed" }
+                            ],
+                            "containerClassName": "col-12",
+                            "contentClassName": "col-12",
+                            "styleClass": ""
+                          },
+                        ],
+                        [
+                          {
+                            "type": "horizontalBar",
+                            "name": "horizontalBar",
+                            "horizontalBar": true,
+                            "hidden": true,
+                            "value": "",
+                            "hideLabel": true,
+                            "outerDiv": true,
+                            "placement": "col-md-12"
+                          }
+                        ],
+                        [
+                          {
+                            "type": "panelSideHeader",
+                            "outerDiv": false,
+                            "name": "Address",
+                            "label": "Address",
+                            "placement": "col-md-6 pt-3",
+                            "formSideBigHeader": "Address",
+                            "header": true
+                          }
+                        ],
+                        [
                           {
                             "type": "text",
                             "name": "line1",
                             "rearSector": "line1",
                             "label": "Line 1",
                             "labelTitle": "Line 1",
+                            "value": "1001 Timberlane Road",
                             "hidden": true,
                             "disabled": true,
-
                             "header": false,
                             "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
-
                             "update": {
                               "reduxPath": "employeeInformation.PersonalInformation.personalInformation.line1",
                               "formikPath": "EmployeeProfile"
                             },
-
                             "containerClassName": "col-12",
                             "contentClassName": "col-12"
                           },
@@ -975,55 +1043,12 @@ const ProductTable = (props) => {
                             "labelTitle": "Line 2",
                             "hidden": true,
                             "disabled": true,
-
                             "header": false,
                             "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
-
                             "update": {
                               "reduxPath": "employeeInformation.PersonalInformation.personalInformation.line2",
                               "formikPath": "EmployeeProfile"
                             },
-
-                            "containerClassName": "col-12",
-                            "contentClassName": "col-12"
-                          },
-                          {
-                            "type": "text",
-                            "name": "line2",
-                            "rearSector": "line2",
-                            "label": "Line 2",
-                            "labelTitle": "Line 2",
-                            "hidden": true,
-                            "disabled": true,
-
-                            "header": false,
-                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
-
-                            "update": {
-                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.line2",
-                              "formikPath": "EmployeeProfile"
-                            },
-
-                            "containerClassName": "col-12",
-                            "contentClassName": "col-12"
-                          },
-                          {
-                            "type": "text",
-                            "name": "zipCode",
-                            "rearSector": "zipCode",
-                            "label": "Zip Code",
-                            "labelTitle": "Zip Code",
-                            "hidden": true,
-                            "disabled": true,
-
-                            "header": false,
-                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
-
-                            "update": {
-                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.zipCode",
-                              "formikPath": "EmployeeProfile"
-                            },
-
                             "containerClassName": "col-12",
                             "contentClassName": "col-12"
                           },
@@ -1033,17 +1058,15 @@ const ProductTable = (props) => {
                             "rearSector": "city",
                             "label": "City",
                             "labelTitle": "City",
+                            "value": "Denver",
                             "hidden": true,
                             "disabled": true,
-
                             "header": false,
                             "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
-
                             "update": {
                               "reduxPath": "employeeInformation.PersonalInformation.personalInformation.city",
                               "formikPath": "EmployeeProfile"
                             },
-
                             "containerClassName": "col-12",
                             "contentClassName": "col-12"
                           },
@@ -1053,18 +1076,34 @@ const ProductTable = (props) => {
                             "rearSector": "state",
                             "label": "State",
                             "labelTitle": "State",
+                            "value": "CO",
                             "hidden": true,
                             "disabled": true,
-
                             "header": false,
                             "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
-
                             "update": {
                               "reduxPath": "employeeInformation.PersonalInformation.personalInformation.state",
                               "formikPath": "EmployeeProfile",
                               "pascalCaseSkip": ["state"]
                             },
-
+                            "containerClassName": "col-12",
+                            "contentClassName": "col-12"
+                          },
+                          {
+                            "type": "text",
+                            "name": "zipCode",
+                            "rearSector": "zipCode",
+                            "label": "Zip Code",
+                            "labelTitle": "Zip Code",
+                            "value": "80014",
+                            "hidden": true,
+                            "disabled": true,
+                            "header": false,
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "update": {
+                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.zipCode",
+                              "formikPath": "EmployeeProfile"
+                            },
                             "containerClassName": "col-12",
                             "contentClassName": "col-12"
                           },
@@ -1076,16 +1115,13 @@ const ProductTable = (props) => {
                             "labelTitle": "Country",
                             "hidden": true,
                             "disabled": true,
-
                             "header": false,
                             "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
-
                             "update": {
                               "reduxPath": "employeeInformation.PersonalInformation.personalInformation.country",
                               "formikPath": "EmployeeProfile",
                               "pascalCaseSkip": ["country"]
                             },
-
                             "containerClassName": "col-12",
                             "contentClassName": "col-12"
                           }
@@ -1223,6 +1259,370 @@ const ProductTable = (props) => {
                     },
                     {
                       id: 'PRIMARYBENEFICIARY2',
+                      "elements": [
+                        [
+                          {
+                            "type": "panelSideHeader",
+                            "outerDiv": false,
+                            "name": "Personal Information",
+                            "label": "Personal Information",
+                            "placement": "col-md-6 pt-3",
+                            "formSideBigHeader": "Personal Information",
+                            "header": true
+                          }
+                        ],
+                        [
+                          {
+                            "type": "text",
+                            "disabled": true,
+
+                            "name": "firstName",
+                            "value": "Bruce",
+                            "update": {
+                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.firstName",
+                              "formikPath": "EmployeeProfile"
+                            },
+                            "rearSector": "shortName",
+                            "label": "First Name",
+                            "mapping": true,
+                            "labelTitle": "First Name",
+
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "header": false,
+                            "validations": {
+                              "string": {}
+                            },
+                            "containerClassName": "col-12",
+                            "contentClassName": "col-12",
+                            "styleClass": ""
+                          },
+                          {
+                            "type": "text",
+                            "name": "middleName",
+                            "label": "Middle Name",
+                            "labelTitle": "Middle Name",
+                            "value": "------",
+                            "disabled": true,
+                            "mapping": true,
+                            "header": false,
+                            "update": {
+                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.middleName",
+                              "formikPath": "EmployeeProfile"
+                            },
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "validations": {
+                              "string": {
+                                "matches": {
+                                  "regex": "^[a-zA-Z]+$",
+                                  "message": "No special characters allowed"
+                                }
+                              }
+                            },
+                            "containerClassName": "col-12",
+                            "contentClassName": "col-12",
+                            "styleClass": ""
+                          },
+                          {
+                            "type": "text",
+                            "name": "lastName",
+                            "rearSector": "name",
+                            "label": "Last Name",
+                            "value": "Barret",
+                            "labelTitle": "Last Name",
+                            "disabled": true,
+                            "mapping": true,
+                            "header": false,
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "update": {
+                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.lastName",
+                              "formikPath": "EmployeeProfile"
+                            },
+                            "validations": {
+                              "string": {
+                                "matches": {
+                                  "regex": "^[a-zA-Z]+$",
+                                  "message": "No special characters allowed"
+                                }
+                              }
+                            },
+                            "containerClassName": "col-12",
+                            "contentClassName": "col-12",
+                            "styleClass": ""
+                          },
+                          {
+                            "type": "text",
+                            "name": "ssn",
+                            "rearSector": "sSN",
+                            "label": "SSN",
+                            "labelTitle": "SSN",
+                            "value": "***-**-9021",
+                            "disabled": true,
+                            "mapping": true,
+                            "formatType": "SSN",
+                            "imageToggle": "icon-eye.png",
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "update": {
+                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.ssn",
+                              "formikPath": "EmployeeProfile"
+                            },
+                            "header": false,
+                            "validations": {
+                              "string": {
+                                "min": { "limit": 9, "message": "SSN must have 9 digits" },
+                                "max": { "limit": 9, "message": "SSN must have 9 digits" },
+                                "matches": {
+                                  "regex": "^[0-9]*$",
+                                  "message": "SSN must have 9 digits"
+                                }
+                              }
+                            },
+                            "containerClassName": "col-12",
+                            "contentClassName": "col-12 pr-0",
+                            "styleClass": ""
+                          },
+                          {
+                            "type": "date",
+                            "name": "dateOfBirth",
+                            "rearSector": "birthDate",
+
+                            "mapping": true,
+                            "label": "Date of Birth",
+                            "labelTitle": "Date of Birth",
+                            "value": "03/24/1976",
+                            "config": {
+                              "valueType": "date",
+                              "format": "MM/DD/YYYY",
+                              "className": "d-none d-sm-table-cell"
+                            },
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "value": "03/24/1978",
+                            "header": false,
+                            "update": {
+                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.dateOfBirth",
+                              "formikPath": "EmployeeProfile"
+                            },
+                            "validations": {
+                              "string": {
+                                "min": { "limit": 6, "message": "Min length is 6" }
+                              },
+                              "date": {
+                                "min": {
+                                  "limit": -117,
+                                  "unit": "y",
+                                  "message": "Please enter a valid Birth Date"
+                                },
+                                "max": {
+                                  "limit": 0,
+                                  "unit": "y",
+                                  "message": "Birth Date cannot be in the future"
+                                }
+                              }
+                            },
+                            "containerClassName": "col-12",
+                            "contentClassName": "col-12",
+                            "styleClass": ""
+                          },
+                          {
+                            "type": "select",
+                            "label": "Relationship",
+                            "name": "dependentRelationship",
+                            "rearSector": "dependentRelationship",
+                            "value": "Spouse",
+                            "header": true,
+                            "displayConfig": {
+                              "field": "addDependentValidations",
+
+                              "valueUpdate": {
+                                "addDependentValidations": false
+                              },
+                              "validateField": ["dependentRelationship"]
+                            },
+
+                            "update": {
+                              "reduxPath": "personalInformation.personalInformation.mediaType",
+                              "formikPath": "EmployeeProfile"
+                            },
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "validations": {
+                              "string": {
+                                "validationRequiredOnTrue": {
+                                  "value": "addDependentValidations",
+                                  "message": "Please choose the option"
+                                }
+                              }
+                            },
+                            "options": [
+                              { "value": "CH", "text": "Child" },
+                              { "value": "SP", "text": "Spouse" }
+                            ]
+                          },
+                          {
+                            "type": "select",
+                            "name": "gender",
+                            "label": "Gender",
+                            "labelTitle": "Gender",
+                            "rearSector": "gender",
+                            "disabled": true,
+                            "value": "Male",
+                            "mapping": true,
+                            "header": true,
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "update": {
+                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.gender",
+                              "formikPath": "EmployeeProfile",
+                              "pascalCaseSkip": ["gender"]
+                            },
+
+                            "config": {
+                              "optionsname": "GenderConstants"
+                            },
+                            "validations": {
+                              "string": {}
+                            },
+                            "options": [
+                              { "value": "gMale", "text": "Male" },
+                              { "value": "gFemale", "text": "Female" },
+                              { "value": "gundisclosed", "text": "Undisclosed" }
+                            ],
+                            "containerClassName": "col-12",
+                            "contentClassName": "col-12",
+                            "styleClass": ""
+                          },
+                        ],
+                        [
+                          {
+                            "type": "horizontalBar",
+                            "name": "horizontalBar",
+                            "horizontalBar": true,
+                            "hidden": true,
+                            "value": "",
+                            "hideLabel": true,
+                            "outerDiv": true,
+                            "placement": "col-md-12"
+                          }
+                        ],
+                        [
+                          {
+                            "type": "panelSideHeader",
+                            "outerDiv": false,
+                            "name": "Address",
+                            "label": "Address",
+                            "placement": "col-md-6 pt-3",
+                            "formSideBigHeader": "Address",
+                            "header": true
+                          }
+                        ],
+                        [
+                          {
+                            "type": "text",
+                            "name": "line1",
+                            "rearSector": "line1",
+                            "label": "Line 1",
+                            "labelTitle": "Line 1",
+                            "value": "1001 Timberlane Road",
+                            "hidden": true,
+                            "disabled": true,
+                            "header": false,
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "update": {
+                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.line1",
+                              "formikPath": "EmployeeProfile"
+                            },
+                            "containerClassName": "col-12",
+                            "contentClassName": "col-12"
+                          },
+                          {
+                            "type": "text",
+                            "name": "line2",
+                            "rearSector": "line2",
+                            "label": "Line 2",
+                            "labelTitle": "Line 2",
+                            "hidden": true,
+                            "disabled": true,
+                            "header": false,
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "update": {
+                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.line2",
+                              "formikPath": "EmployeeProfile"
+                            },
+                            "containerClassName": "col-12",
+                            "contentClassName": "col-12"
+                          },
+                          {
+                            "type": "text",
+                            "name": "city",
+                            "rearSector": "city",
+                            "label": "City",
+                            "labelTitle": "City",
+                            "value": "Denver",
+                            "hidden": true,
+                            "disabled": true,
+                            "header": false,
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "update": {
+                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.city",
+                              "formikPath": "EmployeeProfile"
+                            },
+                            "containerClassName": "col-12",
+                            "contentClassName": "col-12"
+                          },
+                          {
+                            "type": "text",
+                            "name": "state",
+                            "rearSector": "state",
+                            "label": "State",
+                            "labelTitle": "State",
+                            "value": "CO",
+                            "hidden": true,
+                            "disabled": true,
+                            "header": false,
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "update": {
+                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.state",
+                              "formikPath": "EmployeeProfile",
+                              "pascalCaseSkip": ["state"]
+                            },
+                            "containerClassName": "col-12",
+                            "contentClassName": "col-12"
+                          },
+                          {
+                            "type": "text",
+                            "name": "zipCode",
+                            "rearSector": "zipCode",
+                            "label": "Zip Code",
+                            "labelTitle": "Zip Code",
+                            "value": "80014",
+                            "hidden": true,
+                            "disabled": true,
+                            "header": false,
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "update": {
+                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.zipCode",
+                              "formikPath": "EmployeeProfile"
+                            },
+                            "containerClassName": "col-12",
+                            "contentClassName": "col-12"
+                          },
+                          {
+                            "type": "text",
+                            "name": "country",
+                            "rearSector": "country",
+                            "label": "Country",
+                            "labelTitle": "Country",
+                            "hidden": true,
+                            "disabled": true,
+                            "header": false,
+                            "placement": "col-md-2 col-sm-6 col-xs-6 col-6 pb-3",
+                            "update": {
+                              "reduxPath": "employeeInformation.PersonalInformation.personalInformation.country",
+                              "formikPath": "EmployeeProfile",
+                              "pascalCaseSkip": ["country"]
+                            },
+                            "containerClassName": "col-12",
+                            "contentClassName": "col-12"
+                          }
+                        ]
+                      ],
                       tables: [
                         {
                           tableId: '5',
@@ -1771,7 +2171,7 @@ const ProductTable = (props) => {
                               return (
 
                                 <div key={expandedRow.id} className='background-color:#F0F0F0'>
-                                  <div className={classes.title}>
+                                  {/* <div className={classes.title}>
                                     {'Personal Information'}
                                   </div>
 
@@ -1798,6 +2198,47 @@ const ProductTable = (props) => {
                                         </div>
                                       );
                                     })}
+                                  </div> */}
+
+                                  <div>
+                                    {
+                                      expandedRow.elements?.map((elements) => {
+                                        let displayElement = elements.map((element) => {
+                                          switch (element.type) {
+                                            case 'panelSideHeader':
+                                              return (
+                                                <PanelSideHeader
+                                                  label={element.label}
+                                                  formSideBigHeader={element.formSideBigHeader}
+                                                >
+                                                  {' '}
+                                                </PanelSideHeader>
+                                              );
+                                            case 'horizontalBar':
+                                              return <hr className={`col-md-12`} />;
+                                            default:
+                                              return (
+                                                <>
+                                                  {(element.name == 'line1' || element.name == 'line2'
+                                                    || element.name == 'city' || element.name == 'state'
+                                                    || element.name == 'zipCode' || element.name == 'country') ?
+                                                    <div className="col-12 col-md-auto px-0">
+                                                      <span style={{ margin: '0px 0px 0px 2px' }}>{element.value} </span>{' '}
+                                                    </div> :
+                                                    <div className={`floatingLabel ${element.placement}`}>
+                                                      {element.label}
+                                                      <div>{element.value}</div>
+                                                    </div>
+                                                  }
+                                                </>
+                                              );
+                                          }
+                                        })
+                                        return <div className={`row col-12 px-md-4`}>
+                                          {displayElement}
+                                        </div>
+                                      })
+                                    }
                                   </div>
                                 </div>
                               );
